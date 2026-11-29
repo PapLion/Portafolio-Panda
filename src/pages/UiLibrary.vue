@@ -21,12 +21,18 @@
           </h1>
           <p class="mt-5 text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.intro }}</p>
           <dl class="hero-facts mt-6">
-            <div><dt>{{ copy.facts.collections }}</dt><dd>2</dd></div>
-            <div><dt>{{ copy.facts.boards }}</dt><dd>{{ uiBoards.length + rpgBoards.length }}</dd></div>
+            <div><dt>{{ copy.facts.collections }}</dt><dd>{{ collections.length }}</dd></div>
+            <div><dt>{{ copy.facts.boards }}</dt><dd>{{ totalBoards }}</dd></div>
             <div><dt>{{ copy.facts.tools }}</dt><dd>Roblox Studio · Luau</dd></div>
           </dl>
         </div>
         <nav class="collection-picker" :aria-label="copy.collectionsLabel">
+          <a href="#urban" class="collection-card is-urban">
+            <img v-bind="urbanImage(urbanCover)" sizes="(min-width: 640px) 220px, 50vw" alt="" class="w-full aspect-[16/10] object-cover bg-[#17283a]" fetchpriority="high" decoding="async" />
+            <span class="block mt-3 text-[10px] uppercase tracking-[0.18em] urban-accent">{{ copy.urban.badge }}</span>
+            <span class="block mt-1 text-base font-bold">{{ copy.urban.short }}</span>
+            <span class="block mt-1 text-xs text-white/60 leading-relaxed">{{ copy.urban.pick }}</span>
+          </a>
           <a href="#rpg" class="collection-card is-rpg">
             <img v-bind="rpgImage(rpgBoard(rpgCover))" sizes="(min-width: 1024px) 340px, 50vw" alt="" class="w-full aspect-[16/10] object-cover object-left-top bg-black" fetchpriority="high" decoding="async" />
             <span class="block mt-3 text-[10px] uppercase tracking-[0.22em] rpg-gold">{{ copy.rpg.badge }}</span>
@@ -41,6 +47,43 @@
           </a>
         </nav>
       </header>
+
+      <section id="urban" class="urban-collection mt-16 sm:mt-20 scroll-mt-6" aria-labelledby="urban-title">
+        <div class="grid grid-cols-1 lg:grid-cols-[0.78fr_1.22fr] gap-7 lg:gap-10 items-start">
+          <div>
+            <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] urban-accent">{{ copy.urban.badge }}</p>
+            <h2 id="urban-title" class="mt-3 text-2xl sm:text-3xl md:text-[2.1rem] font-bold leading-[1.12]">
+              {{ copy.urban.title }}<span class="block text-white/75 text-lg sm:text-xl mt-2 font-semibold">{{ copy.urban.subtitle }}</span>
+            </h2>
+            <p class="mt-5 text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.urban.intro }}</p>
+            <dl class="hero-facts urban-facts mt-6">
+              <div><dt>{{ copy.facts.boards }}</dt><dd>{{ urbanBoards.length }}</dd></div>
+              <div><dt>{{ copy.facts.families }}</dt><dd>{{ urbanCategories.length }}</dd></div>
+              <div><dt>{{ copy.facts.engineering }}</dt><dd>{{ copy.urban.engineering }}</dd></div>
+            </dl>
+          </div>
+          <button type="button" class="urban-cover cursor-zoom-in" :aria-label="`${copy.open}: ${urbanCover.title[lang]}`" @click="open('urban', 0, $event)">
+            <img v-bind="urbanImage(urbanCover)" width="1280" height="720" sizes="(min-width: 1024px) 680px, 100vw" :alt="urbanCover.title[lang]" class="w-full h-auto" decoding="async" />
+          </button>
+        </div>
+        <div class="filter-bar urban-filters mt-8" role="group" :aria-label="copy.filterLabel">
+          <button v-for="f in urbanFilters" :key="f.id" type="button" class="filter-chip" :class="urbanActive === f.id ? 'is-active' : ''" :aria-pressed="urbanActive === f.id" @click="urbanActive = f.id">
+            {{ f.label }} <span class="opacity-55">{{ f.count }}</span>
+          </button>
+        </div>
+        <ul class="urban-grid mt-5">
+          <li v-for="item in urbanVisible" :key="item.id">
+            <button type="button" class="board-card urban-card" :aria-label="`${copy.open}: ${item.title[lang]}`" @click="open('urban', urbanBoards.indexOf(item), $event)">
+              <img v-bind="urbanImage(item)" sizes="(min-width: 1024px) 355px, (min-width: 640px) 50vw, 100vw" alt="" class="w-full aspect-[16/9] object-contain bg-[#17283a]" loading="lazy" decoding="async" />
+              <span class="block px-3.5 pt-3 pb-3.5">
+                <span class="block text-[10px] uppercase tracking-[0.2em] urban-accent">{{ urbanCatName(item.category) }}</span>
+                <span class="block mt-1 text-sm sm:text-[0.95rem] font-semibold">{{ item.title[lang] }}</span>
+                <span class="block mt-1 text-xs text-white/60 leading-relaxed">{{ item.note[lang] }}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
 
       <!-- ===================== Collection 02 · Stylized Fantasy RPG ===================== -->
       <section id="rpg" class="rpg-collection mt-16 sm:mt-20 scroll-mt-6" aria-labelledby="rpg-title">
@@ -155,7 +198,7 @@
       <div v-if="current" class="fixed inset-0 z-[100] bg-black/92 backdrop-blur-sm flex flex-col" role="dialog" aria-modal="true" :aria-label="current.title[lang]" @click.self="close" @keydown="onKey">
         <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/15">
           <p class="text-xs text-white/65 truncate" aria-live="polite">
-            <span class="text-white/40">{{ lightbox.list === 'rpg' ? copy.rpg.short : 'PIVOT' }} · </span>{{ current.title[lang] }}<span v-if="current.note"> — {{ current.note[lang] }}</span>
+            <span class="text-white/40">{{ copy[lightbox.list].short }} · </span>{{ current.title[lang] }}<span v-if="current.note"> — {{ current.note[lang] }}</span>
           </p>
           <div class="flex gap-1.5 shrink-0">
             <button type="button" class="icon-btn" :aria-label="copy.prev" @click="step(-1)">←</button>
@@ -178,6 +221,7 @@ import LanguageSelector from '../components/LanguageSelector.vue';
 import Footer from '../components/Footer.vue';
 import { UI_PATH, uiBoards, uiCategories, uiHero, uiImage } from '../data/uiLibrary.js';
 import { RPG_PATH, rpgBoards, rpgCategories, rpgCover, rpgFeatured, rpgImage } from '../data/rpgUiLibrary.js';
+import { urbanBoards, urbanCategories, urbanCover, urbanFullImage, urbanImage } from '../data/urbanUiLibrary.js';
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
@@ -187,12 +231,19 @@ const content = {
   en: {
     back: 'Back to Dani.Dev', modeling: '3D Modeling',
     eyebrow: 'UI Engineering · Interface Component Libraries',
-    title: 'Roblox UI Systems', subtitle: 'Two component collections',
+    title: 'Roblox UI Systems', subtitle: 'Interface component collections',
     intro: 'Interface component libraries I designed and built in Roblox Studio with Luau, each with its own visual identity. Every image is a real render of the working components, shown on its own, not a game screen.',
     facts: { collections: 'Collections', boards: 'Boards', families: 'Families', tools: 'Built with', engineering: 'Engineering' },
     collectionsLabel: 'Collections',
     open: 'Open', boardsWord: 'boards',
     galleryTitle: 'All PIVOT components', filterLabel: 'Filter by family', all: 'All',
+    urban: {
+      badge: 'Collection 03 · Side Street', short: 'Urban Simulator',
+      pick: 'District terminal, market, inventory, garage and station vending.',
+      title: 'Side Street', subtitle: 'Urban Simulator UI',
+      intro: 'A district services terminal with cobalt wayfinding, yellow fare displays, illustrated product labels and a garage instrument panel. The market and station kiosk share a local wallet and inventory. Garage purchases, locker capacity and vehicle upgrades update during the Studio session using example data.',
+      engineering: 'Native Roblox GUI',
+    },
     rpg: {
       badge: 'Collection 02 · Vellum',
       short: 'Stylized Fantasy RPG',
@@ -220,19 +271,26 @@ const content = {
       { title: 'Rendered in Studio', text: 'Every board shows real components running in Roblox Studio, isolated on a neutral canvas. The RPG pieces are captured at 2× from a dedicated component gallery.' },
       { title: 'Every state', text: 'Hover, pressed, focus, selected, disabled and loading are real states of the same components, set the way the interface sets them.' },
       { title: 'Local state only', text: 'Inventories, skill points, quests, gold and materials are local example data. There is no backend, DataStore or game economy behind any collection.' },
-      { title: 'Two identities', text: 'PIVOT uses tinted industrial plates for a competitive shooter; the RPG collection uses illuminated-manuscript leather, gilt and parchment. Neither borrows from the other.' },
+      { title: 'Visual identities', text: 'Side Street takes cues from transit signs and retail packaging. Vellum uses illuminated manuscript textures, while PIVOT uses tinted industrial plates.' },
     ],
     prev: 'Previous', next: 'Next', close: 'Close',
   },
   es: {
     back: 'Volver a Dani.Dev', modeling: 'Modelado 3D',
     eyebrow: 'Ingeniería de UI · Librerías de componentes',
-    title: 'Sistemas de UI en Roblox', subtitle: 'Dos colecciones de componentes',
+    title: 'Sistemas de UI en Roblox', subtitle: 'Colecciones de componentes de interfaz',
     intro: 'Librerías de componentes de interfaz que diseñé y construí en Roblox Studio con Luau, cada una con su propia identidad visual. Cada imagen es un render real de los componentes funcionando, mostrados por separado, no una pantalla de juego.',
     facts: { collections: 'Colecciones', boards: 'Láminas', families: 'Familias', tools: 'Hecho con', engineering: 'Ingeniería' },
     collectionsLabel: 'Colecciones',
     open: 'Abrir', boardsWord: 'láminas',
     galleryTitle: 'Todos los componentes de PIVOT', filterLabel: 'Filtrar por familia', all: 'Todo',
+    urban: {
+      badge: 'Colección 03 · Side Street', short: 'Simulador urbano',
+      pick: 'Terminal del distrito, mercado, inventario, garaje y máquina expendedora.',
+      title: 'Side Street', subtitle: 'UI de simulador urbano',
+      intro: 'Una terminal de servicios urbanos con señalización azul cobalto, indicadores amarillos de saldo, etiquetas ilustradas y un tablero de instrumentos para el garaje. El mercado y el quiosco comparten una cartera y un inventario locales. Las compras de vehículos y las mejoras de capacidad, autonomía y carga se actualizan durante la sesión de Studio con datos de ejemplo.',
+      engineering: 'GUI nativa de Roblox',
+    },
     rpg: {
       badge: 'Colección 02 · Vellum',
       short: 'RPG de fantasía estilizado',
@@ -260,7 +318,7 @@ const content = {
       { title: 'Renderizadas en Studio', text: 'Cada lámina muestra componentes reales funcionando en Roblox Studio, aislados sobre un fondo neutro. Las piezas del RPG se capturan a 2× desde una galería de componentes dedicada.' },
       { title: 'Todos los estados', text: 'Hover, pulsado, foco, seleccionado, desactivado y cargando son estados reales de los mismos componentes.' },
       { title: 'Solo estado local', text: 'Inventarios, puntos, misiones, oro y materiales son datos locales de ejemplo. No hay backend, DataStore ni economía de juego detrás de ninguna colección.' },
-      { title: 'Dos identidades', text: 'PIVOT usa placas industriales teñidas para un shooter competitivo; la colección RPG usa cuero de manuscrito iluminado, oro y pergamino. Ninguna toma prestado de la otra.' },
+      { title: 'Identidades visuales', text: 'Side Street se inspira en la señalización del transporte y los empaques. Vellum usa texturas de manuscritos ilustrados y PIVOT emplea placas industriales teñidas.' },
     ],
     prev: 'Anterior', next: 'Siguiente', close: 'Cerrar',
   },
@@ -302,11 +360,31 @@ const rpgSelect = async (id, scroll = false) => {
   if (scroll) { await nextTick(); rpgGalleryRef.value?.scrollIntoView({ block: 'start' }); }
 };
 
-// ---- shared lightbox: { list: 'pivot' | 'rpg', index } (index -1 on pivot = montage)
+const urbanActive = ref('all');
+const urbanCatName = (id) => urbanCategories.find((category) => category.id === id)?.label[lang.value] ?? '';
+const urbanFilters = computed(() => [
+  { id: 'all', label: copy.value.all, count: urbanBoards.length },
+  ...urbanCategories.map((category) => ({
+    id: category.id,
+    label: category.label[lang.value],
+    count: urbanBoards.filter((item) => item.category === category.id).length,
+  })),
+]);
+const urbanVisible = computed(() => urbanActive.value === 'all'
+  ? urbanBoards
+  : urbanBoards.filter((item) => item.category === urbanActive.value));
+
+// ---- shared lightbox (index -1 on pivot = montage)
 const lightbox = ref({ list: 'pivot', index: null });
 const closeRef = ref(null);
 let opener = null;
-const listOf = (name) => (name === 'rpg' ? rpgBoards : uiBoards);
+const collections = [
+  { id: 'urban', boards: urbanBoards },
+  { id: 'rpg', boards: rpgBoards },
+  { id: 'pivot', boards: uiBoards },
+];
+const totalBoards = collections.reduce((sum, collection) => sum + collection.boards.length, 0);
+const listOf = (name) => collections.find((collection) => collection.id === name).boards;
 const current = computed(() => {
   const { list, index } = lightbox.value;
   if (index === null) return null;
@@ -316,6 +394,7 @@ const current = computed(() => {
 const currentSrc = computed(() => {
   const c = current.value;
   if (!c) return '';
+  if (lightbox.value.list === 'urban') return urbanFullImage(c);
   return lightbox.value.list === 'rpg' ? `${RPG_PATH}/${c.id}-1600.webp` : `${UI_PATH}/${c.id}-1280.webp`;
 });
 const open = async (list, i, e) => {
@@ -353,6 +432,7 @@ onUnmounted(() => { document.title = previousTitle; document.body.style.overflow
 .featured-shot { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgba(255,255,255,.2); background: #000; transition: border-color .18s; }
 .featured-shot:hover { border-color: rgba(255,255,255,.7); }
 .collection-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (min-width: 640px) { .collection-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .collection-card { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.6); padding: .6rem .6rem 1rem; box-shadow: 5px 5px 0 rgba(255,255,255,.08); transition: border-color .2s, transform .2s; }
 .collection-card:hover { border-color: #fff; transform: translateY(-3px); }
 .collection-card.is-rpg { border-color: rgba(212,165,90,.55); box-shadow: 5px 5px 0 rgba(212,165,90,.12); }
@@ -398,5 +478,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .rpg-grid > li { break-inside: avoid; margin-bottom: 1rem; }
 .rpg-card { border-color: rgba(212,165,90,.25); background: rgba(14,10,8,.75); }
 .rpg-card:hover { border-color: rgba(243,208,138,.85); }
+.urban-collection { border-top: 1px solid rgba(255,208,68,.55); padding-top: 2rem; }
+.urban-accent { color: #ffd044; }
+.collection-card.is-urban, .urban-card { border-color: rgba(255,208,68,.38); background: #17283a; }
+.collection-card.is-urban:hover, .urban-card:hover, .urban-cover:hover { border-color: #ffd044; }
+.urban-facts, .urban-filters .filter-chip { border-color: rgba(255,208,68,.32); }
+.urban-filters .filter-chip.is-active { border-color: #ffd044; background: #ffd044; color: #17283a; }
+.urban-cover { display: block; width: 100%; padding: 4px; border: 1px solid rgba(255,208,68,.38); background: #17283a; }
+.urban-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 640px) { .urban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .urban-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .category-card:hover, .collection-card:hover { transform: none; } }
 </style>
