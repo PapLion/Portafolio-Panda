@@ -241,7 +241,7 @@ const content = {
       badge: 'Collection 03 · Side Street', short: 'Urban Simulator',
       pick: 'District terminal, market, inventory, garage and station vending.',
       title: 'Side Street', subtitle: 'Urban Simulator UI',
-      intro: 'A district services terminal with cobalt wayfinding, yellow fare displays, illustrated product labels and a garage instrument panel. The market and station kiosk share a local wallet and inventory. Garage purchases, locker capacity and vehicle upgrades update during the Studio session using example data.',
+      intro: 'An urban game UI collection built around a floating street HUD, a transit directory, a garage showroom, a backpack, market shelves and a vending cabinet. Each interaction has its own layout. Purchases and upgrades share the same local wallet and example state in Studio.',
       engineering: 'Native Roblox GUI',
     },
     rpg: {
@@ -288,7 +288,7 @@ const content = {
       badge: 'Colección 03 · Side Street', short: 'Simulador urbano',
       pick: 'Terminal del distrito, mercado, inventario, garaje y máquina expendedora.',
       title: 'Side Street', subtitle: 'UI de simulador urbano',
-      intro: 'Una terminal de servicios urbanos con señalización azul cobalto, indicadores amarillos de saldo, etiquetas ilustradas y un tablero de instrumentos para el garaje. El mercado y el quiosco comparten una cartera y un inventario locales. Las compras de vehículos y las mejoras de capacidad, autonomía y carga se actualizan durante la sesión de Studio con datos de ejemplo.',
+      intro: 'Una colección de UI urbana con un HUD flotante, un directorio de transporte, un garaje, una mochila, estantes de mercado y una máquina expendedora. Cada interacción tiene su propia composición. Las compras y las mejoras comparten la cartera y el estado local de ejemplo en Studio.',
       engineering: 'GUI nativa de Roblox',
     },
     rpg: {
