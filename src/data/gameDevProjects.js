@@ -19,9 +19,228 @@ export const gameDevMeta = {
   },
 };
 
+export const gameDevEngineSections = [
+  {
+    id: 'unity',
+    label: 'Unity',
+    badge: 'Unity 6.6 · C# · URP',
+    title: {
+      en: 'Unity Gameplay Engineering',
+      es: 'Ingeniería de Gameplay en Unity',
+    },
+    subtitle: {
+      en: 'Modular C# gameplay architectures, combat systems, URP presentation, and UI Toolkit interfaces.',
+      es: 'Arquitecturas modulares de gameplay en C#, sistemas de combate, presentación URP e interfaces UI Toolkit.',
+    },
+  },
+  {
+    id: 'godot',
+    label: 'Godot',
+    badge: 'Godot 4.7 · GDScript · Forward+',
+    title: {
+      en: 'Godot Gameplay Engineering',
+      es: 'Ingeniería de Gameplay en Godot',
+    },
+    subtitle: {
+      en: 'Typed GDScript systems, first-person weapon mechanics, ballistics, and Blender viewmodel pipelines.',
+      es: 'Sistemas en GDScript tipado, mecánicas de armas en primera persona, balística y pipelines con Blender.',
+    },
+  },
+];
+
 export const gameDevProjects = [
   {
+    id: 'action-rpg-combat-framework',
+    engineFamily: 'unity',
+    engine: 'Unity 6.6',
+    language: 'C#',
+    tooling: 'Blender 5.3 · URP · UI Toolkit',
+    status: {
+      en: 'Completed · Open Source',
+      es: 'Completado · Código Abierto',
+    },
+    category: {
+      en: 'Combat Framework',
+      es: 'Framework de Combate',
+    },
+    title: {
+      en: 'Action RPG Combat Framework — Unity 6.6',
+      es: 'Framework de Combate Action RPG — Unity 6.6',
+    },
+    subtitle: {
+      en: 'Modular Single-Player Third-Person Combat, Abilities, AI & Boss Architecture',
+      es: 'Arquitectura Modular Third-Person de Combate, Habilidades, IA y Jefe (Single-Player)',
+    },
+    description: {
+      en: 'A commission-grade third-person Action RPG combat framework built in Unity 6.6 and C# with strict layered assemblies (Core, Gameplay, Presentation, Editor). Features 1H sword-and-shield and 2H heavy weapon combat, timed parrying, blocking, dodging, 4 data-driven abilities, status effects, aggressive/defensive enemy AI, a two-phase boss encounter, weighted loot drops, 4 Blender-rigged armored characters, 25 combat animations, event-driven URP VFX, and 31 layered combat SFX.',
+      es: 'Un framework modular de combate Action RPG en tercera persona construido en Unity 6.6 y C# con separación estricta por ensamblados (Core, Gameplay, Presentation, Editor). Incluye combate 1H con escudo y armas pesadas 2H, parry por ventana de tiempo, bloqueo, esquive, 4 habilidades basadas en datos, estados alterados, IA enemiga agresiva/defensiva, jefe de dos fases, botín ponderado, 4 personajes riggeados en Blender, 25 animaciones de combate, VFX por eventos en URP y 31 SFX por capas.',
+    },
+    scopeNote: {
+      en: 'Scope: Single-player third-person combat systems framework (no networking/MMO). C# owns all combat timing and hit authority while Animator/VFX/SFX react purely to events.',
+      es: 'Alcance: Framework de sistemas de combate single-player en tercera persona (sin multijugador). C# mantiene la autoridad de tiempos e impactos mientras Animator, VFX y SFX reaccionan por eventos.',
+    },
+    repoUrl:
+      'https://github.com/PapLion/Unity-Scripting-Work/tree/main/Unity-Systems-Lab/01-Action-RPG-Combat',
+    docsUrl:
+      'https://github.com/PapLion/Unity-Scripting-Work/blob/main/Unity-Systems-Lab/01-Action-RPG-Combat/Docs/ARCHITECTURE.md',
+    stack: [
+      'Unity 6.6',
+      'C# (.asmdef)',
+      'URP + Post-FX',
+      'UI Toolkit',
+      'Blender 5.3',
+      'NUnit EditMode/PlayMode',
+    ],
+    verification: {
+      en: [
+        '20 / 20 EditMode + 3 / 3 PlayMode integration tests passing',
+        'Verified Windows x64 Standalone build (ExitCode 0)',
+        '4 rigged characters, 6 weapons/shields, 25 clips & 31 SFX',
+      ],
+      es: [
+        '20 / 20 pruebas EditMode + 3 / 3 pruebas PlayMode aprobadas',
+        'Build Standalone Windows x64 verificado (ExitCode 0)',
+        '4 personajes riggeados, 6 armas/escudos, 25 animaciones y 31 SFX',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/unity/CombatFramework_MainShowcase.mp4',
+      poster: '/images/game-dev/unity/CombatFramework_MainShowcase-poster.webp',
+      duration: '0:25',
+      format: '720p30',
+      title: {
+        en: 'Full Combat Laboratory Showcase',
+        es: 'Demostración Completa del Laboratorio de Combate',
+      },
+      caption: {
+        en: 'Live Unity 6.6 URP gameplay capture covering 1H/2H combos, Ember Edge & Arc Cleave, parry stagger, Venom Marauder & Iron Sentinel AI, 2H Greatsword swap, and the two-phase Iron Warden boss fight.',
+        es: 'Captura real en Unity 6.6 URP mostrando combos 1H/2H, Ember Edge y Arc Cleave, parry con stagger, IA de Venom Marauder e Iron Sentinel, cambio a espadón 2H y combate contra el jefe Iron Warden de dos fases.',
+      },
+    },
+    systems: [
+      {
+        title: {
+          en: 'Authoritative Melee, Defense & Weapon Styles',
+          es: 'Combate Cuerpo a Cuerpo, Defensa y Estilos de Arma',
+        },
+        detail: {
+          en: '3-step light combos with 0.35s input buffering, heavy strikes, zero-alloc OverlapSphere hit detection, shield blocking with guard-break stagger, timed parrying, directional dodge i-frames, and 1H ↔ 2H loadout rules.',
+          es: 'Combos ligeros de 3 golpes con input buffering de 0.35s, ataques pesados, detección sin asignaciones (OverlapSphereNonAlloc), bloqueo con ruptura de guardia, parry con stagger, esquive con i-frames y reglas 1H ↔ 2H.',
+        },
+      },
+      {
+        title: {
+          en: 'Data-Driven Abilities & Status Effects',
+          es: 'Habilidades Basadas en Datos y Estados Alterados',
+        },
+        detail: {
+          en: 'ScriptableObject abilities composed from IAbilityEffect specs (Arc Cleave, Ember Edge, Tactical Lunge, Battle Focus) integrated with stacking/refreshing Poison, Burning, weapon imbue, and stat buff status controllers.',
+          es: 'Habilidades en ScriptableObjects compuestas con IAbilityEffect (Arc Cleave, Ember Edge, Tactical Lunge, Battle Focus) integradas con Veneno acumulable, Quemadura, imbuición de arma y buffs con limpieza automática.',
+        },
+      },
+      {
+        title: {
+          en: 'Enemy Archetypes, Two-Phase Boss & Weighted Loot',
+          es: 'Arquetipos de IA, Jefe de Dos Fases y Botín Ponderado',
+        },
+        detail: {
+          en: 'Aggressive Venom Marauder and Defensive Iron Sentinel share CombatCharacterRoot with the player; Iron Warden transitions to Phase 2 at 55% HP with crimson unblockable telegraph rings and drops the guaranteed Warden Greataxe.',
+          es: 'Venom Marauder agresivo e Iron Sentinel defensivo comparten CombatCharacterRoot con el jugador; Iron Warden entra en Fase 2 al 55% de vida con anillos rojos imbloqueables y suelta el Warden Greataxe garantizado.',
+        },
+      },
+      {
+        title: {
+          en: 'Blender 5.3 Rig Pipeline, Event VFX/SFX & UI Toolkit',
+          es: 'Pipeline Blender 5.3, VFX/SFX por Eventos y UI Toolkit',
+        },
+        detail: {
+          en: '46-bone humanoid rigs with MainHandSocket/OffHandSocket, 25 baked FBX clips bound via CombatAnimationBridge, additive URP trails/particles, 31 spatialized WAV SFX, spring-arm collision camera, and live UI Toolkit HUD.',
+          es: 'Rigs humanoides de 46 huesos con MainHandSocket/OffHandSocket, 25 clips FBX enlazados por CombatAnimationBridge, trails/partículas aditivas en URP, 31 SFX espacializados, cámara con colisión y HUD en UI Toolkit.',
+        },
+      },
+    ],
+    clipGroups: [
+      { id: 'all', label: { en: 'All Clips', es: 'Todos' } },
+      { id: 'combat', label: { en: 'Melee & Defense', es: 'Combate y Defensa' } },
+      { id: 'abilities', label: { en: 'Abilities & AI', es: 'Habilidades e IA' } },
+      { id: 'boss-loot', label: { en: 'Boss & Loot', es: 'Jefe y Botín' } },
+    ],
+    clips: [
+      {
+        id: 'unity-melee-defense',
+        group: 'combat',
+        src: '/videos/game-dev/unity/Clip01_MeleeAndDefense.mp4',
+        poster: '/images/game-dev/unity/Clip01_MeleeAndDefense-poster.webp',
+        title: {
+          en: '1H Combo, Block, Timed Parry & Dodge',
+          es: 'Combo 1H, Bloqueo, Parry y Esquive',
+        },
+        caption: {
+          en: '3-step sword combo, blue shield block sparks, golden timed parry staggering the Marauder, heavy punish, and dodge roll.',
+          es: 'Combo de 3 golpes, chispas azules de bloqueo, parry dorado que aturde al Marauder, castigo pesado y esquive.',
+        },
+      },
+      {
+        id: 'unity-abilities-status',
+        group: 'abilities',
+        src: '/videos/game-dev/unity/Clip02_AbilitiesAndStatus.mp4',
+        poster: '/images/game-dev/unity/Clip02_AbilitiesAndStatus-poster.webp',
+        title: {
+          en: '4 Abilities & Burning Status Loop',
+          es: '4 Habilidades y Estado Quemadura',
+        },
+        caption: {
+          en: 'Ember Edge weapon ignition, Tactical Lunge gap-closer, Arc Cleave inflicting Burning DoT, and Battle Focus buff aura.',
+          es: 'Ignición de arma con Ember Edge, desplazamiento Tactical Lunge, Arc Cleave aplicando Quemadura y aura Battle Focus.',
+        },
+      },
+      {
+        id: 'unity-enemy-ai',
+        group: 'abilities',
+        src: '/videos/game-dev/unity/Clip03_EnemyAI.mp4',
+        poster: '/images/game-dev/unity/Clip03_EnemyAI-poster.webp',
+        title: {
+          en: 'Aggressive & Defensive Enemy AI',
+          es: 'IA Enemiga Agresiva y Defensiva',
+        },
+        caption: {
+          en: 'Venom Marauder poison pressure alongside Iron Sentinel raising its upright Tower Shield for guard-break exchanges.',
+          es: 'Presión venenosa de Venom Marauder junto a Iron Sentinel defendiendo con su escudo torre para intercambios de ruptura.',
+        },
+      },
+      {
+        id: 'unity-boss-encounter',
+        group: 'boss-loot',
+        src: '/videos/game-dev/unity/Clip04_BossEncounter.mp4',
+        poster: '/images/game-dev/unity/Clip04_BossEncounter-poster.webp',
+        title: {
+          en: 'Two-Phase Iron Warden Boss Fight',
+          es: 'Jefe Iron Warden de Dos Fases',
+        },
+        caption: {
+          en: 'Phase 1 duel, 55% HP Phase 2 Enraged roar & flame aura, crimson unblockable Cataclysm Slam telegraph dodge, and boss defeat.',
+          es: 'Duelo de Fase 1, rugido y aura ígnea de Fase 2 al 55% de vida, esquive del Cataclysm Slam imbloqueable y derrota del jefe.',
+        },
+      },
+      {
+        id: 'unity-loot-equipment',
+        group: 'boss-loot',
+        src: '/videos/game-dev/unity/Clip05_LootAndEquipment.mp4',
+        poster: '/images/game-dev/unity/Clip05_LootAndEquipment-poster.webp',
+        title: {
+          en: 'Loot Beacons, Stats & 1H ↔ 2H Swaps',
+          es: 'Botín, Estadísticas y Cambio 1H ↔ 2H',
+        },
+        caption: {
+          en: 'Collecting world relic beacons, inspecting live stat recalculation in the Equipment panel, and swapping Iron Sword, Greatsword, and Warden Greataxe.',
+          es: 'Recolección de reliquias en mundo, recálculo en vivo en el panel de Equipo y cambio entre Iron Sword, Greatsword y Warden Greataxe.',
+        },
+      },
+    ],
+  },
+  {
     id: 'advanced-fps-framework',
+    engineFamily: 'godot',
     engine: 'Godot 4.7.2',
     language: 'Typed GDScript',
     tooling: 'Blender 5.3 · Forward+',

@@ -70,7 +70,7 @@
           </h3>
         </div>
         <span class="border border-white/30 px-2 py-0.5 text-xs text-white/70">
-          {{ project.mainDemo.duration }} · 720p60
+          {{ project.mainDemo.duration }} · {{ project.mainDemo.format ?? '720p60' }}
         </span>
       </div>
 
@@ -254,12 +254,14 @@ const props = defineProps({
 const selectedGroup = ref('all');
 const activeClipId = ref(props.project.clips?.[0]?.id ?? '');
 
-const clipGroups = [
+const defaultClipGroups = [
   { id: 'all', label: { en: 'All Clips', es: 'Todos' } },
   { id: 'gunplay', label: { en: 'Gunplay & Reloads', es: 'Armas y Recargas' } },
   { id: 'tactical', label: { en: 'Tactical Mechanics', es: 'Mecánicas Tácticas' } },
   { id: 'ballistics', label: { en: 'Ballistics & VFX', es: 'Balística y VFX' } },
 ];
+
+const clipGroups = computed(() => props.project.clipGroups ?? defaultClipGroups);
 
 const filteredClips = computed(() => {
   const clips = props.project.clips ?? [];
