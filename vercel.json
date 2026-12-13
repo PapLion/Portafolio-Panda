@@ -39,11 +39,11 @@
     },
     {
       "source": "/neo",
-      "destination": "/neo/index.html"
+      "destination": "/index.html"
     },
     {
       "source": "/neo/",
-      "destination": "/neo/index.html"
+      "destination": "/index.html"
     },
     {
       "source": "/api/(.*)",
