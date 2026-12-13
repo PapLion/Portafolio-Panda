@@ -69,7 +69,11 @@ import Neo from './pages/Neo.vue';
 const language = inject('language', { t: (key) => key });
 const { t } = language;
 
-const isLoading = ref(true);
+// The intro loader shows once per visit, not on every route change.
+const introSeen = (() => {
+  try { return typeof window !== 'undefined' && window.sessionStorage.getItem('intro-seen') === '1'; } catch (e) { return false; }
+})();
+const isLoading = ref(!introSeen);
 const loadingProgress = ref(0);
 const scrollProgress = ref(0);
 const mainRef = ref(null);
@@ -112,6 +116,7 @@ const initializeProgressBars = () => {
 
 onMounted(() => {
   // Animate loading progress
+  if (isLoading.value) {
   progressInterval = setInterval(() => {
     if (loadingProgress.value < 90) {
       loadingProgress.value += Math.random() * 15;
@@ -123,8 +128,10 @@ onMounted(() => {
     loadingProgress.value = 100;
     setTimeout(() => {
       isLoading.value = false;
+      try { window.sessionStorage.setItem('intro-seen', '1'); } catch (e) { /* optional */ }
     }, 200);
   }, 1000);
+  }
 
   // Use passive event listener for better performance
   window.addEventListener("scroll", handleScroll, { passive: true });
