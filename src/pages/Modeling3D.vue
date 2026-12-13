@@ -1,27 +1,13 @@
 <template>
-  <section class="min-h-screen py-8 sm:py-10 md:py-12 bg-black/80" aria-labelledby="modeling-title">
+  <section id="modelos" class="scroll-mt-6" aria-labelledby="modeling-title">
     <div class="container mx-auto px-4 max-w-6xl">
-      <!-- top bar -->
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-7 sm:mb-9">
-        <a href="/" class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors w-fit">
-          <span aria-hidden="true">←</span>
-          <span>{{ copy.back }}</span>
-        </a>
-
-        <div class="flex items-center gap-4 sm:gap-5">
-          <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / {{ copy.eyebrow }}</span>
-          <a href="/roblox-gamedev" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">Roblox / Game Dev →</a>
-          <LanguageSelector />
-        </div>
-      </div>
-
       <!-- intro + featured -->
       <header class="grid grid-cols-1 lg:grid-cols-[0.78fr_1.22fr] gap-7 lg:gap-10 items-start border-t border-white/20 pt-6 sm:pt-8">
         <div class="lg:pt-1">
           <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">{{ copy.eyebrow }} · {{ copy.status }}</p>
-          <h1 id="modeling-title" class="mt-3 text-3xl sm:text-4xl md:text-[2.6rem] font-bold manga-text leading-[1.08]">
-            3D Modeler<span class="block text-white/80 text-xl sm:text-2xl md:text-[1.7rem] mt-2 font-semibold">Stylized &amp; Low/Mid Poly</span>
-          </h1>
+          <h2 id="modeling-title" class="mt-3 text-3xl sm:text-4xl md:text-[2.6rem] font-bold manga-text leading-[1.08]">
+            {{ copy.title }}<span class="block text-white/80 text-xl sm:text-2xl md:text-[1.7rem] mt-2 font-semibold">Stylized &amp; Low/Mid Poly</span>
+          </h2>
           <p class="mt-5 text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.intro }}</p>
 
           <dl class="hero-facts mt-6">
@@ -41,7 +27,6 @@
 
           <div class="mt-7 flex flex-wrap gap-3">
             <a href="#gallery" class="cta-primary">{{ copy.ctaGallery }}</a>
-            <a href="#modeling-contact" class="cta-secondary">{{ copy.ctaContact }}</a>
           </div>
         </div>
 
@@ -213,58 +198,6 @@
         </ul>
       </section>
 
-      <!-- contact -->
-      <section id="modeling-contact" class="mt-14 sm:mt-16 scroll-mt-6" aria-labelledby="modeling-contact-title">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <div class="border-2 border-white p-5 sm:p-7 bg-black/70 backdrop-blur-sm">
-            <h2 id="modeling-contact-title" class="text-lg sm:text-xl font-bold border-b-2 border-white pb-2">{{ copy.contactTitle }}</h2>
-            <p class="mt-4 text-sm text-white/70 leading-relaxed">{{ copy.contactText }}</p>
-            <ul class="mt-5 space-y-2.5">
-              <li v-for="service in copy.services" :key="service" class="flex gap-3 text-sm text-white/75">
-                <span class="mt-2 block h-1.5 w-1.5 shrink-0 bg-white" aria-hidden="true"></span>
-                <span>{{ service }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-2 border-white p-5 sm:p-7 bg-black/70 backdrop-blur-sm flex flex-col">
-            <h3 class="text-lg sm:text-xl font-bold border-b-2 border-white pb-2">{{ copy.reachTitle }}</h3>
-
-            <div class="mt-5 border border-white/40 p-4 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-[10px] uppercase tracking-[0.22em] text-white/45">Discord</p>
-                <p class="mt-1 text-lg font-semibold truncate">{{ discordHandle }}</p>
-              </div>
-              <button type="button" class="copy-btn" @click="copyDiscord">
-                <Check v-if="copied" class="w-4 h-4" aria-hidden="true" />
-                <Copy v-else class="w-4 h-4" aria-hidden="true" />
-                <span>{{ copied ? copy.copied : copy.copy }}</span>
-              </button>
-            </div>
-            <p class="sr-only" aria-live="polite">{{ copied ? copy.copiedAnnounce : '' }}</p>
-
-            <a href="/#contact" class="mt-3 w-full flex items-center justify-center gap-2 py-2.5 border-2 border-white hover:bg-white hover:text-black transition-colors text-sm font-medium">
-              <MessageSquare class="w-4 h-4" aria-hidden="true" />
-              {{ copy.formCta }}
-            </a>
-
-            <div class="mt-3 grid grid-cols-2 gap-3">
-              <a
-                v-for="link in socialLinks"
-                :key="link.label"
-                :href="link.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-center gap-2 p-2.5 border border-white/50 hover:bg-white hover:text-black transition-colors text-xs sm:text-sm"
-                :aria-label="`${link.label} (${copy.newTab})`"
-              >
-                <component :is="link.icon" class="w-4 h-4" aria-hidden="true" />
-                {{ link.label }}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <ModelDialog
@@ -278,14 +211,10 @@
       @open="(slug) => openModel(slug)"
     />
   </section>
-  <Footer />
 </template>
 
 <script setup>
-import { computed, inject, onMounted, onUnmounted, ref, nextTick } from 'vue';
-import { Check, Copy, Linkedin, MessageSquare, Twitter } from 'lucide-vue-next';
-import LanguageSelector from '../components/LanguageSelector.vue';
-import Footer from '../components/Footer.vue';
+import { computed, inject, onMounted, ref, nextTick } from 'vue';
 import ModelDialog from '../components/modeling/ModelDialog.vue';
 import {
   categories,
@@ -301,17 +230,14 @@ const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
 const lang = computed(() => (currentLanguage.value === 'es' ? 'es' : 'en'));
 
-const discordHandle = 'danip.p';
-
 const content = {
   en: {
-    back: 'Back to Dani.Dev',
     eyebrow: '3D Modeling',
+    title: '3D Models',
     status: 'Personal portfolio collections',
     intro: 'Stylized 3D models for Roblox and other games: weapons, tools, environment props, vehicles and characters. Every piece is built as named, separate parts and exported to FBX with its real triangle count.',
     facts: { models: 'Models', range: 'Triangles per model', tools: 'Tools' },
     ctaGallery: 'View models',
-    ctaContact: 'Contact',
     open: 'Open',
     featured: 'Featured models',
     servicesEyebrow: 'What I model',
@@ -336,21 +262,6 @@ const content = {
       { title: 'Measured triangle counts', text: 'The counts shown come from the exported FBX, not estimates. Geometry goes where it improves the silhouette.' },
       { title: 'Useful pivots and scale', text: 'Floor or wall pivots for props, grip pivots for tools, sizes in real metres. Props and the mount are shown next to a Roblox-style mannequin.' },
     ],
-    contactTitle: 'Need models for your game?',
-    contactText: 'I can model original pieces in this style for your project:',
-    services: [
-      'Weapons and tools (RPG, melee, utility)',
-      'Shooter weapons and gear with moving parts split for animation',
-      'Props and environment pieces for streets, shops and interiors',
-      'Stylized vehicles',
-      'Stylized characters, enemies and mounts',
-    ],
-    reachTitle: 'Get in touch',
-    copy: 'Copy',
-    copied: 'Copied',
-    copiedAnnounce: 'Discord username copied',
-    formCta: 'Send a message',
-    newTab: 'opens in new tab',
     dialog: {
       close: 'Close',
       closeEnlarged: 'Close enlarged image',
@@ -374,13 +285,12 @@ const content = {
     },
   },
   es: {
-    back: 'Volver a Dani.Dev',
     eyebrow: 'Modelado 3D',
+    title: 'Modelos 3D',
     status: 'Colecciones personales de portafolio',
     intro: 'Modelos 3D estilizados para Roblox y otros juegos: armas, herramientas, props de entorno, vehículos y personajes. Cada pieza se construye con partes separadas y nombradas, y se exporta a FBX con su conteo real de triángulos.',
     facts: { models: 'Modelos', range: 'Triángulos por modelo', tools: 'Herramientas' },
     ctaGallery: 'Ver modelos',
-    ctaContact: 'Contactar',
     open: 'Abrir',
     featured: 'Modelos destacados',
     servicesEyebrow: 'Qué modelo',
@@ -405,21 +315,6 @@ const content = {
       { title: 'Triángulos medidos', text: 'Los conteos salen del FBX exportado, no son estimaciones. La geometría se pone donde mejora la silueta.' },
       { title: 'Pivotes y escala útiles', text: 'Pivote en suelo o pared para props y en el agarre para herramientas, con medidas reales en metros. Los props y la montura se muestran junto a un maniquí estilo Roblox.' },
     ],
-    contactTitle: '¿Necesitas modelos para tu juego?',
-    contactText: 'Puedo modelar piezas originales en este estilo para tu proyecto:',
-    services: [
-      'Armas y herramientas (RPG, cuerpo a cuerpo, utilidad)',
-      'Armas y equipo shooter con las piezas móviles separadas para animar',
-      'Props y piezas de entorno para calles, tiendas e interiores',
-      'Vehículos estilizados',
-      'Personajes, enemigos y monturas estilizados',
-    ],
-    reachTitle: 'Contacto',
-    copy: 'Copiar',
-    copied: 'Copiado',
-    copiedAnnounce: 'Usuario de Discord copiado',
-    formCta: 'Enviar un mensaje',
-    newTab: 'se abre en otra pestaña',
     dialog: {
       close: 'Cerrar',
       closeEnlarged: 'Cerrar imagen ampliada',
@@ -445,11 +340,6 @@ const content = {
 };
 
 const copy = computed(() => content[lang.value]);
-
-const socialLinks = [
-  { icon: Twitter, url: 'https://x.com/DaniLopezPP', label: 'Twitter' },
-  { icon: Linkedin, url: 'https://www.linkedin.com/in/danilo-eduardo-lopez-corozo-5868153b6/', label: 'LinkedIn' },
-];
 
 // ---------- derived data ----------
 const pieces = models.filter((m) => !m.kind);
@@ -525,37 +415,10 @@ const stepModel = (delta) => {
   syncUrl(next.slug);
 };
 
-// ---------- contact ----------
-const copied = ref(false);
-let copiedTimer = null;
-const copyDiscord = async () => {
-  try {
-    await navigator.clipboard.writeText(discordHandle);
-  } catch {
-    const field = document.createElement('textarea');
-    field.value = discordHandle;
-    document.body.appendChild(field);
-    field.select();
-    document.execCommand('copy');
-    field.remove();
-  }
-  copied.value = true;
-  clearTimeout(copiedTimer);
-  copiedTimer = setTimeout(() => { copied.value = false; }, 2200);
-};
-
-let previousTitle = '';
 onMounted(() => {
-  previousTitle = document.title;
-  document.title = '3D Modeler · Stylized & Low/Mid Poly | Dani.Dev';
   const slug = new URLSearchParams(window.location.search).get('model');
   if (slug && findModel(slug)) activeSlug.value = slug;
   if (window.location.pathname.replace(/\/+$/, '') !== MODELING_ROUTE) syncUrl(activeSlug.value);
-});
-
-onUnmounted(() => {
-  document.title = previousTitle;
-  clearTimeout(copiedTimer);
 });
 </script>
 
@@ -781,22 +644,6 @@ onUnmounted(() => {
   overflow: hidden;
   background: #111;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-shrink: 0;
-  border: 1px solid #fff;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.75rem;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.copy-btn:hover {
-  background: #fff;
-  color: #000;
 }
 
 a:focus-visible,
