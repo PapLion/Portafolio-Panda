@@ -26,6 +26,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/assets",
+      "destination": "/index.html"
+    },
+    {
       "source": "/3d-modeling",
       "destination": "/index.html"
     },

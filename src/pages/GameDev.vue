@@ -18,7 +18,7 @@
           <a href="/roblox-gamedev" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">
             Roblox / Game Dev →
           </a>
-          <a href="/3d-modeling" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">
+          <a href="/assets" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">
             {{ copy.modeling }} →
           </a>
           <LanguageSelector />
@@ -125,8 +125,7 @@
       <footer class="mt-12 sm:mt-16 pt-8 border-t border-white/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex flex-wrap gap-5 text-xs sm:text-sm text-white/65">
           <a href="/roblox-gamedev" class="hover:text-white transition-colors">Roblox / Game Dev →</a>
-          <a href="/3d-modeling" class="hover:text-white transition-colors">{{ copy.modeling }} →</a>
-          <a href="/ui" class="hover:text-white transition-colors">UI Library →</a>
+          <a href="/assets" class="hover:text-white transition-colors">{{ copy.modeling }} →</a>
         </div>
         <a
           href="/#contact"
@@ -166,7 +165,7 @@ const copy = computed(() =>
   lang.value === 'es'
     ? {
         back: 'Volver al portafolio',
-        modeling: 'Modelado 3D',
+        modeling: 'Assets',
         contact: 'Contactar para un proyecto',
         engineFilterLabel: 'Filtrar proyectos por motor',
         allEngines: 'Todos los motores',
@@ -175,7 +174,7 @@ const copy = computed(() =>
       }
     : {
         back: 'Back to Portfolio',
-        modeling: '3D Modeling',
+        modeling: 'Assets',
         contact: 'Discuss a project',
         engineFilterLabel: 'Filter projects by engine',
         allEngines: 'All Engines',

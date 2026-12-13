@@ -13,7 +13,7 @@
         <div class="flex items-center gap-4 sm:gap-5">
           <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / Roblox & Game Dev</span>
           <a href="/game-dev" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">Game Dev →</a>
-          <a href="/3d-modeling" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">{{ copy.modelingLink }} →</a>
+          <a href="/assets" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">{{ copy.modelingLink }} →</a>
         </div>
       </div>
 
@@ -100,10 +100,10 @@
         </div>
       </section>
 
-      <a href="/ui" class="ui-teaser mb-10 sm:mb-12" aria-label="UI component library">
+      <a href="/assets" class="ui-teaser mb-10 sm:mb-12" :aria-label="copy.uiTitle">
         <img src="/images/ui/hero-1280.webp" srcset="/images/ui/hero-640.webp 640w, /images/ui/hero-1280.webp 1280w" sizes="(min-width: 1024px) 560px, 100vw" width="1280" height="800" alt="" loading="lazy" decoding="async" />
         <span class="ui-teaser-text">
-          <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">UI · Roblox</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">Assets · 3D · UI</span>
           <span class="block mt-2 text-xl sm:text-2xl font-bold">{{ copy.uiTitle }}</span>
           <span class="block mt-2 text-sm text-white/60 leading-relaxed">{{ copy.uiText }}</span>
           <span class="block mt-4 text-xs text-white/80">{{ copy.uiCta }} →</span>
@@ -199,10 +199,6 @@
         </div>
       </section>
 
-      <section class="mt-10 sm:mt-12 border-t border-white/20 pt-6 sm:pt-8" aria-labelledby="roblox-models-title">
-        <ModelingShowcase :slugs="robloxHighlights" :content="modelingContent" heading-id="roblox-models-title" />
-      </section>
-
       <Teleport to="body">
         <div
           v-if="activeEvidence"
@@ -281,8 +277,6 @@
 
 <script setup>
 import { computed, inject, ref } from 'vue';
-import ModelingShowcase from '../components/modeling/ModelingShowcase.vue';
-import { robloxHighlights } from '../data/models3d.js';
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
@@ -292,10 +286,10 @@ const activeEvidenceIndex = ref(null);
 const content = {
   en: {
     back: 'Back to Dani.Dev',
-    modelingLink: '3D Modeling',
-    uiTitle: 'Roblox UI component library',
-    uiText: 'Buttons and their states, controls, dialogs, cards, HUD widgets and responsive variants, shown as standalone pieces.',
-    uiCta: 'Open the UI library',
+    modelingLink: 'Assets',
+    uiTitle: 'Asset catalog',
+    uiText: '3D models and UI component libraries I make on my own, outside client work.',
+    uiCta: 'Open the catalog',
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',
     intro: 'Client work, gameplay systems, and things I have built over the years in Roblox Studio.',
@@ -449,10 +443,10 @@ const content = {
   },
   es: {
     back: 'Volver a Dani.Dev',
-    modelingLink: 'Modelado 3D',
-    uiTitle: 'Librería de componentes de UI en Roblox',
-    uiText: 'Botones y sus estados, controles, diálogos, tarjetas, widgets de HUD y variantes responsive, como piezas sueltas.',
-    uiCta: 'Abrir la librería de UI',
+    modelingLink: 'Assets',
+    uiTitle: 'Catálogo de assets',
+    uiText: 'Modelos 3D y librerías de componentes de UI que hago por mi cuenta, aparte del trabajo con clientes.',
+    uiCta: 'Abrir el catálogo',
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',
     intro: 'Trabajo con clientes, sistemas de gameplay y cosas que he construido durante años en Roblox Studio.',
@@ -603,23 +597,6 @@ const content = {
         media: [],
       },
     ],
-  },
-};
-
-const modelingContent = {
-  en: {
-    eyebrow: '3D modeling for Roblox',
-    title: 'Models built for Roblox projects',
-    text: 'Props, characters and weapons split into one-material parts (one MeshPart each), with pivots placed for animation and real triangle counts. Personal portfolio pieces.',
-    cta: 'Full 3D gallery',
-    open: 'open in the 3D gallery',
-  },
-  es: {
-    eyebrow: 'Modelado 3D para Roblox',
-    title: 'Modelos pensados para proyectos Roblox',
-    text: 'Props, personajes y armas divididos en piezas de un solo material (una MeshPart cada una), con pivotes colocados para animar y conteos reales de triángulos. Piezas personales de portafolio.',
-    cta: 'Galería 3D completa',
-    open: 'abrir en la galería 3D',
   },
 };
 

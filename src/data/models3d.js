@@ -1,5 +1,5 @@
 // Single source of truth for the 3D modeling gallery.
-// Used by /3d-modeling, the home teaser and the Roblox / Game Dev preview.
+// Used by the asset catalog (/assets) and the home teaser.
 // `src` is the render filename inside the Blender project's renders/ folder;
 // scripts/build-3d-images.mjs reads it to generate the optimized web images.
 // Triangle, part and material counts come from the verified FBX export
@@ -607,7 +607,7 @@ export const sharedSpecs = {
 export const homeHighlights = ['boar-mount', 'vending-machine', 'skeleton-warrior', 'pump-shotgun'];
 export const robloxHighlights = ['vending-machine', 'guard', 'pump-shotgun', 'boar-mount'];
 
-export const MODELING_ROUTE = '/3d-modeling';
+export const MODELING_ROUTE = '/assets';
 
 // 26334 -> "26.334" (es) / "26,334" (en), also for 4-digit numbers.
 export function formatCount(n, lang = 'en') {

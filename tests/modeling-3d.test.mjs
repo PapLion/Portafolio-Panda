@@ -5,31 +5,33 @@ import { categories, IMAGE_WIDTHS, models, homeHighlights, robloxHighlights, for
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('app renders a dedicated 3D modeling page for /3d-modeling', () => {
+test('app renders the asset catalog for /assets and the old /3d-modeling and /ui routes', () => {
   const app = read('../src/App.vue');
-  assert.match(app, /import Modeling3D from '\.\/pages\/Modeling3D\.vue'/);
-  assert.match(app, /isModelingRoute = currentPath === '\/3d-modeling'/);
-  assert.match(app, /<Modeling3D v-else-if="isModelingRoute"\s*\/>/);
+  assert.match(app, /import AssetCatalog from '\.\/pages\/AssetCatalog\.vue'/);
+  assert.match(app, /isAssetsRoute = \['\/assets', '\/3d-modeling', '\/ui'\]\.includes\(currentPath\)/);
+  assert.match(app, /<AssetCatalog v-else-if="isAssetsRoute"\s*\/>/);
+  const catalog = read('../src/pages/AssetCatalog.vue');
+  assert.match(catalog, /<Modeling3D\s*\/>\s*<UiLibrary\s*\/>/);
   // existing routes and sections stay
   assert.match(app, /<RobloxGameDev v-if="isRobloxGameDevRoute"\s*\/>/);
   assert.match(app, /<RealWork\s*\/>\s*<ModelingTeaser\s*\/>\s*<Skills\s*\/>/);
 });
 
-test('Vercel rewrites direct /3d-modeling visits to the SPA entry point', () => {
+test('Vercel rewrites direct /assets and /3d-modeling visits to the SPA entry point', () => {
   const config = JSON.parse(read('../vercel.json'));
+  assert.ok(config.rewrites.some((r) => r.source === '/assets' && r.destination === '/index.html'));
   assert.ok(config.rewrites.some((r) => r.source === '/3d-modeling' && r.destination === '/index.html'));
   assert.ok(config.rewrites.some((r) => r.source === '/roblox-gamedev' && r.destination === '/index.html'));
 });
 
-test('navigation and the Roblox page link to the 3D gallery', () => {
+test('navigation and the Roblox page link to the asset catalog', () => {
   const navbar = read('../src/components/Navbar.vue');
-  assert.match(navbar, /href:\s*"\/3d-modeling"/);
+  assert.match(navbar, /href:\s*"\/assets"/);
   const lang = read('../src/composables/useLanguage.js');
-  assert.match(lang, /"nav\.modeling": "Modelado 3D"/);
-  assert.match(lang, /"nav\.modeling": "3D Modeling"/);
+  assert.equal(lang.match(/"nav\.modeling": "Assets"/g)?.length, 2);
   const roblox = read('../src/pages/RobloxGameDev.vue');
-  assert.match(roblox, /<ModelingShowcase/);
-  assert.match(roblox, /href="\/3d-modeling"/);
+  assert.doesNotMatch(roblox, /<ModelingShowcase/);
+  assert.match(roblox, /href="\/assets"/);
 });
 
 test('model data is the single source: unique slugs, valid categories and links', () => {
@@ -76,7 +78,8 @@ test('copy stays factual: no inflated or unverified claims', () => {
   assert.equal(guard.stats.bones, 51);
   assert.match(guard.notes.en[0], /official reference files/);
   assert.ok(models.filter((m) => m.stats?.bones).length === 1);
-  assert.match(read('../src/pages/Modeling3D.vue'), /danip\.p/);
+  // own work, not a service offer
+  assert.doesNotMatch(sources, /Need models|Necesitas modelos|New specialty|Nueva especialidad|services:/);
 });
 
 test('counts are formatted with grouping in both languages', () => {

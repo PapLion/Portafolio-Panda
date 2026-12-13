@@ -1,24 +1,14 @@
 <template>
-  <section class="min-h-screen py-8 sm:py-10 md:py-12 bg-black/80" aria-labelledby="ui-title">
+  <section id="ui" class="mt-16 sm:mt-20 scroll-mt-6" aria-labelledby="ui-title">
     <div class="container mx-auto px-4 max-w-6xl">
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-7 sm:mb-9">
-        <a href="/" class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors w-fit">
-          <span aria-hidden="true">←</span><span>{{ copy.back }}</span>
-        </a>
-        <div class="flex items-center gap-4 sm:gap-5">
-          <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / UI</span>
-          <a href="/3d-modeling" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">{{ copy.modeling }} →</a>
-          <LanguageSelector />
-        </div>
-      </div>
 
       <!-- page intro + collection picker -->
       <header class="grid grid-cols-1 lg:grid-cols-[0.78fr_1.22fr] gap-7 lg:gap-10 items-start border-t border-white/20 pt-6 sm:pt-8">
         <div class="lg:pt-1">
           <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">{{ copy.eyebrow }}</p>
-          <h1 id="ui-title" class="mt-3 text-3xl sm:text-4xl md:text-[2.6rem] font-bold manga-text leading-[1.08]">
+          <h2 id="ui-title" class="mt-3 text-3xl sm:text-4xl md:text-[2.6rem] font-bold manga-text leading-[1.08]">
             {{ copy.title }}<span class="block text-white/80 text-xl sm:text-2xl md:text-[1.7rem] mt-2 font-semibold">{{ copy.subtitle }}</span>
-          </h1>
+          </h2>
           <p class="mt-5 text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.intro }}</p>
           <dl class="hero-facts mt-6">
             <div><dt>{{ copy.facts.collections }}</dt><dd>{{ collections.length }}</dd></div>
@@ -212,13 +202,10 @@
       </div>
     </Teleport>
   </section>
-  <Footer />
 </template>
 
 <script setup>
-import { computed, inject, nextTick, onMounted, onUnmounted, ref } from 'vue';
-import LanguageSelector from '../components/LanguageSelector.vue';
-import Footer from '../components/Footer.vue';
+import { computed, inject, nextTick, onUnmounted, ref } from 'vue';
 import { UI_PATH, uiBoards, uiCategories, uiHero, uiImage } from '../data/uiLibrary.js';
 import { RPG_PATH, rpgBoards, rpgCategories, rpgCover, rpgFeatured, rpgImage } from '../data/rpgUiLibrary.js';
 import { urbanBoards, urbanCategories, urbanCover, urbanFullImage, urbanImage } from '../data/urbanUiLibrary.js';
@@ -229,7 +216,6 @@ const lang = computed(() => (currentLanguage.value === 'es' ? 'es' : 'en'));
 
 const content = {
   en: {
-    back: 'Back to Dani.Dev', modeling: '3D Modeling',
     eyebrow: 'UI Engineering · Interface Component Libraries',
     title: 'Roblox UI Systems', subtitle: 'Interface component collections',
     intro: 'Interface component libraries I designed and built in Roblox Studio with Luau, each with its own visual identity. Every image is a real render of the working components, shown on its own, not a game screen.',
@@ -276,7 +262,6 @@ const content = {
     prev: 'Previous', next: 'Next', close: 'Close',
   },
   es: {
-    back: 'Volver a Dani.Dev', modeling: 'Modelado 3D',
     eyebrow: 'Ingeniería de UI · Librerías de componentes',
     title: 'Sistemas de UI en Roblox', subtitle: 'Colecciones de componentes de interfaz',
     intro: 'Librerías de componentes de interfaz que diseñé y construí en Roblox Studio con Luau, cada una con su propia identidad visual. Cada imagen es un render real de los componentes funcionando, mostrados por separado, no una pantalla de juego.',
@@ -416,9 +401,7 @@ const onKey = (e) => {
   else if (e.key === 'ArrowRight') step(1);
 };
 
-let previousTitle = '';
-onMounted(() => { previousTitle = document.title; document.title = 'Roblox UI Systems · Component Libraries | Dani.Dev'; });
-onUnmounted(() => { document.title = previousTitle; document.body.style.overflow = ''; });
+onUnmounted(() => { document.body.style.overflow = ''; });
 </script>
 
 <style scoped>

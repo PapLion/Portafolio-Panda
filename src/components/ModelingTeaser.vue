@@ -12,18 +12,18 @@ import { homeHighlights } from '../data/models3d.js';
 
 const content = {
   en: {
-    eyebrow: 'New specialty',
-    title: '3D Modeling',
-    text: 'Stylized low/mid poly models for games: weapons, props, vehicles and characters, with separate parts and measured triangle counts.',
-    cta: 'View 3D gallery',
-    open: 'open in the 3D gallery',
+    eyebrow: 'Asset catalog',
+    title: 'My own assets',
+    text: '3D models and UI libraries I make on my own: stylized low/mid poly weapons, props, vehicles and characters, plus Roblox interface collections.',
+    cta: 'Open the catalog',
+    open: 'open in the asset catalog',
   },
   es: {
-    eyebrow: 'Nueva especialidad',
-    title: 'Modelado 3D',
-    text: 'Modelos estilizados low/mid poly para juegos: armas, props, vehículos y personajes, con piezas separadas y triángulos medidos.',
-    cta: 'Ver galería 3D',
-    open: 'abrir en la galería 3D',
+    eyebrow: 'Catálogo de assets',
+    title: 'Assets propios',
+    text: 'Modelos 3D y librerías de UI que hago por mi cuenta: armas, props, vehículos y personajes low/mid poly estilizados, y colecciones de interfaz para Roblox.',
+    cta: 'Ver el catálogo',
+    open: 'abrir en el catálogo de assets',
   },
 };
 </script>

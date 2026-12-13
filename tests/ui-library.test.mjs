@@ -10,9 +10,11 @@ const roblox = readFileSync(new URL('../src/pages/RobloxGameDev.vue', import.met
 const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const img = (f) => new URL(`../public${UI_PATH}/${f}`, import.meta.url);
 
-test('/ui is its own route, served by Vercel', () => {
-  assert.match(app, /import UiLibrary from '\.\/pages\/UiLibrary\.vue'/);
-  assert.match(app, /currentPath === '\/ui'/);
+test('/ui still opens, now as the UI section of the asset catalog', () => {
+  const catalog = readFileSync(new URL('../src/pages/AssetCatalog.vue', import.meta.url), 'utf8');
+  assert.match(catalog, /import UiLibrary from '\.\/UiLibrary\.vue'/);
+  assert.match(app, /'\/ui'\]\.includes\(currentPath\)/);
+  assert.match(page, /<section id="ui"/);
   assert.ok(vercel.rewrites.some((r) => r.source === '/ui' && r.destination === '/index.html'));
 });
 
@@ -35,7 +37,7 @@ test('the page shows only UI pieces: no game screens, scenes or flow narrative',
   assert.match(page, /loading="lazy"/);
 });
 
-test('the Roblox page links to /ui instead of showing PIVOT game screens', () => {
-  assert.match(roblox, /href="\/ui"/);
+test('the Roblox page links to the asset catalog instead of showing PIVOT game screens', () => {
+  assert.match(roblox, /href="\/assets"/);
   assert.doesNotMatch(roblox, /PivotShowcase|images\/roblox\/pivot/);
 });
