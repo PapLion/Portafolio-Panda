@@ -31,6 +31,7 @@
       <RobloxGameDev v-if="isRobloxGameDevRoute" />
       <GameDev v-else-if="isGameDevRoute" />
       <AssetCatalog v-else-if="isAssetsRoute" />
+      <Neo v-else-if="isNeoRoute" />
 
       <template v-else>
         <Navbar />
@@ -62,6 +63,7 @@ import RobloxGameDev from './pages/RobloxGameDev.vue';
 import GameDev from './pages/GameDev.vue';
 import AssetCatalog from './pages/AssetCatalog.vue';
 import ModelingTeaser from './components/ModelingTeaser.vue';
+import Neo from './pages/Neo.vue';
 
 // Provide default value to prevent errors in tests or isolated rendering
 const language = inject('language', { t: (key) => key });
@@ -79,6 +81,7 @@ const isRobloxGameDevRoute = currentPath === '/roblox-gamedev';
 const isGameDevRoute = currentPath === '/game-dev';
 // /3d-modeling and /ui are the old routes; they open the same catalog.
 const isAssetsRoute = ['/assets', '/3d-modeling', '/ui'].includes(currentPath);
+const isNeoRoute = currentPath === '/neo';
 
 // Store references for cleanup
 let loadingTimer = null;
