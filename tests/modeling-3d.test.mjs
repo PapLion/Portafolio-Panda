@@ -11,7 +11,11 @@ test('app renders the asset catalog for /assets and the old /3d-modeling and /ui
   assert.match(app, /isAssetsRoute = \['\/assets', '\/3d-modeling', '\/ui'\]\.includes\(currentPath\)/);
   assert.match(app, /<AssetCatalog v-else-if="isAssetsRoute"\s*\/>/);
   const catalog = read('../src/pages/AssetCatalog.vue');
-  assert.match(catalog, /<Modeling3D\s*\/>\s*<UiLibrary\s*\/>/);
+  assert.match(catalog, /<Modeling3D\s*\/>/);
+  // UI experiments sit folded at the end, after the models
+  assert.match(catalog, /<UiLibrary v-if="showUi"\s*\/>/);
+  assert.ok(catalog.indexOf('<Modeling3D') < catalog.indexOf('<UiLibrary'));
+  assert.doesNotMatch(catalog, /href="#ui"/);
   // existing routes and sections stay
   assert.match(app, /<RobloxGameDev v-if="isRobloxGameDevRoute"\s*\/>/);
   assert.match(app, /<RealWork\s*\/>\s*<ModelingTeaser\s*\/>\s*<Skills\s*\/>/);

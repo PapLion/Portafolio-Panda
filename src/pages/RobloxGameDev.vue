@@ -101,9 +101,9 @@
       </section>
 
       <a href="/assets" class="ui-teaser mb-10 sm:mb-12" :aria-label="copy.uiTitle">
-        <img src="/images/ui/hero-1280.webp" srcset="/images/ui/hero-640.webp 640w, /images/ui/hero-1280.webp 1280w" sizes="(min-width: 1024px) 560px, 100vw" width="1280" height="800" alt="" loading="lazy" decoding="async" />
+        <img src="/images/3d/boar-mount/hero-960.webp" srcset="/images/3d/boar-mount/hero-480.webp 480w, /images/3d/boar-mount/hero-960.webp 960w, /images/3d/boar-mount/hero-1600.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" width="960" height="960" alt="" loading="lazy" decoding="async" />
         <span class="ui-teaser-text">
-          <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">Assets · 3D · UI</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">Assets · 3D</span>
           <span class="block mt-2 text-xl sm:text-2xl font-bold">{{ copy.uiTitle }}</span>
           <span class="block mt-2 text-sm text-white/60 leading-relaxed">{{ copy.uiText }}</span>
           <span class="block mt-4 text-xs text-white/80">{{ copy.uiCta }} →</span>
@@ -288,7 +288,7 @@ const content = {
     back: 'Back to Dani.Dev',
     modelingLink: 'Assets',
     uiTitle: 'Asset catalog',
-    uiText: '3D models I make on my own, outside client work, plus Roblox UI collections (PIVOT, and two experimental ones scripted with AI).',
+    uiText: '3D models I make on my own, outside client work.',
     uiCta: 'Open the catalog',
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',
@@ -445,7 +445,7 @@ const content = {
     back: 'Volver a Dani.Dev',
     modelingLink: 'Assets',
     uiTitle: 'Catálogo de assets',
-    uiText: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes, y colecciones de UI para Roblox (PIVOT, y dos experimentales scripteadas con IA).',
+    uiText: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes.',
     uiCta: 'Abrir el catálogo',
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',

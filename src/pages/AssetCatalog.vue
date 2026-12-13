@@ -22,13 +22,19 @@
         <p class="mt-5 max-w-2xl text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.intro }}</p>
         <nav class="mt-6 flex flex-wrap gap-3" :aria-label="copy.sectionsLabel">
           <a href="#modelos" class="section-link">{{ copy.models }}</a>
-          <a href="#ui" class="section-link">{{ copy.ui }}</a>
         </nav>
       </header>
     </div>
 
     <Modeling3D />
-    <UiLibrary />
+
+    <!-- UI experiments: folded away at the end, for whoever looks for them -->
+    <div class="container mx-auto px-4 max-w-6xl mt-20 sm:mt-24">
+      <button type="button" class="ui-toggle" :aria-expanded="showUi" aria-controls="ui" @click="showUi = !showUi">
+        {{ showUi ? copy.uiHide : copy.uiShow }}
+      </button>
+    </div>
+    <UiLibrary v-if="showUi" />
   </div>
   <Footer />
 </template>
@@ -49,28 +55,37 @@ const content = {
     back: 'Back to Dani.Dev',
     eyebrow: 'Asset catalog',
     title: 'My own assets',
-    intro: '3D models I make on my own, outside client work, plus Roblox UI: PIVOT is mine, and two experimental collections are scripted with AI. Each piece is shown as it is, with its real triangle counts, parts and states.',
+    intro: '3D models I make on my own, outside client work. Each piece is shown as it is, with its real triangle counts, parts and states.',
     sectionsLabel: 'Catalog sections',
     models: '3D Models',
-    ui: 'UI',
+    uiShow: 'UI experiments ›',
+    uiHide: 'Hide UI experiments',
   },
   es: {
     back: 'Volver a Dani.Dev',
     eyebrow: 'Catálogo de assets',
     title: 'Assets propios',
-    intro: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes, y UI para Roblox: PIVOT es mía y dos colecciones experimentales están scripteadas con IA. Cada pieza se muestra tal cual, con sus triángulos, piezas y estados reales.',
+    intro: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes. Cada pieza se muestra tal cual, con sus triángulos, piezas y estados reales.',
     sectionsLabel: 'Secciones del catálogo',
     models: 'Modelos 3D',
-    ui: 'UI',
+    uiShow: 'Experimentos de UI ›',
+    uiHide: 'Ocultar experimentos de UI',
   },
 };
 
 const copy = computed(() => content[lang.value]);
 
+// UI stays folded unless the visit comes from an old /ui link or a UI anchor.
+const uiAnchors = ['#ui', '#urban', '#rpg', '#pivot'];
+const showUi = ref(
+  typeof window !== 'undefined' &&
+    (window.location.pathname.replace(/\/+$/, '') === '/ui' || uiAnchors.includes(window.location.hash)),
+);
+
 let previousTitle = '';
 onMounted(async () => {
   previousTitle = document.title;
-  document.title = 'Asset Catalog · 3D & UI | Dani.Dev';
+  document.title = 'Asset Catalog · 3D Models | Dani.Dev';
   // Old /ui links land on the UI section of the catalog.
   if (window.location.pathname.replace(/\/+$/, '') === '/ui' && !window.location.hash) {
     await nextTick();
@@ -99,6 +114,18 @@ onUnmounted(() => {
   color: #000;
 }
 
+.ui-toggle {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.35);
+  transition: color 200ms ease;
+}
+
+.ui-toggle:hover {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.ui-toggle:focus-visible,
 a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;

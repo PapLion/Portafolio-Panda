@@ -1,5 +1,5 @@
 <template>
-  <section id="ui" class="mt-16 sm:mt-20 scroll-mt-6" aria-labelledby="ui-title">
+  <section id="ui" class="mt-8 sm:mt-10 scroll-mt-6" aria-labelledby="ui-title">
     <div class="container mx-auto px-4 max-w-6xl">
 
       <!-- page intro + collection picker -->
