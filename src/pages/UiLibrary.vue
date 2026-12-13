@@ -216,26 +216,26 @@ const lang = computed(() => (currentLanguage.value === 'es' ? 'es' : 'en'));
 
 const content = {
   en: {
-    eyebrow: 'UI Engineering · Interface Component Libraries',
+    eyebrow: 'UI · Interface Component Libraries',
     title: 'Roblox UI Systems', subtitle: 'Interface component collections',
-    intro: 'Interface component libraries I designed and built in Roblox Studio with Luau, each with its own visual identity. Every image is a real render of the working components, shown on its own, not a game screen.',
+    intro: 'Roblox interface component libraries, each with its own visual identity. PIVOT is my own work; Side Street and Vellum are experimental collections scripted with AI. Every image is a real render of the working components, shown on its own, not a game screen.',
     facts: { collections: 'Collections', boards: 'Boards', families: 'Families', tools: 'Built with', engineering: 'Engineering' },
     collectionsLabel: 'Collections',
     open: 'Open', boardsWord: 'boards',
     galleryTitle: 'All PIVOT components', filterLabel: 'Filter by family', all: 'All',
     urban: {
-      badge: 'Collection 03 · Side Street', short: 'Urban Simulator',
+      badge: 'Experimental · AI · Side Street', short: 'Urban Simulator',
       pick: 'District terminal, market, inventory, garage and station vending.',
       title: 'Side Street', subtitle: 'Urban Simulator UI',
       intro: 'An urban game UI collection built around a floating street HUD, a transit directory, a garage showroom, a backpack, market shelves and a vending cabinet. Each interaction has its own layout. Purchases and upgrades share the same local wallet and example state in Studio.',
       engineering: 'Native Roblox GUI',
     },
     rpg: {
-      badge: 'Collection 02 · Vellum',
+      badge: 'Experimental · AI · Vellum',
       short: 'Stylized Fantasy RPG',
       pick: 'Inventory, equipment, skill tree, quests, crafting and commerce components.',
       title: 'Stylized Fantasy RPG', subtitle: 'UI Component Library',
-      intro: 'A fantasy RPG interface library: gilt-framed leather panels, parchment pages and jewel-toned rarity, all with original 2D art. The components work on local example state: items drag between slots, filters and sorting change the grid, skill points follow prerequisites, gear changes the stats on display, and crafting and purchases update materials and gold. It is a UI library, not a game: there are no game systems behind it.',
+      intro: 'A fantasy RPG interface library: gilt-framed leather panels, parchment pages and jewel-toned rarity. The components work on local example state: items drag between slots, filters and sorting change the grid, skill points follow prerequisites, gear changes the stats on display, and crafting and purchases update materials and gold. It is a UI library, not a game: there are no game systems behind it.',
       engineering: 'Reusable Luau modules',
       points: [
         'Custom visual identity: illustrated icons, gilt frames, parchment and rarity, all generated from source.',
@@ -262,26 +262,26 @@ const content = {
     prev: 'Previous', next: 'Next', close: 'Close',
   },
   es: {
-    eyebrow: 'Ingeniería de UI · Librerías de componentes',
+    eyebrow: 'UI · Librerías de componentes',
     title: 'Sistemas de UI en Roblox', subtitle: 'Colecciones de componentes de interfaz',
-    intro: 'Librerías de componentes de interfaz que diseñé y construí en Roblox Studio con Luau, cada una con su propia identidad visual. Cada imagen es un render real de los componentes funcionando, mostrados por separado, no una pantalla de juego.',
+    intro: 'Librerías de componentes de interfaz para Roblox, cada una con su propia identidad visual. PIVOT es trabajo mío; Side Street y Vellum son colecciones experimentales scripteadas con IA. Cada imagen es un render real de los componentes funcionando, mostrados por separado, no una pantalla de juego.',
     facts: { collections: 'Colecciones', boards: 'Láminas', families: 'Familias', tools: 'Hecho con', engineering: 'Ingeniería' },
     collectionsLabel: 'Colecciones',
     open: 'Abrir', boardsWord: 'láminas',
     galleryTitle: 'Todos los componentes de PIVOT', filterLabel: 'Filtrar por familia', all: 'Todo',
     urban: {
-      badge: 'Colección 03 · Side Street', short: 'Simulador urbano',
+      badge: 'Experimental · IA · Side Street', short: 'Simulador urbano',
       pick: 'Terminal del distrito, mercado, inventario, garaje y máquina expendedora.',
       title: 'Side Street', subtitle: 'UI de simulador urbano',
       intro: 'Una colección de UI urbana con un HUD flotante, un directorio de transporte, un garaje, una mochila, estantes de mercado y una máquina expendedora. Cada interacción tiene su propia composición. Las compras y las mejoras comparten la cartera y el estado local de ejemplo en Studio.',
       engineering: 'GUI nativa de Roblox',
     },
     rpg: {
-      badge: 'Colección 02 · Vellum',
+      badge: 'Experimental · IA · Vellum',
       short: 'RPG de fantasía estilizado',
       pick: 'Inventario, equipo, árbol de habilidades, misiones, artesanía y comercio.',
       title: 'RPG de fantasía estilizado', subtitle: 'Librería de componentes de UI',
-      intro: 'Una librería de interfaz para RPG de fantasía: paneles de cuero con marcos dorados, páginas de pergamino y rarezas en tonos de gema, todo con arte 2D original. Los componentes funcionan con estado local de ejemplo: los objetos se arrastran entre huecos, los filtros y el orden cambian la cuadrícula, los puntos de habilidad respetan los requisitos, el equipo cambia las estadísticas mostradas, y la artesanía y las compras actualizan materiales y oro. Es una librería de UI, no un juego: no hay sistemas de juego detrás.',
+      intro: 'Una librería de interfaz para RPG de fantasía: paneles de cuero con marcos dorados, páginas de pergamino y rarezas en tonos de gema. Los componentes funcionan con estado local de ejemplo: los objetos se arrastran entre huecos, los filtros y el orden cambian la cuadrícula, los puntos de habilidad respetan los requisitos, el equipo cambia las estadísticas mostradas, y la artesanía y las compras actualizan materiales y oro. Es una librería de UI, no un juego: no hay sistemas de juego detrás.',
       engineering: 'Módulos Luau reutilizables',
       points: [
         'Identidad visual propia: iconos ilustrados, marcos dorados, pergamino y rarezas, todo generado desde código.',
