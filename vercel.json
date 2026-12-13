@@ -38,6 +38,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/neo",
+      "destination": "/neo/index.html"
+    },
+    {
+      "source": "/neo/",
+      "destination": "/neo/index.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     }
