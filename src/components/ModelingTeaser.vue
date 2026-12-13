@@ -14,14 +14,14 @@ const content = {
   en: {
     eyebrow: 'Asset catalog',
     title: 'My own assets',
-    text: '3D models and UI libraries I make on my own: stylized low/mid poly weapons, props, vehicles and characters, plus Roblox interface collections.',
+    text: '3D models I make on my own: stylized low/mid poly weapons, props, vehicles and characters, plus Roblox UI collections (PIVOT, and two experimental ones scripted with AI).',
     cta: 'Open the catalog',
     open: 'open in the asset catalog',
   },
   es: {
     eyebrow: 'Catálogo de assets',
     title: 'Assets propios',
-    text: 'Modelos 3D y librerías de UI que hago por mi cuenta: armas, props, vehículos y personajes low/mid poly estilizados, y colecciones de interfaz para Roblox.',
+    text: 'Modelos 3D que hago por mi cuenta: armas, props, vehículos y personajes low/mid poly estilizados, y colecciones de UI para Roblox (PIVOT, y dos experimentales scripteadas con IA).',
     cta: 'Ver el catálogo',
     open: 'abrir en el catálogo de assets',
   },
