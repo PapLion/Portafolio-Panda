@@ -1,18 +1,6 @@
 <template>
-  <section class="min-h-screen py-8 sm:py-10 md:py-12 bg-black/80" aria-labelledby="neo-title">
+  <section class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12 bg-black/80" aria-labelledby="neo-title">
     <div class="container mx-auto px-4 max-w-6xl">
-      <!-- Top bar -->
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-7 sm:mb-9">
-        <a href="/" class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors w-fit">
-          <span aria-hidden="true">←</span>
-          <span>{{ copy.back }}</span>
-        </a>
-        <div class="flex items-center gap-4 sm:gap-5">
-          <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / Neo</span>
-          <LanguageSelector />
-        </div>
-      </div>
-
       <!-- Hero -->
       <header class="border-t border-white/20 pt-6 sm:pt-8 mb-12 sm:mb-16">
         <p class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-white/45">{{ copy.eyebrow }}</p>
@@ -180,7 +168,6 @@
 
 <script setup>
 import { computed, inject, ref } from 'vue';
-import LanguageSelector from '../components/LanguageSelector.vue';
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');

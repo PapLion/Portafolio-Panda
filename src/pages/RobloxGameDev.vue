@@ -257,7 +257,7 @@ const activeEvidenceIndex = ref(null);
 
 const content = {
   en: {
-    back: 'Back to Dani.Dev',
+    back: 'Back to Dani.pp',
     modelingLink: 'Assets',
     uiTitle: 'Asset catalog',
     uiText: '3D models I make on my own, outside client work.',
@@ -414,7 +414,7 @@ const content = {
     ],
   },
   es: {
-    back: 'Volver a Dani.Dev',
+    back: 'Volver a Dani.pp',
     modelingLink: 'Assets',
     uiTitle: 'Catálogo de assets',
     uiText: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes.',

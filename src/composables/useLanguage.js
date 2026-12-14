@@ -84,7 +84,7 @@ const translations = {
     "contact.download.cv": "Descargar mi CV",
 
     // Footer
-    "footer.developed": "Desarrollado por Dani.Dev",
+    "footer.developed": "Desarrollado por Dani.pp",
     "footer.rights": "Todos los derechos reservados.",
 
     // Language Selector
@@ -178,7 +178,7 @@ const translations = {
     "contact.download.cv": "Download my Resume",
 
     // Footer
-    "footer.developed": "Developed by Dani.Dev",
+    "footer.developed": "Developed by Dani.pp",
     "footer.rights": "All rights reserved.",
 
     // Language Selector

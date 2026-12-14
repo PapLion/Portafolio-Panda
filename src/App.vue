@@ -6,7 +6,7 @@
     <!-- Loading screen -->
     <div v-if="isLoading" class="fixed inset-0 bg-black z-50 flex items-center justify-center">
       <div class="text-center">
-        <div class="text-3xl font-bold manga-text mb-4 animate-pulse">Dani.Dev</div>
+        <div class="text-3xl font-bold manga-text mb-4 animate-pulse">Dani.pp</div>
         <div class="space-y-2">
           <div class="w-[200px] h-[3px] bg-white/20 rounded-full overflow-hidden">
             <div
@@ -28,12 +28,12 @@
     </div>
 
     <div :class="`relative z-10 transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`">
+      <Navbar />
       <GameDev v-if="isGameDevRoute" />
       <AssetCatalog v-else-if="isAssetsRoute" />
       <Neo v-else-if="isNeoRoute" />
 
       <template v-else>
-        <Navbar />
         <Hero />
         <About />
         <RealWork />
