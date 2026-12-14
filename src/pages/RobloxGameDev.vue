@@ -99,119 +99,12 @@
         </span>
       </a>
 
-      <ProjectCard
+      <!-- Game dev case studies use the same carousel as the home page's Case Studies. -->
+      <Projects
         v-if="part !== 'paid' && part !== 'assets'"
+        :items="carouselStudies"
         :title="copy.caseStudiesTitle"
-        :summary="copy.caseStudiesSummary"
-        badge="Game Dev"
-        :eyebrow="copy.caseStudiesEyebrow"
-        :tags="copy.stack"
-        :more-label="copy.more"
-        @open="openPanel = 'case-study'"
-      >
-        <template #media>
-          <span class="flex flex-wrap justify-center gap-1.5">
-            <span
-              v-for="study in caseStudies"
-              :key="study.id"
-              class="border border-white/30 px-2 py-1 text-[11px] text-white/75"
-            >
-              {{ study.shortTitle || study.title }}
-            </span>
-          </span>
-        </template>
-      </ProjectCard>
-
-      <ProjectModal :open="openPanel === 'case-study'" :label="copy.caseStudiesTitle" :close-label="copy.close" @close="openPanel = null">
-      <section v-if="part !== 'paid'" class="border-2 border-white bg-black/90 p-5 sm:p-7 md:p-8" aria-labelledby="experience-title">
-        <div class="mb-4">
-          <p class="text-xs uppercase tracking-[0.3em] text-white/40">{{ copy.caseStudiesEyebrow }}</p>
-          <h3 id="experience-title" class="mt-2 text-2xl sm:text-3xl font-bold">{{ copy.caseStudiesTitle }}</h3>
-        </div>
-
-        <div
-          class="manga-panel border border-white/35 p-5 sm:p-6 md:p-8 relative overflow-hidden"
-          aria-live="polite"
-        >
-          <div class="flex items-center gap-3 mb-6">
-            <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/45 shrink-0">
-              {{ copy.caseStudyLabel }}
-            </span>
-            <span class="text-[10px] sm:text-xs border border-white/30 px-2 py-1 text-white/60 truncate">
-              {{ activeStudy.category }}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-8">
-            <div>
-              <h4 class="text-2xl sm:text-3xl font-bold">{{ activeStudy.title }}</h4>
-              <p class="mt-3 text-sm sm:text-base text-white/65 leading-relaxed">
-                {{ activeStudy.description }}
-              </p>
-
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span
-                  v-for="tag in activeStudy.tags"
-                  :key="tag"
-                  class="border border-white/20 px-2.5 py-1 text-xs text-white/60"
-                >
-                  {{ tag }}
-                </span>
-              </div>
-            </div>
-
-            <div class="lg:border-l lg:border-white/20 lg:pl-8">
-              <ul class="space-y-3">
-                <li
-                  v-for="highlight in activeStudy.highlights"
-                  :key="highlight"
-                  class="flex gap-3 text-sm text-white/70 leading-relaxed"
-                >
-                  <span class="mt-2 block h-1.5 w-1.5 shrink-0 bg-white" aria-hidden="true"></span>
-                  <span>{{ highlight }}</span>
-                </li>
-              </ul>
-
-              <div v-if="activeStudy.media?.length" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  v-for="item in activeStudy.media"
-                  :key="item.src"
-                  :href="item.href || item.src"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="block border border-white/20 overflow-hidden hover:border-white transition-colors"
-                >
-                  <img :src="item.src" :alt="item.alt" class="w-full aspect-video object-cover" loading="lazy" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="experience-selector mt-3 overflow-x-scroll pb-2">
-          <div class="flex gap-2 min-w-max">
-            <button
-              v-for="(study, index) in caseStudies"
-              :key="study.id"
-              type="button"
-              class="text-left border min-w-[190px] px-4 py-2.5 transition-colors"
-              :class="index === activeIndex
-                ? 'border-white bg-white text-black'
-                : 'border-white/20 text-white/55 hover:border-white/60 hover:text-white'"
-              :aria-pressed="index === activeIndex"
-              @click="selectStudy(index)"
-            >
-              <span class="block text-[9px] uppercase tracking-[0.2em] opacity-60">
-                {{ study.category }}
-              </span>
-              <span class="block mt-1 text-xs sm:text-sm font-medium whitespace-nowrap">
-                {{ study.shortTitle || study.title }}
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
-      </ProjectModal>
+      />
 
       <Teleport to="body">
         <div
@@ -292,6 +185,7 @@
 import { computed, inject, ref } from 'vue';
 import ProjectCard from '../components/ProjectCard.vue';
 import ProjectModal from '../components/ProjectModal.vue';
+import Projects from '../components/Projects.vue';
 
 // On /game-dev the client project sits with paid work and the rest with the case studies.
 defineProps({
@@ -300,7 +194,6 @@ defineProps({
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
-const activeIndex = ref(0);
 const activeEvidenceIndex = ref(null);
 // Which detail panel is open: the paid flagship or the experience areas.
 const openPanel = ref(null);
@@ -711,7 +604,10 @@ const activeEvidence = computed(() => {
   return flagshipEvidence.value[activeEvidenceIndex.value] ?? null;
 });
 const caseStudies = computed(() => copy.value.caseStudies);
-const activeStudy = computed(() => caseStudies.value[activeIndex.value] ?? caseStudies.value[0]);
+// Shaped like the home page's case studies: the tags are the stack.
+const carouselStudies = computed(() =>
+  caseStudies.value.map((study) => ({ ...study, stack: study.tags }))
+);
 
 const openEvidence = (index) => {
   activeEvidenceIndex.value = index;
@@ -733,9 +629,6 @@ const previousEvidence = () => {
   ) % flagshipEvidence.value.length;
 };
 
-const selectStudy = (index) => {
-  activeIndex.value = index;
-};
 </script>
 
 

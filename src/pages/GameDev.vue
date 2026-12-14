@@ -59,9 +59,8 @@
 
       <!-- Work by tier: paid client work, case studies, then the lab. The engine chips filter every tier. -->
       <div id="game-dev-work" class="space-y-14 sm:space-y-16">
+        <template v-for="tier in visibleTiers" :key="tier.id">
         <section
-          v-for="tier in visibleTiers"
-          :key="tier.id"
           :id="`tier-${tier.id}`"
           :aria-labelledby="`tier-title-${tier.id}`"
           class="space-y-6"
@@ -122,11 +121,14 @@
               :project="project"
               :lang="lang"
             />
-            <RobloxGameDev v-if="tier.roblox && tier.id === 'case-study'" part="case-study" />
           </div>
 
           <RobloxGameDev v-if="tier.roblox && tier.id === 'case-study'" part="assets" />
         </section>
+
+        <!-- Game dev case studies, shown like the home page's Case Studies, right after paid work. -->
+        <RobloxGameDev v-if="tier.roblox && tier.id === 'paid'" part="case-study" />
+        </template>
       </div>
 
       <!-- Footer Links -->
@@ -166,7 +168,7 @@ const visibleTiers = computed(() =>
     .map((tier) => {
       const projects = gameDevProjects.filter((p) => p.tier === tier.id && showsEngine(p.engineFamily));
       const roblox = tier.id !== 'lab' && showsEngine('roblox');
-      return { ...tier, projects, roblox, count: projects.length + (roblox ? 1 : 0) };
+      return { ...tier, projects, roblox, count: projects.length + (roblox && tier.id === 'paid' ? 1 : 0) };
     })
     .filter((tier) => tier.count > 0)
 );

@@ -26,7 +26,8 @@ test('Roblox lives inside /game-dev as its own engine section, and the old route
   assert.ok(gameDevEngineSections.some((s) => s.id === 'roblox'), 'missing dedicated Roblox section');
   assert.match(page, /import RobloxGameDev from '\.\/RobloxGameDev\.vue'/);
   assert.match(page, /<RobloxGameDev v-if="tier\.roblox && tier\.id === 'paid'" part="paid"/);
-  assert.match(page, /<RobloxGameDev v-if="tier\.roblox && tier\.id === 'case-study'" part="case-study"/);
+  // The game dev case studies come right after paid work, in the default view and under #roblox.
+  assert.match(page, /<RobloxGameDev v-if="tier\.roblox && tier\.id === 'paid'" part="case-study"/);
   assert.match(page, /window\.location\.hash/);
   assert.match(page, /hashchange/);
   assert.doesNotMatch(page, /href="\/roblox-gamedev"/);
