@@ -1,6 +1,21 @@
 <template>
-  <div>
-      <section v-if="part !== 'case-study'" class="flagship-editorial mb-10 sm:mb-12 border-t border-white/20 pt-5 sm:pt-6" aria-labelledby="roblox-flagship-title">
+  <div :class="part === 'assets' ? '' : 'h-full'">
+      <ProjectCard
+        v-if="part !== 'case-study' && part !== 'assets'"
+        :title="flagship.title"
+        :summary="flagship.summary"
+        :image="flagshipPrimaryEvidence?.src"
+        :image-alt="flagshipPrimaryEvidence?.alt"
+        badge="Roblox"
+        :eyebrow="flagship.status"
+        :tags="flagship.scope.split(' · ')"
+        :media-badge="`${flagshipEvidence.length} ${copy.shots}`"
+        :more-label="copy.more"
+        @open="openPanel = 'paid'"
+      />
+
+      <ProjectModal :open="openPanel === 'paid'" :label="flagship.title" :close-label="copy.close" @close="openPanel = null">
+      <section v-if="part !== 'case-study'" class="flagship-editorial border-2 border-white bg-black/90 p-5 sm:p-7 md:p-8" aria-labelledby="roblox-flagship-title">
         <div class="grid grid-cols-1 lg:grid-cols-[0.72fr_1.28fr] gap-6 lg:gap-10 items-start">
           <div class="lg:pt-2">
             <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">
@@ -72,8 +87,9 @@
           </div>
         </div>
       </section>
+      </ProjectModal>
 
-      <a v-if="part !== 'paid'" href="/assets" class="ui-teaser mb-10 sm:mb-12" :aria-label="copy.uiTitle">
+      <a v-if="part !== 'paid' && part !== 'case-study'" href="/assets" class="ui-teaser" :aria-label="copy.uiTitle">
         <img src="/images/3d/boar-mount/hero-960.webp" srcset="/images/3d/boar-mount/hero-480.webp 480w, /images/3d/boar-mount/hero-960.webp 960w, /images/3d/boar-mount/hero-1600.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" width="960" height="960" alt="" loading="lazy" decoding="async" />
         <span class="ui-teaser-text">
           <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">Assets · 3D</span>
@@ -83,7 +99,31 @@
         </span>
       </a>
 
-      <section v-if="part !== 'paid'" aria-labelledby="experience-title">
+      <ProjectCard
+        v-if="part !== 'paid' && part !== 'assets'"
+        :title="copy.caseStudiesTitle"
+        :summary="copy.caseStudiesSummary"
+        badge="Roblox"
+        :eyebrow="copy.caseStudiesEyebrow"
+        :tags="copy.stack"
+        :more-label="copy.more"
+        @open="openPanel = 'case-study'"
+      >
+        <template #media>
+          <span class="flex flex-wrap justify-center gap-1.5">
+            <span
+              v-for="study in caseStudies"
+              :key="study.id"
+              class="border border-white/30 px-2 py-1 text-[11px] text-white/75"
+            >
+              {{ study.shortTitle || study.title }}
+            </span>
+          </span>
+        </template>
+      </ProjectCard>
+
+      <ProjectModal :open="openPanel === 'case-study'" :label="copy.caseStudiesTitle" :close-label="copy.close" @close="openPanel = null">
+      <section v-if="part !== 'paid'" class="border-2 border-white bg-black/90 p-5 sm:p-7 md:p-8" aria-labelledby="experience-title">
         <div class="mb-4">
           <p class="text-xs uppercase tracking-[0.3em] text-white/40">{{ copy.caseStudiesEyebrow }}</p>
           <h3 id="experience-title" class="mt-2 text-2xl sm:text-3xl font-bold">{{ copy.caseStudiesTitle }}</h3>
@@ -171,6 +211,7 @@
           </div>
         </div>
       </section>
+      </ProjectModal>
 
       <Teleport to="body">
         <div
@@ -249,6 +290,8 @@
 
 <script setup>
 import { computed, inject, ref } from 'vue';
+import ProjectCard from '../components/ProjectCard.vue';
+import ProjectModal from '../components/ProjectModal.vue';
 
 // On /game-dev the client project sits with paid work and the rest with the case studies.
 defineProps({
@@ -259,6 +302,8 @@ const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
 const activeIndex = ref(0);
 const activeEvidenceIndex = ref(null);
+// Which detail panel is open: the paid flagship or the experience areas.
+const openPanel = ref(null);
 
 const content = {
   en: {
@@ -274,6 +319,9 @@ const content = {
     caseStudiesTitle: 'Roblox Game Development Experience',
     caseStudyLabel: 'Experience',
     testimonialsTitle: 'Client feedback',
+    caseStudiesSummary: 'Seven kinds of systems I have built in Roblox Studio, from FPS combat and NPC AI to vehicles and dialogue.',
+    more: 'See more',
+    shots: 'shots',
     close: 'Close',
     previousEvidence: 'Previous screenshot',
     nextEvidence: 'Next screenshot',
@@ -283,6 +331,7 @@ const content = {
       status: 'Client work · 2026',
       role: 'Full-stack Roblox developer',
       title: 'Adaptive Tactical AI & Combat Systems',
+      summary: 'NPC AI, combat and player interaction built into an existing Roblox game, iterated with the client.',
       description: 'Built and integrated NPC AI, combat, player interaction, feedback, and animation systems inside an existing Roblox project, iterating directly from client testing.',
       quote: "You've exceeded my expectations ... absolutely nailing the request.",
       quoteAuthor: 'Roblox client, after testing the NPC system',
@@ -466,6 +515,9 @@ const content = {
     caseStudiesTitle: 'Experiencia en desarrollo en Roblox',
     caseStudyLabel: 'Experiencia',
     testimonialsTitle: 'Opiniones de clientes',
+    caseStudiesSummary: 'Siete tipos de sistemas que he construido en Roblox Studio, desde combate FPS e IA de NPCs hasta vehículos y diálogos.',
+    more: 'Ver más',
+    shots: 'capturas',
     close: 'Cerrar',
     previousEvidence: 'Captura anterior',
     nextEvidence: 'Captura siguiente',
@@ -475,6 +527,7 @@ const content = {
       status: 'Trabajo con cliente · 2026',
       role: 'Full-stack Roblox developer',
       title: 'IA Táctica Adaptativa y Sistemas de Combate',
+      summary: 'IA de NPCs, combate e interacción del jugador dentro de un juego de Roblox ya existente, iterado con el cliente.',
       description: 'Construí e integré IA de NPCs, combate, interacción del jugador, feedback y animaciones dentro de un proyecto existente de Roblox, iterando directamente con pruebas del cliente.',
       quote: 'Superaste mis expectativas ... clavaste por completo lo que pedí.',
       quoteAuthor: 'Cliente de Roblox, después de probar el sistema de NPCs',

@@ -100,3 +100,34 @@ test('/game-dev shows paid work first, then case studies, then a compact lab', (
   assert.match(roblox, /part !== 'case-study'/);
   assert.match(roblox, /part !== 'paid'/);
 });
+
+test('projects show as compact cards and open their full details on demand', () => {
+  const card = readFileSync(new URL('../src/components/ProjectCard.vue', import.meta.url), 'utf8');
+  const modal = readFileSync(new URL('../src/components/ProjectModal.vue', import.meta.url), 'utf8');
+  const realWork = readFileSync(new URL('../src/components/RealWork.vue', import.meta.url), 'utf8');
+
+  // The card never embeds a video player; videos live in the details.
+  assert.doesNotMatch(card, /<video/);
+  assert.match(card, /tags\.slice\(0, 4\)/);
+  assert.match(modal, /<Teleport to="body">/);
+  assert.match(modal, /aria-modal="true"/);
+  assert.match(modal, /keydown\.esc/);
+
+  for (const source of [featured, roblox, realWork]) {
+    assert.match(source, /<ProjectCard/);
+    assert.match(source, /<ProjectModal/);
+  }
+  // Paid work and case studies are laid out as a grid of cards.
+  assert.match(page, /grid grid-cols-1/);
+  assert.match(page, /part="assets"/);
+});
+
+test('every page lets the shared space background show through', () => {
+  const assets = readFileSync(new URL('../src/pages/AssetCatalog.vue', import.meta.url), 'utf8');
+  const neo = readFileSync(new URL('../src/pages/Neo.vue', import.meta.url), 'utf8');
+  assert.match(app, /<SpaceBackground \/>/);
+  for (const source of [page, assets, neo]) {
+    // The page's outer wrapper is the line right after <template>.
+    assert.doesNotMatch(source.split('\n')[1], /bg-black/);
+  }
+});

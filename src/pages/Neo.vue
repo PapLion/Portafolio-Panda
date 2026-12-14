@@ -1,5 +1,5 @@
 <template>
-  <section class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12 bg-black/80" aria-labelledby="neo-title">
+  <section class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12" aria-labelledby="neo-title">
     <div class="container mx-auto px-4 max-w-6xl">
       <!-- Hero -->
       <header class="border-t border-white/20 pt-6 sm:pt-8 mb-12 sm:mb-16">
