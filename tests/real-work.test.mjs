@@ -43,12 +43,14 @@ test('dedicated Roblox/Game Dev page presents systems as experience areas withou
   assert.match(source, /Narrative & Dialogue Systems/);
   assert.match(source, /Simulator Systems/);
   assert.match(source, /Fighting Game Combat/);
-  // Framed as game dev case studies in general, with the seven systems listed on the card.
+  // Framed as game dev case studies in general, shown with the home page's Case Studies carousel.
   assert.match(source, /Game Development Case Studies/);
   assert.match(source, /Casos de estudio de game dev/);
-  assert.match(source, /<template #media>[\s\S]*v-for="study in caseStudies"/);
-  assert.match(source, /caseStudies/);
-  assert.match(source, /activeStudy\.media\?\.length/);
+  assert.match(source, /import Projects from '\.\.\/components\/Projects\.vue'/);
+  assert.match(source, /<Projects[\s\S]*:items="carouselStudies"[\s\S]*:title="copy\.caseStudiesTitle"/);
+  assert.match(source, /stack: study\.tags/);
+  const carousel = readFileSync(new URL('../src/components/Projects.vue', import.meta.url), 'utf8');
+  assert.match(carousel, /props\.items \?\? homeCaseStudies/);
   assert.doesNotMatch(source, /github\.com/i);
   assert.doesNotMatch(source, /Roblox-Scripting-Work/);
 });
@@ -97,34 +99,18 @@ test('flagship project appears before My Knowledge on the home page', () => {
 });
 
 
-test('Roblox/Game Dev experience areas are selectable without numbering or implied order', () => {
+test('game dev case studies are browsed with the home carousel instead of the old selector', () => {
   const source = readFileSync(robloxPagePath, 'utf8');
+  const carousel = readFileSync(new URL('../src/components/Projects.vue', import.meta.url), 'utf8');
 
-  assert.match(source, /activeIndex/);
-  assert.match(source, /activeStudy/);
-  assert.match(source, /selectStudy\(index\)/);
-  assert.match(source, /experience-selector/);
-  assert.match(source, /aria-live="polite"/);
-  assert.doesNotMatch(source, /nextStudy/);
-  assert.doesNotMatch(source, /previousStudy/);
-  assert.doesNotMatch(source, /activeIndex \+ 1/);
-  assert.doesNotMatch(source, /String\(activeIndex \+ 1\)/);
-  assert.doesNotMatch(source, /String\(index \+ 1\)/);
-});
-
-
-test('experience selector uses portfolio-styled scrollbar on compact screens', () => {
-  const source = readFileSync(robloxPagePath, 'utf8');
-
-  assert.match(source, /experience-selector/);
-  assert.match(source, /min-w-\[190px\]/);
-  assert.match(source, /overflow-x-scroll/);
-  assert.match(source, /min-w-max/);
-  assert.match(source, /scrollbar-width:\s*thin/);
-  assert.match(source, /scrollbar-color:/);
-  assert.match(source, /::-webkit-scrollbar/);
-  assert.match(source, /::-webkit-scrollbar-thumb/);
-  assert.match(source, /::-webkit-scrollbar-track/);
+  // The old card, modal and side-scrolling selector are gone from the case studies.
+  assert.doesNotMatch(source, /selectStudy\(index\)/);
+  assert.doesNotMatch(source, /openPanel = 'case-study'/);
+  // Dots, previous/next and the counter come from the shared carousel.
+  assert.match(carousel, /class="case-indicators"/);
+  assert.match(carousel, /@click="prev"/);
+  assert.match(carousel, /@click="next"/);
+  assert.match(carousel, /aria-live="polite"/);
 });
 
 

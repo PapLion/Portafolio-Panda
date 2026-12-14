@@ -9,7 +9,7 @@
         id="case-studies-title"
         class="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 sm:mb-12 text-center section-title"
       >
-        {{ t('case_studies.title') }}
+        {{ title || t('case_studies.title') }}
       </h2>
 
       <div ref="containerRef" class="case-study-container opacity-0 border-2 border-white">
@@ -38,7 +38,7 @@
                 </h3>
 
                 <!-- Role / Context -->
-                <p class="case-role mt-3">
+                <p v-if="caseStudies[current].role" class="case-role mt-3">
                   {{ caseStudies[current].role }}
                 </p>
               </div>
@@ -140,15 +140,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, inject } from 'vue';
+import { ref, computed, onMounted, onUnmounted, inject } from 'vue';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 const language = inject('language', { t: (key) => key });
 const { t } = language;
 
+// Other pages (like /game-dev) can show their own case studies with this same carousel.
+const props = defineProps({
+  items: { type: Array, default: null },
+  title: { type: String, default: '' },
+});
+
 // ─── Case Studies Data ────────────────────────────────────────────────────────
 
-const caseStudies = [
+const homeCaseStudies = [
   {
     id: 1,
     category: 'AI / Machine Learning',
@@ -286,6 +292,8 @@ const caseStudies = [
   },
 ];
 
+const caseStudies = computed(() => props.items ?? homeCaseStudies);
+
 // ─── Carousel Logic ───────────────────────────────────────────────────────────
 
 const current = ref(0);
@@ -301,7 +309,7 @@ const next = () => {
   direction.value = 'next';
   isTransitioning.value = true;
   setTimeout(() => {
-    current.value = current.value === caseStudies.length - 1 ? 0 : current.value + 1;
+    current.value = current.value === caseStudies.value.length - 1 ? 0 : current.value + 1;
     isTransitioning.value = false;
   }, TRANSITION_MS);
 };
@@ -311,7 +319,7 @@ const prev = () => {
   direction.value = 'prev';
   isTransitioning.value = true;
   setTimeout(() => {
-    current.value = current.value === 0 ? caseStudies.length - 1 : current.value - 1;
+    current.value = current.value === 0 ? caseStudies.value.length - 1 : current.value - 1;
     isTransitioning.value = false;
   }, TRANSITION_MS);
 };
