@@ -35,6 +35,7 @@
 
       <template v-else>
         <Hero />
+        <HomeSectionNav />
         <About />
         <RealWork />
         <ModelingTeaser />
@@ -51,6 +52,7 @@
 import { ref, onMounted, onUnmounted, inject } from 'vue';
 import Navbar from './components/Navbar.vue';
 import Hero from './components/Hero.vue';
+import HomeSectionNav from './components/HomeSectionNav.vue';
 import About from './components/About.vue';
 import Skills from './components/Skills.vue';
 import Projects from './components/Projects.vue';

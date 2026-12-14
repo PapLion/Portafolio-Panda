@@ -71,7 +71,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, inject } from 'vue';
-import { BrainCircuit, Layers, Server, Database } from 'lucide-vue-next';
+import { BrainCircuit, Layers, Database, Gamepad2 } from 'lucide-vue-next';
 
 const language = inject('language', { t: (key) => key });
 const { t } = language;
@@ -82,25 +82,13 @@ let observer = null;
 // Domain pillars — tools listed flat as compact badges
 const getPillars = () => [
   {
-    key: 'arch',
-    titleKey: 'skills.pillar.arch.title',
-    descKey: 'skills.pillar.arch.desc',
-    icon: BrainCircuit,
+    key: 'game',
+    titleKey: 'skills.pillar.game.title',
+    descKey: 'skills.pillar.game.desc',
+    icon: Gamepad2,
     tools: [
-      'Design Patterns', 'Data Architecture', 'Algorithms', 'Big O',
-      'Clean Code', 'REST API Design', 'UI/UX', 'QA & Testing',
-      'DevOps', 'OOP', 'FP', 'Reactive',
-    ],
-  },
-  {
-    key: 'ai',
-    titleKey: 'skills.pillar.ai.title',
-    descKey: 'skills.pillar.ai.desc',
-    icon: BrainCircuit,
-    tools: [
-      'Large Language Models', 'LLM Orchestration', 'RAG', 'Agents',
-      'Neural Networks', 'Machine Learning', 'k-Means', 'Decision Trees',
-      'Classification', 'Regression', 'NLP',
+      'Luau', 'Roblox Studio', 'Client / Server', 'NPC AI',
+      'Unity', 'C#', 'Godot', 'GDScript', 'Unreal Engine', 'C++',
     ],
   },
   {
@@ -109,10 +97,9 @@ const getPillars = () => [
     descKey: 'skills.pillar.fullstack.desc',
     icon: Layers,
     tools: [
-      'Next.js', 'Astro', 'Vite', 'React', 'Vue.js',
-      'React Native', 'Flutter', 'Electron', 'Tauri',
-      'Node.js', 'Express', 'FastAPI', 'Django',
-      'JavaScript', 'TypeScript', 'Python',
+      'TypeScript', 'JavaScript', 'React', 'Vue.js', 'Vite', 'Next.js',
+      'Shopify Hydrogen', 'Remix', 'GraphQL', 'Electron',
+      'React Native', 'Expo', 'Tailwind CSS',
     ],
   },
   {
@@ -121,9 +108,17 @@ const getPillars = () => [
     descKey: 'skills.pillar.data.desc',
     icon: Database,
     tools: [
-      'Web Scraping', 'Rotating IPs', 'Network Design',
-      'SQL', 'MongoDB', 'Supabase', 'Firebase',
-      'Vercel', 'Heroku', 'REST', 'WebSockets',
+      'Node.js', 'Python', 'FastAPI', 'SQLite', 'PostgreSQL', 'MySQL',
+      'Supabase', 'REST', 'WebSockets', 'Vercel', 'Railway',
+    ],
+  },
+  {
+    key: 'ai',
+    titleKey: 'skills.pillar.ai.title',
+    descKey: 'skills.pillar.ai.desc',
+    icon: BrainCircuit,
+    tools: [
+      'Language Models', 'PyTorch', 'Tokenizers', 'NLP', 'LLM APIs', 'Agents',
     ],
   },
 ];

@@ -130,19 +130,15 @@ const handleEscapeKey = (event) => {
   }
 };
 
-// Section links (#about, ...) only exist on the home page; elsewhere they point back to it.
+// The home page's own sections (About Me, Skills, Projects, Contact) have their own nav on that page.
 const onHome = typeof window === 'undefined' || /^\/(?:en|es)?\/?$/.test(window.location.pathname);
 const homeHref = (hash) => (onHome ? hash : '/' + hash);
 
 const menuItems = computed(() => [
   { name: t('nav.home'), href: homeHref('#hero') },
-  { name: t('nav.about'), href: homeHref('#about') },
-  { name: t('nav.skills'), href: homeHref('#skills') },
-  { name: t('nav.projects'), href: homeHref('#projects') },
   { name: t('nav.gamedev'), href: "/game-dev" },
   { name: t('nav.modeling'), href: "/assets" },
   { name: 'Neo', href: "/neo" },
-  { name: t('nav.contact'), href: homeHref('#contact') },
 ]);
 
 const handleScroll = () => {

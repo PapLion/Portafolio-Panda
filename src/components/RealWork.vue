@@ -8,8 +8,9 @@
       </div>
 
       <!-- Each client project is a compact card; the full write-up and gallery open on demand. -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <ProjectCard
+          large
           v-for="project in projects"
           :key="project.title"
           :title="project.title"

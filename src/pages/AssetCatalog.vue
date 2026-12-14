@@ -8,17 +8,25 @@
         <p class="mt-5 max-w-2xl text-sm sm:text-base text-white/72 leading-relaxed">{{ copy.intro }}</p>
         <nav class="mt-6 flex flex-wrap gap-3" :aria-label="copy.sectionsLabel">
           <a href="#modelos" class="section-link">{{ copy.models }}</a>
+          <a href="#ui-experiments" class="section-link section-link-quiet" @click.prevent="openUi">{{ copy.uiNav }}</a>
         </nav>
       </header>
     </div>
 
     <Modeling3D />
 
-    <!-- UI experiments: folded away at the end, for whoever looks for them -->
-    <div class="container mx-auto px-4 max-w-6xl mt-20 sm:mt-24">
-      <button type="button" class="ui-toggle" :aria-expanded="showUi" aria-controls="ui" @click="showUi = !showUi">
-        {{ showUi ? copy.uiHide : copy.uiShow }}
-      </button>
+    <!-- UI experiments: a quieter section at the end, folded until opened, but always in sight -->
+    <div id="ui-experiments" class="container mx-auto px-4 max-w-6xl mt-20 sm:mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-4 border-b border-white/15">
+        <div>
+          <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">{{ copy.uiEyebrow }}</p>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold manga-text text-white/80">{{ copy.uiTitle }}</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/50 max-w-2xl">{{ copy.uiText }}</p>
+        </div>
+        <button type="button" class="ui-toggle" :aria-expanded="showUi" aria-controls="ui" @click="showUi = !showUi">
+          {{ showUi ? copy.uiHide : copy.uiShow }}
+        </button>
+      </div>
     </div>
     <UiLibrary v-if="showUi" />
   </div>
@@ -43,7 +51,11 @@ const content = {
     intro: '3D models I make on my own, outside client work. Each piece is shown as it is, with its real triangle counts, parts and states.',
     sectionsLabel: 'Catalog sections',
     models: '3D Models',
-    uiShow: 'UI experiments ›',
+    uiNav: 'UI experiments',
+    uiEyebrow: 'UI · Roblox',
+    uiTitle: 'UI experiments',
+    uiText: 'Interface collections for Roblox games: two experimental ones made with AI help, and PIVOT, my own.',
+    uiShow: 'Show UI experiments',
     uiHide: 'Hide UI experiments',
   },
   es: {
@@ -53,7 +65,11 @@ const content = {
     intro: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes. Cada pieza se muestra tal cual, con sus triángulos, piezas y estados reales.',
     sectionsLabel: 'Secciones del catálogo',
     models: 'Modelos 3D',
-    uiShow: 'Experimentos de UI ›',
+    uiNav: 'Experimentos de UI',
+    uiEyebrow: 'UI · Roblox',
+    uiTitle: 'Experimentos de UI',
+    uiText: 'Colecciones de interfaz para juegos de Roblox: dos experimentales hechas con ayuda de IA y PIVOT, que es mía.',
+    uiShow: 'Ver experimentos de UI',
     uiHide: 'Ocultar experimentos de UI',
   },
 };
@@ -66,6 +82,13 @@ const showUi = ref(
   typeof window !== 'undefined' &&
     (window.location.pathname.replace(/\/+$/, '') === '/ui' || uiAnchors.includes(window.location.hash)),
 );
+
+// The header link opens the UI section and scrolls to it.
+const openUi = async () => {
+  showUi.value = true;
+  await nextTick();
+  document.getElementById('ui-experiments')?.scrollIntoView({ block: 'start' });
+};
 
 let previousTitle = '';
 onMounted(async () => {
@@ -99,15 +122,25 @@ onUnmounted(() => {
   color: #000;
 }
 
+.section-link-quiet {
+  border-color: rgb(255 255 255 / 0.3);
+  color: rgb(255 255 255 / 0.65);
+}
+
 .ui-toggle {
+  align-self: flex-start;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  padding: 0.45rem 0.9rem;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
-  color: rgb(255 255 255 / 0.35);
-  transition: color 200ms ease;
+  color: rgb(255 255 255 / 0.7);
+  transition: color 200ms ease, border-color 200ms ease;
+  cursor: pointer;
 }
 
 .ui-toggle:hover {
-  color: rgb(255 255 255 / 0.7);
+  color: #fff;
+  border-color: #fff;
 }
 
 .ui-toggle:focus-visible,

@@ -89,22 +89,30 @@
             </span>
           </div>
 
-          <!-- The lab stays small: a short heading and a compact list of videos. -->
-          <div v-else class="pt-6 border-t border-white/10">
-            <h2 :id="`tier-title-${tier.id}`" class="text-sm uppercase tracking-[0.24em] text-white/50">
-              {{ tier.title[lang] }}
-            </h2>
-            <p class="mt-1 text-xs text-white/40">{{ tier.subtitle[lang] }}</p>
+          <!-- The lab is a normal, quieter section: smaller heading and smaller cards than the work above. -->
+          <div
+            v-else
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-3 border-b border-white/15"
+          >
+            <div>
+              <p class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-white/40">
+                {{ tier.eyebrow[lang] }}
+              </p>
+              <h2 :id="`tier-title-${tier.id}`" class="mt-1 text-xl sm:text-2xl font-bold manga-text text-white/80">
+                {{ tier.title[lang] }}
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-white/50 max-w-2xl">{{ tier.subtitle[lang] }}</p>
+            </div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-white/40 shrink-0">
+              {{ tier.count }} {{ tier.count === 1 ? copy.projectSingular : copy.projectPlural }}
+            </span>
           </div>
-
-          <LabProjectList v-if="tier.id === 'lab'" :projects="tier.projects" :lang="lang" />
 
           <!-- Each project is a compact card; its full details open on demand. -->
           <div
-            v-else
             :class="[
               'grid grid-cols-1 gap-6',
-              tier.count >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2',
+              tier.id === 'lab' || tier.count >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2',
             ]"
           >
             <RobloxGameDev v-if="tier.roblox && tier.id === 'paid'" part="paid" />
@@ -140,7 +148,6 @@
 <script setup>
 import { computed, inject, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import FeaturedGameProject from '../components/gamedev/FeaturedGameProject.vue';
-import LabProjectList from '../components/gamedev/LabProjectList.vue';
 import RobloxGameDev from './RobloxGameDev.vue';
 import { gameDevEngineSections, gameDevMeta, gameDevProjects, gameDevTiers } from '../data/gameDevProjects.js';
 
