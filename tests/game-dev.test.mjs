@@ -87,7 +87,7 @@ test('video delivery avoids eager downloading of secondary clips and autoplay wi
   assert.doesNotMatch(featured, /View Source on GitHub|Architecture Docs/);
 });
 
-test('/game-dev shows paid work first, then case studies, then a compact lab', () => {
+test('/game-dev shows paid work first, then case studies, then a quieter lab', () => {
   assert.deepEqual(gameDevTiers.map((t) => t.id), ['paid', 'case-study', 'lab']);
   for (const tier of gameDevTiers) {
     for (const lang of ['en', 'es']) assert.ok(tier.title[lang] && tier.subtitle[lang]);
@@ -96,7 +96,10 @@ test('/game-dev shows paid work first, then case studies, then a compact lab', (
     assert.ok(gameDevTiers.some((t) => t.id === project.tier), `${project.id} has no valid tier`);
   }
   assert.equal(gameDevProjects.find((p) => p.id === 'shadow-step-stealth-prototype').tier, 'paid');
-  assert.match(page, /<LabProjectList v-if="tier\.id === 'lab'"/);
+  // The lab shows visible cards too, under a quieter heading; Unity's RPG lives there and Unreal is an own project.
+  assert.doesNotMatch(page, /LabProjectList/);
+  assert.equal(gameDevProjects.find((p) => p.id === 'action-rpg-combat-framework').tier, 'lab');
+  assert.equal(gameDevProjects.find((p) => p.id === 'tactical-stealth-ai').tier, 'case-study');
   assert.match(roblox, /part !== 'case-study'/);
   assert.match(roblox, /part !== 'paid'/);
 });

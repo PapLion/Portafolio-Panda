@@ -109,7 +109,7 @@ export const gameDevTiers = [
 export const gameDevProjects = [
   {
     id: 'action-rpg-combat-framework',
-    tier: 'case-study',
+    tier: 'lab',
     engineFamily: 'unity',
     engine: 'Unity 6.6',
     language: 'C#',
@@ -711,7 +711,7 @@ export const gameDevProjects = [
   },
   {
     id: 'tactical-stealth-ai',
-    tier: 'lab',
+    tier: 'case-study',
     engineFamily: 'unreal',
     engine: 'Unreal Engine 5.8.4',
     language: 'C++',

@@ -38,25 +38,25 @@
       </span>
     </button>
 
-    <div class="p-4 sm:p-5 flex flex-col flex-1">
+    <div :class="['flex flex-col flex-1', large ? 'p-5 sm:p-7' : 'p-4 sm:p-5']">
       <div class="flex flex-wrap items-center gap-2 mb-3">
         <span
           v-if="badge"
-          class="bg-white text-black px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em]"
+          :class="['bg-white text-black px-2 py-0.5 font-bold uppercase tracking-[0.15em]', large ? 'text-xs' : 'text-[10px]']"
         >
           {{ badge }}
         </span>
-        <span v-if="eyebrow" class="text-[10px] uppercase tracking-[0.18em] text-white/50">{{ eyebrow }}</span>
+        <span v-if="eyebrow" :class="['uppercase tracking-[0.18em] text-white/50', large ? 'text-xs' : 'text-[10px]']">{{ eyebrow }}</span>
       </div>
 
-      <h3 class="text-lg sm:text-xl font-bold manga-text leading-tight">{{ title }}</h3>
-      <p class="mt-2 text-sm text-white/65 leading-relaxed">{{ summary }}</p>
+      <h3 :class="['font-bold manga-text leading-tight', large ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl']">{{ title }}</h3>
+      <p :class="['mt-2 text-white/65 leading-relaxed', large ? 'text-base sm:text-lg' : 'text-sm']">{{ summary }}</p>
 
       <div v-if="tags.length" class="mt-4 flex flex-wrap gap-1.5">
         <span
           v-for="tag in tags.slice(0, 4)"
           :key="tag"
-          class="border border-white/25 px-2 py-0.5 text-[11px] text-white/70"
+          :class="['border border-white/25 px-2 py-0.5 text-white/70', large ? 'text-sm' : 'text-[11px]']"
         >
           {{ tag }}
         </span>
@@ -64,7 +64,7 @@
 
       <button
         type="button"
-        class="mt-auto pt-5 self-start text-xs sm:text-sm text-white underline underline-offset-4 decoration-white/40 hover:decoration-white cursor-pointer"
+        :class="['mt-auto pt-5 self-start text-white underline underline-offset-4 decoration-white/40 hover:decoration-white cursor-pointer', large ? 'text-sm sm:text-base' : 'text-xs sm:text-sm']"
         @click="emit('open')"
       >
         {{ moreLabel }} →
@@ -86,6 +86,7 @@ const props = defineProps({
   tags: { type: Array, default: () => [] },
   mediaBadge: { type: String, default: '' },
   moreLabel: { type: String, default: 'See more' },
+  large: { type: Boolean, default: false }, // bigger type and padding, for the home page's flagship work
 });
 
 const emit = defineEmits(['open']);

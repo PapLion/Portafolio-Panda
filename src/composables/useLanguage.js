@@ -10,13 +10,14 @@ const translations = {
     "nav.gamedev": "Game Dev",
     "nav.modeling": "Assets",
     "nav.contact": "Contacto",
+    "nav.sections": "Secciones de esta pagina",
     "nav.cv": "CV",
     "nav.download.cv": "Descargar CV",
 
     // Hero
     "hero.title": "Danilo Lopez",
-    "hero.subtitle": "Full-Stack Multiplatform | LM Engineering | Web3 Solutions",
-    "hero.description": "Creando experiencias digitales que combinan logica, arte y emocion.",
+    "hero.subtitle": "Desarrollador Roblox | Full-Stack | Apps web, de escritorio y móviles",
+    "hero.description": "Programo sistemas de juego en Roblox y construyo apps web, de escritorio y móviles para clientes.",
     "hero.projects": "Ver Proyectos",
     "hero.contact": "Contactarme",
     "hero.cv": "Descargar CV",
@@ -24,26 +25,26 @@ const translations = {
     // About
     "about.title": "Sobre Mi",
     "about.intro":
-      "Soy Danilo Lopez, desarrollador full stack apasionado por crear experiencias digitales que combinan funcionalidad y diseno. Me especializo en tecnologias JavaScript modernas para construir aplicaciones web y moviles.",
+      "Soy Danilo López, desarrollador de 19 años en Ecuador y llevo unos cinco años programando. Trabajo como freelance para varios estudios de juegos de Roblox, sobre todo BloxTop, donde mi rol es programación y scripting.",
     "about.approach":
-      "Mi enfoque va mas alla de solo escribir codigo. Creo que el verdadero valor esta en resolver problemas y comunicar soluciones efectivas que generen impacto real para los usuarios.",
-    "about.philosophy.title": "Mi filosofia de trabajo",
+      "En los proyectos de clientes trabajo full-stack: arquitectura, implementación y comunicación con el cliente. Eso abarca juegos de Roblox, apps de escritorio con Electron, la tienda Shopify Hydrogen de BloxTop, una plataforma de clipping y una wallet cripto móvil. Desde diciembre de 2026 también soy desarrollador en prácticas en un estudio de Roblox.",
+    "about.philosophy.title": "Cómo trabajo",
     "about.philosophy.text":
-      "Veo el desarrollo como una mezcla de logica, diseno y emocion. Busco escribir codigo limpio y mantenible que refleje una intencion clara y resuelva necesidades especificas.",
-    "about.beyond.title": "Mas alla del codigo",
+      "Entrego por partes que el cliente puede probar y ajusto con lo que me dice después de cada prueba. Prefiero entender qué quiere construir antes de escribir código.",
+    "about.beyond.title": "Fuera del trabajo con clientes",
     "about.beyond.text":
-      "Fuera del trabajo, experimento con inteligencias artificiales, diseno sistemas interactivos y exploro nuevas tecnologias que me permitan seguir creciendo como desarrollador.",
+      "Estudio Computación en Línea en la Universidad Agraria del Ecuador y hago proyectos propios: prototipos de juego en Unity, Godot y Unreal, y Neo, un modelo de lenguaje bilingüe.",
 
     // Skills — domain pillars
     "skills.title": "Mis Conocimientos",
-    "skills.pillar.arch.title": "Arquitectura & Ingenieria de Software",
-    "skills.pillar.arch.desc": "El nucleo de mi enfoque ingenieril: construir sistemas que escalan, resisten y evolucionan.",
-    "skills.pillar.ai.title": "Inteligencia Artificial & Machine Learning",
-    "skills.pillar.ai.desc": "Mi mayor especialidad. Desde modelos de lenguaje hasta redes neuronales y ML convencional.",
-    "skills.pillar.fullstack.title": "Ecosistemas Fullstack & Multiplataforma",
-    "skills.pillar.fullstack.desc": "Produzco en cualquier destino: web, escritorio y movil, eligiendo la herramienta correcta para cada contexto.",
-    "skills.pillar.data.title": "Datos, Cloud & Networking",
-    "skills.pillar.data.desc": "Persistencia, despliegue y conectividad: el tejido que mantiene todo en produccion.",
+    "skills.pillar.game.title": "Desarrollo de juegos",
+    "skills.pillar.game.desc": "Mi trabajo principal: sistemas de gameplay en Roblox para estudios y prototipos propios en otros motores.",
+    "skills.pillar.fullstack.title": "Web, escritorio y móvil",
+    "skills.pillar.fullstack.desc": "Apps completas para clientes: tiendas web, apps de escritorio y apps móviles.",
+    "skills.pillar.data.title": "Backend y datos",
+    "skills.pillar.data.desc": "APIs, bases de datos y despliegue para que todo funcione en producción.",
+    "skills.pillar.ai.title": "Modelos de lenguaje e IA",
+    "skills.pillar.ai.desc": "Entreno y evalúo Neo, mi propio modelo de lenguaje, y construyo herramientas sobre modelos de lenguaje.",
 
     // Case Studies
     "case_studies.title": "Casos de Estudio",
@@ -104,13 +105,14 @@ const translations = {
     "nav.gamedev": "Game Dev",
     "nav.modeling": "Assets",
     "nav.contact": "Contact",
+    "nav.sections": "Sections on this page",
     "nav.cv": "Resume",
     "nav.download.cv": "Download Resume",
 
     // Hero
     "hero.title": "Danilo Lopez",
-    "hero.subtitle": "Full-Stack Multiplatform | LM Engineering | Web3 Solutions",
-    "hero.description": "Creating digital experiences that combine logic, art, and emotion.",
+    "hero.subtitle": "Roblox Developer | Full-Stack | Web, Desktop & Mobile Apps",
+    "hero.description": "I program game systems in Roblox and build web, desktop and mobile apps for clients.",
     "hero.projects": "View Projects",
     "hero.contact": "Contact Me",
     "hero.cv": "Download Resume",
@@ -118,26 +120,26 @@ const translations = {
     // About
     "about.title": "About Me",
     "about.intro":
-      "I'm Danilo Lopez, a full stack developer passionate about creating digital experiences that combine functionality and design. I specialize in modern JavaScript technologies to build web and mobile applications.",
+      "I'm Danilo López, a 19-year-old developer based in Ecuador, and I've been programming for about five years. I work freelance for several Roblox game studios, mainly BloxTop, where my role is programming and scripting.",
     "about.approach":
-      "My approach goes beyond just writing code. I believe that true value lies in solving problems and communicating effective solutions that generate real impact for users.",
-    "about.philosophy.title": "My work philosophy",
+      "On client projects I work full-stack: architecture, implementation and communication with the client. That covers Roblox games, Electron desktop apps, BloxTop's Shopify Hydrogen store, a clipping platform and a mobile crypto wallet. Since December 2026 I'm also a practice developer at a Roblox studio.",
+    "about.philosophy.title": "How I work",
     "about.philosophy.text":
-      "I see development as a mix of logic, design, and emotion. I seek to write clean and maintainable code that reflects a clear intention and solves specific needs.",
-    "about.beyond.title": "Beyond coding",
+      "I deliver in pieces the client can test and adjust from their feedback after each test. I'd rather understand what they want to build before I write code.",
+    "about.beyond.title": "Beyond client work",
     "about.beyond.text":
-      "Outside of work, I experiment with artificial intelligence, design interactive systems, and explore new technologies that allow me to continue growing as a developer.",
+      "I study Computación en Línea (online computing) at Universidad Agraria del Ecuador and build my own projects: game prototypes in Unity, Godot and Unreal, and Neo, a bilingual language model.",
 
     // Skills — domain pillars
     "skills.title": "My Knowledge",
-    "skills.pillar.arch.title": "Software Architecture & Engineering",
-    "skills.pillar.arch.desc": "The core of my engineering mindset: building systems that scale, endure, and evolve.",
-    "skills.pillar.ai.title": "Artificial Intelligence & Machine Learning",
-    "skills.pillar.ai.desc": "My deepest speciality. From large language models to neural networks and conventional ML.",
-    "skills.pillar.fullstack.title": "Fullstack & Multiplatform Ecosystems",
-    "skills.pillar.fullstack.desc": "I ship to any target: web, desktop, and mobile — picking the right tool for each context.",
-    "skills.pillar.data.title": "Data, Cloud & Networking",
-    "skills.pillar.data.desc": "Persistence, deployment, and connectivity: the fabric that keeps everything running in production.",
+    "skills.pillar.game.title": "Game Development",
+    "skills.pillar.game.desc": "My main work: gameplay systems in Roblox for studios, plus my own prototypes in other engines.",
+    "skills.pillar.fullstack.title": "Web, Desktop & Mobile",
+    "skills.pillar.fullstack.desc": "Complete apps for clients: web stores, desktop apps and mobile apps.",
+    "skills.pillar.data.title": "Backend & Data",
+    "skills.pillar.data.desc": "APIs, databases and deployment that keep everything running in production.",
+    "skills.pillar.ai.title": "Language Models & AI",
+    "skills.pillar.ai.desc": "I train and evaluate Neo, my own language model, and build tools on top of language models.",
 
     // Case Studies
     "case_studies.title": "Case Studies",
