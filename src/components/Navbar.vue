@@ -9,7 +9,7 @@
       <div class="flex justify-between items-center gap-6 py-3 sm:py-4">
         <div class="text-lg sm:text-xl font-bold header-logo">
           <a href="/" class="hover:text-gray-300 transition-colors">
-            Dani.Dev
+            Dani.pp
           </a>
         </div>
 
@@ -130,15 +130,19 @@ const handleEscapeKey = (event) => {
   }
 };
 
+// Section links (#about, ...) only exist on the home page; elsewhere they point back to it.
+const onHome = typeof window === 'undefined' || /^\/(?:en|es)?\/?$/.test(window.location.pathname);
+const homeHref = (hash) => (onHome ? hash : '/' + hash);
+
 const menuItems = computed(() => [
-  { name: t('nav.home'), href: "#hero" },
-  { name: t('nav.about'), href: "#about" },
-  { name: t('nav.skills'), href: "#skills" },
-  { name: t('nav.projects'), href: "#projects" },
+  { name: t('nav.home'), href: homeHref('#hero') },
+  { name: t('nav.about'), href: homeHref('#about') },
+  { name: t('nav.skills'), href: homeHref('#skills') },
+  { name: t('nav.projects'), href: homeHref('#projects') },
   { name: t('nav.gamedev'), href: "/game-dev" },
   { name: t('nav.modeling'), href: "/assets" },
   { name: 'Neo', href: "/neo" },
-  { name: t('nav.contact'), href: "#contact" },
+  { name: t('nav.contact'), href: homeHref('#contact') },
 ]);
 
 const handleScroll = () => {

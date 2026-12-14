@@ -1,20 +1,6 @@
 <template>
-  <div class="min-h-screen py-8 sm:py-10 md:py-12 bg-black/80">
+  <div class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12 bg-black/80">
     <div class="container mx-auto px-4 max-w-6xl">
-      <!-- top bar -->
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-7 sm:mb-9">
-        <a href="/" class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors w-fit">
-          <span aria-hidden="true">←</span>
-          <span>{{ copy.back }}</span>
-        </a>
-
-        <div class="flex items-center gap-4 sm:gap-5">
-          <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / Assets</span>
-          <a href="/game-dev" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">Game Dev →</a>
-          <LanguageSelector />
-        </div>
-      </div>
-
       <!-- catalog intro -->
       <header class="border-t border-white/20 pt-6 sm:pt-8 mb-10 sm:mb-12">
         <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">{{ copy.eyebrow }}</p>
@@ -41,7 +27,6 @@
 
 <script setup>
 import { computed, inject, nextTick, onMounted, onUnmounted, ref } from 'vue';
-import LanguageSelector from '../components/LanguageSelector.vue';
 import Footer from '../components/Footer.vue';
 import Modeling3D from './Modeling3D.vue';
 import UiLibrary from './UiLibrary.vue';
@@ -52,7 +37,7 @@ const lang = computed(() => (currentLanguage.value === 'es' ? 'es' : 'en'));
 
 const content = {
   en: {
-    back: 'Back to Dani.Dev',
+    back: 'Back to Dani.pp',
     eyebrow: 'Asset catalog',
     title: 'My own assets',
     intro: '3D models I make on my own, outside client work. Each piece is shown as it is, with its real triangle counts, parts and states.',
@@ -62,7 +47,7 @@ const content = {
     uiHide: 'Hide UI experiments',
   },
   es: {
-    back: 'Volver a Dani.Dev',
+    back: 'Volver a Dani.pp',
     eyebrow: 'Catálogo de assets',
     title: 'Assets propios',
     intro: 'Modelos 3D que hago por mi cuenta, aparte del trabajo con clientes. Cada pieza se muestra tal cual, con sus triángulos, piezas y estados reales.',
@@ -85,7 +70,7 @@ const showUi = ref(
 let previousTitle = '';
 onMounted(async () => {
   previousTitle = document.title;
-  document.title = 'Asset Catalog · 3D Models | Dani.Dev';
+  document.title = 'Asset Catalog · 3D Models | Dani.pp';
   // Old /ui links land on the UI section of the catalog.
   if (window.location.pathname.replace(/\/+$/, '') === '/ui' && !window.location.hash) {
     await nextTick();
