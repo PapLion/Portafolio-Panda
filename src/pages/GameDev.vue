@@ -1,5 +1,5 @@
 <template>
-  <section class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12 bg-black/80" aria-labelledby="gamedev-title">
+  <section class="min-h-screen pt-24 sm:pt-28 pb-8 sm:pb-10 md:pb-12" aria-labelledby="gamedev-title">
     <div class="container mx-auto px-4 max-w-6xl">
       <!-- Engine-Agnostic Hero -->
       <header class="border-t border-white/20 pt-6 sm:pt-8 mb-10 sm:mb-12">
@@ -99,7 +99,14 @@
 
           <LabProjectList v-if="tier.id === 'lab'" :projects="tier.projects" :lang="lang" />
 
-          <div v-else class="space-y-10 sm:space-y-12">
+          <!-- Each project is a compact card; its full details open on demand. -->
+          <div
+            v-else
+            :class="[
+              'grid grid-cols-1 gap-6',
+              tier.count >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2',
+            ]"
+          >
             <RobloxGameDev v-if="tier.roblox && tier.id === 'paid'" part="paid" />
             <FeaturedGameProject
               v-for="project in tier.projects"
@@ -109,6 +116,8 @@
             />
             <RobloxGameDev v-if="tier.roblox && tier.id === 'case-study'" part="case-study" />
           </div>
+
+          <RobloxGameDev v-if="tier.roblox && tier.id === 'case-study'" part="assets" />
         </section>
       </div>
 

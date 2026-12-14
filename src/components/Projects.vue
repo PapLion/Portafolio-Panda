@@ -68,9 +68,12 @@
                 </p>
 
                 <!-- Key highlights -->
-                <div v-if="caseStudies[current].highlights?.length" class="mt-6">
-                  <p class="content-label mb-3">{{ t('case_studies.highlights') }}</p>
-                  <ul class="highlights-list">
+                <!-- Highlights stay folded until asked for, so each case reads in a glance. -->
+                <details v-if="caseStudies[current].highlights?.length" :key="current" class="mt-6">
+                  <summary class="content-label cursor-pointer select-none hover:text-white">
+                    {{ t('case_studies.highlights') }}
+                  </summary>
+                  <ul class="highlights-list mt-3">
                     <li
                       v-for="(h, i) in caseStudies[current].highlights"
                       :key="i"
@@ -80,7 +83,7 @@
                       {{ h }}
                     </li>
                   </ul>
-                </div>
+                </details>
               </div>
 
               <!-- Controls -->

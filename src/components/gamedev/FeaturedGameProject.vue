@@ -1,4 +1,18 @@
 <template>
+  <ProjectCard
+    :title="project.title[lang]"
+    :summary="project.subtitle[lang]"
+    :image="project.mainDemo.poster"
+    :image-alt="project.mainDemo.title[lang]"
+    :badge="project.engine"
+    :eyebrow="project.category[lang]"
+    :tags="project.stack"
+    :media-badge="`▶ ${project.mainDemo.duration}`"
+    :more-label="labels.more"
+    @open="open = true"
+  />
+
+  <ProjectModal :open="open" :label="project.title[lang]" :close-label="labels.close" @close="open = false">
   <article
     class="manga-panel border-2 border-white p-5 sm:p-7 md:p-8 bg-black/90"
     :aria-labelledby="`project-title-${project.id}`"
@@ -235,10 +249,13 @@
       </div>
     </div>
   </article>
+  </ProjectModal>
 </template>
 
 <script setup>
 import { computed, ref, watch } from 'vue';
+import ProjectCard from '../ProjectCard.vue';
+import ProjectModal from '../ProjectModal.vue';
 
 const props = defineProps({
   project: {
@@ -251,6 +268,7 @@ const props = defineProps({
   },
 });
 
+const open = ref(false);
 const selectedGroup = ref('all');
 const activeClipId = ref(props.project.clips?.[0]?.id ?? '');
 
@@ -299,6 +317,8 @@ const labels = computed(() =>
         clipsEyebrow: 'Demostraciones por Funcionalidad',
         clipsTitle: 'Clips Cortos de Sistemas',
         filterClips: 'Filtrar clips por sistema',
+        more: 'Ver más',
+        close: 'Cerrar',
       }
     : {
         verification: 'Verification',
@@ -309,6 +329,8 @@ const labels = computed(() =>
         clipsEyebrow: 'Feature Breakdown',
         clipsTitle: 'Short System Demonstrations',
         filterClips: 'Filter clips by system',
+        more: 'See more',
+        close: 'Close',
       }
 );
 </script>

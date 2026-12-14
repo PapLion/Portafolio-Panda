@@ -7,7 +7,33 @@
         <p class="mt-4 text-sm sm:text-base text-white/65 leading-relaxed">{{ copy.intro }}</p>
       </div>
 
-      <article v-for="(project, pIndex) in projects" :key="project.title" :class="['manga-panel border-2 border-white p-5 sm:p-7 relative overflow-hidden', pIndex > 0 ? 'mt-6 sm:mt-8' : '']">
+      <!-- Each client project is a compact card; the full write-up and gallery open on demand. -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <ProjectCard
+          v-for="project in projects"
+          :key="project.title"
+          :title="project.title"
+          :summary="project.summary"
+          :image="project.cover"
+          :image-alt="project.gallery?.[0]?.caption ?? ''"
+          :badge="project.badge"
+          :eyebrow="project.category"
+          :tags="project.stack"
+          :media-badge="project.gallery?.length ? `${project.gallery.length} ${copy.shots}` : ''"
+          :more-label="copy.more"
+          @open="openTitle = project.title"
+        />
+      </div>
+
+      <ProjectModal
+        v-for="project in projects"
+        :key="`detail-${project.title}`"
+        :open="openTitle === project.title"
+        :label="project.title"
+        :close-label="copy.close"
+        @close="openTitle = null"
+      >
+      <article class="manga-panel border-2 border-white bg-black/90 p-5 sm:p-7 relative overflow-hidden">
         <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
           <div class="lg:w-[38%] flex flex-col justify-between">
             <div>
@@ -63,6 +89,7 @@
           </div>
         </div>
       </article>
+      </ProjectModal>
 
       <div class="mt-5 text-center sm:text-right">
         <a
@@ -90,6 +117,8 @@
 <script setup>
 import { computed, inject, ref } from 'vue';
 import ProjectGallery from './ProjectGallery.vue';
+import ProjectCard from './ProjectCard.vue';
+import ProjectModal from './ProjectModal.vue';
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
@@ -110,11 +139,14 @@ const content = {
     prev: 'Previous',
     next: 'Next',
     close: 'Close',
+    more: 'See more',
+    shots: 'screenshots',
     project: {
       category: 'E-commerce / Automation',
       badge: 'Client project',
       title: 'BloxTop',
       role: 'Fullstack Developer · Production client project',
+      summary: 'Live Shopify Hydrogen store for Roblox items: storefront, automated delivery, QA and SEO.',
       description: 'Fullstack contributor on a production Shopify Hydrogen platform for digital Roblox items, working across storefront engineering, automated delivery, commerce flows, QA, and technical SEO.',
       highlights: [
         'Production storefront work across UX, cart/locale flows, selectors, and checkout-facing fixes.',
@@ -130,6 +162,7 @@ const content = {
       badge: "Client project",
       title: 'Pucket',
       role: "Mobile & Web3 developer · Client engagement (~2 months)",
+      summary: "Mobile crypto wallet and exchange for a client, on Ethereum testnets with live market data.",
       description: "Commissioned for a real client over approximately two months. I developed the mobile frontend, Web3 wallet and blockchain integration, and contributed to backend work. The portfolio version for iOS, Android and web demonstrates a self-custody wallet on Ethereum testnets, live CoinGecko market data and a local exchange ledger.",
       highlights: [
         "On-chain (testnets): BIP-39 wallet creation and import, encrypted key storage, ETH and ERC-20 balances, history, and EIP-1559 transactions prepared, signed on the device and broadcast, with confirmation tracking on Ethereum Sepolia and Base Sepolia.",
@@ -159,6 +192,7 @@ const content = {
       badge: 'Client project',
       title: 'Chimero',
       role: 'Sole developer · Chamero client · ~6 months of recurring paid development',
+      summary: 'Desktop app to track anything about your life, local-first, built over six months of paid work.',
       description: "Built and iterated on for client Chamero through approximately six months of recurring paid work, rather than as a one-off personal app. Desktop app for tracking anything about your life: mood, sleep, weight, training, food, symptoms, the people you see, and variables you define yourself. Everything lives in one SQLite file on your machine, with no accounts and no cloud.",
       highlights: [
         "Dashboard you compose: a 12-column grid where widgets drag, resize, make room for each other and come back exactly as you left them, built on pure, unit-tested layout functions.",
@@ -198,11 +232,14 @@ const content = {
     prev: 'Anterior',
     next: 'Siguiente',
     close: 'Cerrar',
+    more: 'Ver más',
+    shots: 'capturas',
     project: {
       category: 'E-commerce / Automatización',
       badge: 'Proyecto cliente',
       title: 'BloxTop',
       role: 'Desarrollador Fullstack · Proyecto cliente en producción',
+      summary: 'Tienda Shopify Hydrogen en producción para ítems de Roblox: storefront, entrega automática, QA y SEO.',
       description: 'Participación fullstack en una plataforma Shopify Hydrogen en producción para ítems digitales de Roblox, cubriendo storefront, entrega automatizada, flujos de comercio, QA y SEO técnico.',
       highlights: [
         'Trabajo de storefront en UX, carrito/locales, selectores y fixes cercanos al checkout.',
@@ -218,6 +255,7 @@ const content = {
       badge: "Proyecto para cliente",
       title: 'Pucket',
       role: "Desarrollador móvil y Web3 · Encargo de cliente (~2 meses)",
+      summary: "Wallet cripto y exchange móvil para un cliente, sobre testnets de Ethereum con datos de mercado en vivo.",
       description: "Encargo real para un cliente durante aproximadamente dos meses. Desarrollé el frontend móvil, la wallet y sus integraciones Web3 y blockchain, y contribuí también a parte del backend. La versión mostrada en el portafolio, hecha con Expo y React Native, incluye una wallet sobre testnets de Ethereum, datos de CoinGecko y un exchange local de demostración.",
       highlights: [
         "On-chain (testnets): creación e importación de wallet BIP-39, claves cifradas, saldos de ETH y ERC-20, historial, y transacciones EIP-1559 preparadas, firmadas en el dispositivo y difundidas, con seguimiento de confirmaciones en Ethereum Sepolia y Base Sepolia.",
@@ -247,6 +285,7 @@ const content = {
       badge: 'Proyecto para cliente',
       title: 'Chimero',
       role: 'Desarrollador principal en solitario · Cliente Chamero · ~6 meses remunerados',
+      summary: 'App de escritorio para registrar cualquier aspecto de tu vida, local, hecha en seis meses de trabajo pagado.',
       description: "Desarrollada y ampliada para el cliente Chamero durante aproximadamente seis meses de trabajo remunerado recurrente, no como un proyecto personal de una sola entrega. App de escritorio para registrar cualquier aspecto de tu vida: ánimo, sueño, peso, entrenamiento, comida, síntomas, las personas que ves y variables que defines tú. Todo vive en un archivo SQLite en tu equipo, sin cuentas ni nube.",
       highlights: [
         "Un dashboard que compones tú: una cuadrícula de 12 columnas donde los widgets se arrastran, cambian de tamaño, se hacen sitio entre sí y vuelven tal como los dejaste, sobre funciones de layout puras y probadas.",
@@ -277,6 +316,8 @@ const content = {
 };
 
 const testimonials = ref([]);
+// Title of the project whose details are open, or null.
+const openTitle = ref(null);
 const copy = computed(() => content[currentLanguage.value] ?? content.en);
 const wide = { thumbW: 480, thumbH: 300, largeW: 1200, largeH: 750, wide: true };
 const tall = { thumbW: 240, thumbH: 519, largeW: 390, largeH: 844 };
@@ -303,9 +344,10 @@ const bloxtopShots = {
 const projects = computed(() => {
   const lang = currentLanguage.value in bloxtopShots ? currentLanguage.value : 'en';
   return [
-    { ...copy.value.project, gallery: bloxtopShots[lang], galleryPath: '/images/bloxtop', featuredShot: true },
-    { ...copy.value.chimero, galleryPath: '/images/chimero', featuredShot: true },
-    { ...copy.value.pucket, galleryPath: '/images/pucket' },
+    { ...copy.value.project, gallery: bloxtopShots[lang], galleryPath: '/images/bloxtop', featuredShot: true, cover: '/images/bloxtop/home-hero-desktop-480.webp' },
+    { ...copy.value.chimero, galleryPath: '/images/chimero', featuredShot: true, cover: '/images/chimero/today-dashboard-480.webp' },
+    // Phone screens sit side by side on the card instead of one cropped screen.
+    { ...copy.value.pucket, galleryPath: '/images/pucket', cover: ['05-home', '07-market', '10-asset-chart-1y'].map((id) => `/images/pucket/${id}-360.webp`) },
   ];
 });
 </script>
