@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
-import { gameDevEngineSections, gameDevMeta, gameDevProjects } from '../src/data/gameDevProjects.js';
+import { gameDevEngineSections, gameDevMeta, gameDevProjects, gameDevTiers } from '../src/data/gameDevProjects.js';
 
 const app = readFileSync(new URL('../src/App.vue', import.meta.url), 'utf8');
 const navbar = readFileSync(new URL('../src/components/Navbar.vue', import.meta.url), 'utf8');
@@ -25,7 +25,8 @@ test('/game-dev is its own route, served by Vercel, and linked from navigation',
 test('Roblox lives inside /game-dev as its own engine section, and the old route redirects there', () => {
   assert.ok(gameDevEngineSections.some((s) => s.id === 'roblox'), 'missing dedicated Roblox section');
   assert.match(page, /import RobloxGameDev from '\.\/RobloxGameDev\.vue'/);
-  assert.match(page, /<RobloxGameDev v-if="section\.id === 'roblox'"/);
+  assert.match(page, /<RobloxGameDev v-if="tier\.roblox && tier\.id === 'paid'" part="paid"/);
+  assert.match(page, /<RobloxGameDev v-if="tier\.roblox && tier\.id === 'case-study'" part="case-study"/);
   assert.match(page, /window\.location\.hash/);
   assert.match(page, /hashchange/);
   assert.doesNotMatch(page, /href="\/roblox-gamedev"/);
@@ -84,4 +85,18 @@ test('video delivery avoids eager downloading of secondary clips and autoplay wi
   assert.match(featured, /muted/);
   assert.doesNotMatch(featured, /autoplay/i);
   assert.doesNotMatch(featured, /View Source on GitHub|Architecture Docs/);
+});
+
+test('/game-dev shows paid work first, then case studies, then a compact lab', () => {
+  assert.deepEqual(gameDevTiers.map((t) => t.id), ['paid', 'case-study', 'lab']);
+  for (const tier of gameDevTiers) {
+    for (const lang of ['en', 'es']) assert.ok(tier.title[lang] && tier.subtitle[lang]);
+  }
+  for (const project of gameDevProjects) {
+    assert.ok(gameDevTiers.some((t) => t.id === project.tier), `${project.id} has no valid tier`);
+  }
+  assert.equal(gameDevProjects.find((p) => p.id === 'shadow-step-stealth-prototype').tier, 'paid');
+  assert.match(page, /<LabProjectList v-if="tier\.id === 'lab'"/);
+  assert.match(roblox, /part !== 'case-study'/);
+  assert.match(roblox, /part !== 'paid'/);
 });

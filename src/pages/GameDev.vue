@@ -57,44 +57,57 @@
         </div>
       </header>
 
-      <!-- Dedicated Engine Sections (Unity, Godot, Unreal, Roblox) -->
-      <div class="space-y-14 sm:space-y-16">
+      <!-- Work by tier: paid client work, case studies, then the lab. The engine chips filter every tier. -->
+      <div id="game-dev-work" class="space-y-14 sm:space-y-16">
         <section
-          v-for="section in visibleSections"
-          :key="section.id"
-          :id="section.id"
-          :aria-labelledby="`engine-section-${section.id}`"
+          v-for="tier in visibleTiers"
+          :key="tier.id"
+          :id="`tier-${tier.id}`"
+          :aria-labelledby="`tier-title-${tier.id}`"
           class="space-y-6"
         >
-          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-white/25">
+          <div
+            v-if="tier.id !== 'lab'"
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-white/25"
+          >
             <div>
               <p class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-white/45">
-                {{ section.badge }}
+                {{ tier.eyebrow[lang] }}
               </p>
               <h2
-                :id="`engine-section-${section.id}`"
+                :id="`tier-title-${tier.id}`"
                 class="mt-1 text-2xl sm:text-3xl font-bold manga-text"
               >
-                {{ section.title[lang] }}
+                {{ tier.title[lang] }}
               </h2>
               <p class="mt-2 text-xs sm:text-sm text-white/65 max-w-2xl">
-                {{ section.subtitle[lang] }}
+                {{ tier.subtitle[lang] }}
               </p>
             </div>
-            <span v-if="section.projects.length" class="text-[11px] uppercase tracking-[0.2em] text-white/45 shrink-0">
-              {{ section.projects.length }} {{ section.projects.length === 1 ? copy.projectSingular : copy.projectPlural }}
+            <span class="text-[11px] uppercase tracking-[0.2em] text-white/45 shrink-0">
+              {{ tier.count }} {{ tier.count === 1 ? copy.projectSingular : copy.projectPlural }}
             </span>
           </div>
 
-          <RobloxGameDev v-if="section.id === 'roblox'" />
+          <!-- The lab stays small: a short heading and a compact list of videos. -->
+          <div v-else class="pt-6 border-t border-white/10">
+            <h2 :id="`tier-title-${tier.id}`" class="text-sm uppercase tracking-[0.24em] text-white/50">
+              {{ tier.title[lang] }}
+            </h2>
+            <p class="mt-1 text-xs text-white/40">{{ tier.subtitle[lang] }}</p>
+          </div>
+
+          <LabProjectList v-if="tier.id === 'lab'" :projects="tier.projects" :lang="lang" />
 
           <div v-else class="space-y-10 sm:space-y-12">
+            <RobloxGameDev v-if="tier.roblox && tier.id === 'paid'" part="paid" />
             <FeaturedGameProject
-              v-for="project in section.projects"
+              v-for="project in tier.projects"
               :key="project.id"
               :project="project"
               :lang="lang"
             />
+            <RobloxGameDev v-if="tier.roblox && tier.id === 'case-study'" part="case-study" />
           </div>
         </section>
       </div>
@@ -118,8 +131,9 @@
 <script setup>
 import { computed, inject, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import FeaturedGameProject from '../components/gamedev/FeaturedGameProject.vue';
+import LabProjectList from '../components/gamedev/LabProjectList.vue';
 import RobloxGameDev from './RobloxGameDev.vue';
-import { gameDevEngineSections, gameDevMeta, gameDevProjects } from '../data/gameDevProjects.js';
+import { gameDevEngineSections, gameDevMeta, gameDevProjects, gameDevTiers } from '../data/gameDevProjects.js';
 
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
@@ -128,18 +142,21 @@ const lang = computed(() => (currentLanguage.value === 'es' ? 'es' : 'en'));
 const selectedEngine = ref('all');
 const meta = computed(() => gameDevMeta[lang.value]);
 
-const visibleSections = computed(() =>
-  gameDevEngineSections
-    .filter((section) => selectedEngine.value === 'all' || selectedEngine.value === section.id)
-    .map((section) => ({
-      ...section,
-      projects: gameDevProjects.filter((p) => p.engineFamily === section.id),
-    }))
-    .filter((section) => section.projects.length > 0 || section.id === 'roblox')
+const showsEngine = (id) => selectedEngine.value === 'all' || selectedEngine.value === id;
+
+// Roblox lives in its own component: its client project is paid work, the rest is case studies.
+const visibleTiers = computed(() =>
+  gameDevTiers
+    .map((tier) => {
+      const projects = gameDevProjects.filter((p) => p.tier === tier.id && showsEngine(p.engineFamily));
+      const roblox = tier.id !== 'lab' && showsEngine('roblox');
+      return { ...tier, projects, roblox, count: projects.length + (roblox ? 1 : 0) };
+    })
+    .filter((tier) => tier.count > 0)
 );
 
-// Each engine has its own anchor (/game-dev#unity, #godot, #unreal, #roblox);
-// no anchor shows every engine.
+// Each engine has its own anchor (/game-dev#unity, #godot, #unreal, #roblox) that
+// filters the page to that engine; no anchor shows every engine.
 const engineIds = gameDevEngineSections.map((section) => section.id);
 
 const selectEngine = (id) => {
@@ -151,7 +168,7 @@ const applyHash = () => {
   const id = window.location.hash.slice(1);
   if (!engineIds.includes(id)) return;
   selectedEngine.value = id;
-  nextTick(() => document.getElementById(id)?.scrollIntoView());
+  nextTick(() => document.getElementById('game-dev-work')?.scrollIntoView());
 };
 
 onMounted(() => {

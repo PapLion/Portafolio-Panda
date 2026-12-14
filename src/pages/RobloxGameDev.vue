@@ -1,6 +1,6 @@
 <template>
   <div>
-      <section class="flagship-editorial mb-10 sm:mb-12 border-t border-white/20 pt-5 sm:pt-6" aria-labelledby="roblox-flagship-title">
+      <section v-if="part !== 'case-study'" class="flagship-editorial mb-10 sm:mb-12 border-t border-white/20 pt-5 sm:pt-6" aria-labelledby="roblox-flagship-title">
         <div class="grid grid-cols-1 lg:grid-cols-[0.72fr_1.28fr] gap-6 lg:gap-10 items-start">
           <div class="lg:pt-2">
             <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40">
@@ -73,7 +73,7 @@
         </div>
       </section>
 
-      <a href="/assets" class="ui-teaser mb-10 sm:mb-12" :aria-label="copy.uiTitle">
+      <a v-if="part !== 'paid'" href="/assets" class="ui-teaser mb-10 sm:mb-12" :aria-label="copy.uiTitle">
         <img src="/images/3d/boar-mount/hero-960.webp" srcset="/images/3d/boar-mount/hero-480.webp 480w, /images/3d/boar-mount/hero-960.webp 960w, /images/3d/boar-mount/hero-1600.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" width="960" height="960" alt="" loading="lazy" decoding="async" />
         <span class="ui-teaser-text">
           <span class="block text-[10px] uppercase tracking-[0.22em] text-white/40">Assets · 3D</span>
@@ -83,7 +83,7 @@
         </span>
       </a>
 
-      <section aria-labelledby="experience-title">
+      <section v-if="part !== 'paid'" aria-labelledby="experience-title">
         <div class="mb-4">
           <p class="text-xs uppercase tracking-[0.3em] text-white/40">{{ copy.caseStudiesEyebrow }}</p>
           <h3 id="experience-title" class="mt-2 text-2xl sm:text-3xl font-bold">{{ copy.caseStudiesTitle }}</h3>
@@ -231,7 +231,7 @@
         </div>
       </Teleport>
 
-      <section v-if="testimonials.length" class="mt-10 sm:mt-12" :aria-label="copy.testimonialsTitle">
+      <section v-if="testimonials.length && part !== 'paid'" class="mt-10 sm:mt-12" :aria-label="copy.testimonialsTitle">
         <h3 class="text-xl sm:text-2xl font-bold mb-5">{{ copy.testimonialsTitle }}</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <blockquote
@@ -250,6 +250,11 @@
 <script setup>
 import { computed, inject, ref } from 'vue';
 
+// On /game-dev the client project sits with paid work and the rest with the case studies.
+defineProps({
+  part: { type: String, default: 'all' }, // 'all' | 'paid' | 'case-study'
+});
+
 const language = inject('language', { currentLanguage: ref('en') });
 const currentLanguage = language.currentLanguage ?? ref('en');
 const activeIndex = ref(0);
@@ -266,7 +271,7 @@ const content = {
     title: 'Roblox / Game Development',
     intro: 'Client work, gameplay systems, and things I have built over the years in Roblox Studio.',
     caseStudiesEyebrow: 'Core capabilities',
-    caseStudiesTitle: 'Game Development Experience',
+    caseStudiesTitle: 'Roblox Game Development Experience',
     caseStudyLabel: 'Experience',
     testimonialsTitle: 'Client feedback',
     close: 'Close',
@@ -423,7 +428,7 @@ const content = {
     title: 'Roblox / Game Development',
     intro: 'Trabajo con clientes, sistemas de gameplay y cosas que he construido durante años en Roblox Studio.',
     caseStudiesEyebrow: 'Capacidades principales',
-    caseStudiesTitle: 'Experiencia en desarrollo',
+    caseStudiesTitle: 'Experiencia en desarrollo en Roblox',
     caseStudyLabel: 'Experiencia',
     testimonialsTitle: 'Opiniones de clientes',
     close: 'Cerrar',

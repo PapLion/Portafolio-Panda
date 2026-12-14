@@ -74,9 +74,42 @@ export const gameDevEngineSections = [
   },
 ];
 
+// Page order on /game-dev: paid client work first, then case studies, then the
+// lab (quick prototypes made to learn, shown small at the end).
+export const gameDevTiers = [
+  {
+    id: 'paid',
+    eyebrow: { en: 'Paid work', es: 'Trabajo pagado' },
+    title: { en: 'Client Projects', es: 'Proyectos para clientes' },
+    subtitle: {
+      en: 'Real commissions, paid by clients.',
+      es: 'Encargos reales, pagados por clientes.',
+    },
+  },
+  {
+    id: 'case-study',
+    eyebrow: { en: 'Case studies', es: 'Casos de estudio' },
+    title: { en: 'Own Projects', es: 'Proyectos propios' },
+    subtitle: {
+      en: 'Complete systems I built on my own, and experience built up in each engine.',
+      es: 'Sistemas completos que construí por mi cuenta y experiencia acumulada en cada motor.',
+    },
+  },
+  {
+    id: 'lab',
+    eyebrow: { en: 'Lab', es: 'Laboratorio' },
+    title: { en: 'Lab', es: 'Laboratorio' },
+    subtitle: {
+      en: 'Quick prototypes built to learn, AI-assisted.',
+      es: 'Prototipos rápidos hechos para aprender, con ayuda de IA.',
+    },
+  },
+];
+
 export const gameDevProjects = [
   {
     id: 'action-rpg-combat-framework',
+    tier: 'case-study',
     engineFamily: 'unity',
     engine: 'Unity 6.6',
     language: 'C#',
@@ -266,6 +299,7 @@ export const gameDevProjects = [
   },
   {
     id: 'advanced-fps-framework',
+    tier: 'case-study',
     engineFamily: 'godot',
     engine: 'Godot 4.7.2',
     language: 'Typed GDScript',
@@ -503,6 +537,7 @@ export const gameDevProjects = [
   },
   {
     id: 'shadow-step-stealth-prototype',
+    tier: 'paid',
     engineFamily: 'godot',
     engine: 'Godot 4.7.2',
     language: 'Typed GDScript',
@@ -676,6 +711,7 @@ export const gameDevProjects = [
   },
   {
     id: 'tactical-stealth-ai',
+    tier: 'lab',
     engineFamily: 'unreal',
     engine: 'Unreal Engine 5.8.4',
     language: 'C++',
