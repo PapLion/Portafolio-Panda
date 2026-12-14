@@ -489,6 +489,179 @@ export const gameDevProjects = [
     ],
   },
   {
+    id: 'shadow-step-stealth-prototype',
+    engineFamily: 'godot',
+    engine: 'Godot 4.7.2',
+    language: 'Typed GDScript',
+    tooling: 'Forward+ · NavigationAgent3D · Shaders',
+    status: {
+      en: 'Client Work · Paid',
+      es: 'Trabajo para Cliente · Pagado',
+    },
+    category: {
+      en: 'Stealth Prototype',
+      es: 'Prototipo de Sigilo',
+    },
+    title: {
+      en: 'Shadow Step — 3D Stealth Prototype (Godot 4)',
+      es: 'Shadow Step — Prototipo de Sigilo 3D (Godot 4)',
+    },
+    subtitle: {
+      en: 'Paid Rapid Prototype: Patrol AI, Vision Cones, Bush Hiding & Full Game Loop',
+      es: 'Prototipo Rápido Pagado: IA de Patrulla, Conos de Visión, Escondites y Loop Completo',
+    },
+    description: {
+      en: 'A playable third-person stealth prototype commissioned by a client as a rapid build. Sentries patrol on navigation meshes, spot the player with vision cones and line-of-sight raycasts, and escalate from patrolling to suspicious, alerted, and chasing before searching the last known position. The player can jump into bushes to hide, get caught and restart, or reach the extraction gate to finish the level, with two maps, two playable characters, and a main menu.',
+      es: 'Un prototipo jugable de sigilo en tercera persona encargado por un cliente como trabajo rápido. Los guardias patrullan sobre navmesh, detectan al jugador con conos de visión y raycasts de línea de vista, y pasan de patrulla a sospecha, alerta y persecución antes de buscar en la última posición conocida. El jugador puede saltar dentro de arbustos para esconderse, ser atrapado y reiniciar, o llegar a la salida para completar el nivel, con dos mapas, dos personajes jugables y menú principal.',
+    },
+    scopeNote: {
+      en: 'Scope: Paid client work. I built the initial blockout and all of the gameplay code; models, sounds, and other assets are AI-generated placeholder mockups, not part of my delivery.',
+      es: 'Alcance: Trabajo pagado para un cliente. Hice la maqueta inicial y todo el código de gameplay; los modelos, sonidos y demás assets son mockups generados con IA como placeholder, no forman parte de mi entrega.',
+    },
+    repoUrl:
+      'https://github.com/PapLion/Godot-Scripting-Work/tree/main/Godot-Systems-Lab/02-Stealth-Prototype',
+    docsUrl:
+      'https://github.com/PapLion/Godot-Scripting-Work/blob/main/Godot-Systems-Lab/02-Stealth-Prototype/README.md',
+    stack: [
+      'Godot 4.7.2',
+      'Typed GDScript',
+      'NavigationAgent3D',
+      'Godot Shaders',
+      'Headless QA Tests',
+    ],
+    verification: {
+      en: [
+        'Headless QA suite: 70 passed, 0 failed',
+        'Full loop playable: menu, two maps, caught & restart, extraction',
+        'Showcase clips recorded from the running project',
+      ],
+      es: [
+        'Suite QA headless: 70 aprobadas, 0 fallidas',
+        'Loop completo jugable: menú, dos mapas, captura y reinicio, extracción',
+        'Clips del showcase grabados desde el proyecto en ejecución',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/godot-stealth/05_client_highlights.mp4',
+      poster: '/images/game-dev/godot-stealth/05_client_highlights-poster.webp',
+      duration: '0:48',
+      format: '720p30',
+      title: {
+        en: 'Client Highlights Montage',
+        es: 'Resumen de Highlights para el Cliente',
+      },
+      caption: {
+        en: 'Highlight montage of the running Godot 4.7.2 prototype: movement, guard AI states, bush hiding, getting caught, and extraction.',
+        es: 'Montaje de highlights del prototipo en Godot 4.7.2 en ejecución: movimiento, estados de la IA del guardia, escondite en arbustos, captura y extracción.',
+      },
+    },
+    systems: [
+      {
+        title: {
+          en: 'Player Controller & Third-Person Camera',
+          es: 'Controlador del Jugador y Cámara en Tercera Persona',
+        },
+        detail: {
+          en: 'CharacterBody3D controller with camera-relative movement, sprint, jump, and an orbiting third-person camera with pitch limits, shared by both playable characters.',
+          es: 'Controlador CharacterBody3D con movimiento relativo a la cámara, sprint, salto y cámara orbital en tercera persona con límites de inclinación, compartido por los dos personajes.',
+        },
+      },
+      {
+        title: {
+          en: '4-State Patrol AI & Vision Cones',
+          es: 'IA de Patrulla de 4 Estados y Conos de Visión',
+        },
+        detail: {
+          en: 'PATROLLING → SUSPICIOUS → ALERTED → CHASING using NavigationAgent3D on runtime-baked navmeshes, raycast line of sight blocked by walls, last-known-position search, and a wall-clipped vision cone shader.',
+          es: 'PATROLLING → SUSPICIOUS → ALERTED → CHASING con NavigationAgent3D sobre navmeshes horneados en ejecución, línea de vista por raycast bloqueada por muros, búsqueda en la última posición y shader de cono de visión recortado por paredes.',
+        },
+      },
+      {
+        title: {
+          en: 'Bush Hiding',
+          es: 'Escondite en Arbustos',
+        },
+        detail: {
+          en: 'The player has to jump into a bush Area3D to hide; walking next to or through one never auto-hides, and hidden players are ignored by searching guards.',
+          es: 'El jugador tiene que saltar dentro del Area3D de un arbusto para esconderse; caminar al lado o a través nunca lo esconde, y los guardias que buscan no lo ven mientras está oculto.',
+        },
+      },
+      {
+        title: {
+          en: 'Game Loop, Menu & HUD',
+          es: 'Loop de Juego, Menú y HUD',
+        },
+        detail: {
+          en: 'Main menu with character and map selection, caught screen with auto-restart that keeps the selection, extraction gate with Level Complete, stealth HUD, and an F3 diagnostics overlay.',
+          es: 'Menú principal con selección de personaje y mapa, pantalla de captura con reinicio automático que conserva la selección, salida con Level Complete, HUD de sigilo y overlay de diagnóstico con F3.',
+        },
+      },
+    ],
+    clipGroups: [
+      { id: 'all', label: { en: 'All Clips', es: 'Todos' } },
+      { id: 'player', label: { en: 'Movement & Hiding', es: 'Movimiento y Escondite' } },
+      { id: 'ai-loop', label: { en: 'Guard AI & Game Loop', es: 'IA y Loop de Juego' } },
+    ],
+    clips: [
+      {
+        id: 'shadow-step-player-movement',
+        group: 'player',
+        src: '/videos/game-dev/godot-stealth/01_player_movement.mp4',
+        poster: '/images/game-dev/godot-stealth/01_player_movement-poster.webp',
+        title: {
+          en: 'Player Movement & Camera',
+          es: 'Movimiento del Jugador y Cámara',
+        },
+        caption: {
+          en: 'Walking, sprinting, jumping, and orbiting the camera around the courtyard map.',
+          es: 'Caminar, correr, saltar y orbitar la cámara por el mapa del patio.',
+        },
+      },
+      {
+        id: 'shadow-step-npc-ai',
+        group: 'ai-loop',
+        src: '/videos/game-dev/godot-stealth/02_npc_ai_states.mp4',
+        poster: '/images/game-dev/godot-stealth/02_npc_ai_states-poster.webp',
+        title: {
+          en: 'Guard AI States',
+          es: 'Estados de la IA del Guardia',
+        },
+        caption: {
+          en: 'A sentry patrols, becomes suspicious, alerts, chases, searches the last known position behind cover, and returns to patrol.',
+          es: 'Un guardia patrulla, sospecha, se alerta, persigue, busca en la última posición conocida detrás de cobertura y vuelve a patrullar.',
+        },
+      },
+      {
+        id: 'shadow-step-bush-hiding',
+        group: 'player',
+        src: '/videos/game-dev/godot-stealth/03_stealth_bush_hiding.mp4',
+        poster: '/images/game-dev/godot-stealth/03_stealth_bush_hiding-poster.webp',
+        title: {
+          en: 'Jump-In Bush Hiding',
+          es: 'Escondite Saltando al Arbusto',
+        },
+        caption: {
+          en: 'Standing next to a bush without auto-hiding, jumping in, letting a searching sentry pass by, and leaping back out.',
+          es: 'Quedarse junto a un arbusto sin esconderse solo, saltar dentro, dejar pasar a un guardia que busca y salir de un salto.',
+        },
+      },
+      {
+        id: 'shadow-step-full-loop',
+        group: 'ai-loop',
+        src: '/videos/game-dev/godot-stealth/04_complete_gameplay_and_caught.mp4',
+        poster: '/images/game-dev/godot-stealth/04_complete_gameplay_and_caught-poster.webp',
+        title: {
+          en: 'Full Loop: Caught, Hide & Extract',
+          es: 'Loop Completo: Captura, Escondite y Salida',
+        },
+        caption: {
+          en: 'Menu selection, getting caught and restarting, hiding in a garden bush, and escaping through the extraction gate to Level Complete.',
+          es: 'Selección en el menú, ser atrapado y reiniciar, esconderse en un arbusto del jardín y escapar por la salida hasta Level Complete.',
+        },
+      },
+    ],
+  },
+  {
     id: 'tactical-stealth-ai',
     engineFamily: 'unreal',
     engine: 'Unreal Engine 5.8.4',
