@@ -318,6 +318,41 @@ const content = {
           alt: 'Roblox Studio development view showing NPC setup and animation workflow.',
           label: 'Studio Workflow & Animation Setup · Development and integration inside Roblox Studio.',
         },
+        {
+          src: '/images/roblox/flagship/npc-patrol-los.webp',
+          alt: 'Guard NPC on patrol with a debug overlay showing state, speed, target distance and a clear line of sight to the player.',
+          label: 'Patrol & Line of Sight · Debug overlay with state, WalkSpeed, target distance and vision checks.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-search-blocked.webp',
+          alt: 'Guard NPC in search state with its vision cone on the floor and line of sight blocked by a wall.',
+          label: 'Search State · Vision cone on the floor; line of sight blocked by geometry, so the guard keeps searching.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-combat-lobby.webp',
+          alt: 'Guard NPC in combat state drawing its weapon, with predicted path dots leading toward the player.',
+          label: 'Combat Engage · Weapon out, line of sight confirmed and predicted path toward the player.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-combat-corridor.webp',
+          alt: 'Guard NPC chasing the player down a corridor in combat state while calling out to fire.',
+          label: 'Combat Pursuit · Guard pushes down a corridor with its path shown as dots and a fire callout.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-fire-command.webp',
+          alt: 'Combat zone highlighted in red on the floor while the guard calls out to open fire.',
+          label: 'Fire Callout · Combat zone on the floor and NPC voice lines in chat.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-surrender-cover.webp',
+          alt: 'Guard NPC in surrender state behind cover, with the overlay showing zero speed and line of sight blocked.',
+          label: 'Surrender State · Guard stops behind cover; overlay shows speed 0 and line of sight blocked.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-lobby-overview.webp',
+          alt: 'Overview of the office lobby where the guard NPC patrols, seen through glass walls.',
+          label: 'Test Area Overview · Office lobby used to test patrol routes and combat.',
+        },
       ],
     },
     caseStudies: [
@@ -474,6 +509,41 @@ const content = {
           src: '/images/roblox/flagship/studio-workflow.webp',
           alt: 'Vista de desarrollo en Roblox Studio mostrando setup de NPC y workflow de animación.',
           label: 'Workflow de Studio y animación · Desarrollo e integración dentro de Roblox Studio.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-patrol-los.webp',
+          alt: 'NPC guardia en patrulla con un overlay de depuración que muestra estado, velocidad, distancia al objetivo y línea de visión despejada hacia el jugador.',
+          label: 'Patrulla y línea de visión · Overlay de depuración con estado, WalkSpeed, distancia al objetivo y chequeos de visión.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-search-blocked.webp',
+          alt: 'NPC guardia en estado de búsqueda con su cono de visión en el suelo y la línea de visión bloqueada por una pared.',
+          label: 'Estado de búsqueda · Cono de visión en el suelo; la línea de visión choca con la geometría y el guardia sigue buscando.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-combat-lobby.webp',
+          alt: 'NPC guardia en estado de combate sacando el arma, con puntos de ruta prevista hacia el jugador.',
+          label: 'Entrada en combate · Arma fuera, línea de visión confirmada y ruta prevista hacia el jugador.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-combat-corridor.webp',
+          alt: 'NPC guardia persiguiendo al jugador por un pasillo en estado de combate mientras ordena disparar.',
+          label: 'Persecución en combate · El guardia avanza por el pasillo con su ruta en puntos y la orden de disparo.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-fire-command.webp',
+          alt: 'Zona de combate marcada en rojo en el suelo mientras el guardia ordena abrir fuego.',
+          label: 'Orden de disparo · Zona de combate en el suelo y líneas de voz del NPC en el chat.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-surrender-cover.webp',
+          alt: 'NPC guardia en estado de rendición detrás de una cobertura, con el overlay mostrando velocidad cero y la línea de visión bloqueada.',
+          label: 'Estado de rendición · El guardia se detiene tras una cobertura; el overlay muestra velocidad 0 y visión bloqueada.',
+        },
+        {
+          src: '/images/roblox/flagship/npc-lobby-overview.webp',
+          alt: 'Vista general del lobby de oficinas donde patrulla el NPC guardia, vista a través de paredes de vidrio.',
+          label: 'Vista del área de pruebas · Lobby de oficinas usado para probar rutas de patrulla y combate.',
         },
       ],
     },
