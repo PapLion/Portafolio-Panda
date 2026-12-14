@@ -103,15 +103,24 @@
         v-if="part !== 'paid' && part !== 'assets'"
         :title="copy.caseStudiesTitle"
         :summary="copy.caseStudiesSummary"
-        badge="Roblox"
+        badge="Game Dev"
         :eyebrow="copy.caseStudiesEyebrow"
         :tags="copy.stack"
-        image="/images/roblox/flagship/fps-combat.webp"
-        :image-alt="copy.caseStudiesTitle"
-        :media-badge="`${caseStudies.length} ${copy.systems}`"
         :more-label="copy.more"
         @open="openPanel = 'case-study'"
-      />
+      >
+        <template #media>
+          <span class="flex flex-wrap justify-center gap-1.5">
+            <span
+              v-for="study in caseStudies"
+              :key="study.id"
+              class="border border-white/30 px-2 py-1 text-[11px] text-white/75"
+            >
+              {{ study.shortTitle || study.title }}
+            </span>
+          </span>
+        </template>
+      </ProjectCard>
 
       <ProjectModal :open="openPanel === 'case-study'" :label="copy.caseStudiesTitle" :close-label="copy.close" @close="openPanel = null">
       <section v-if="part !== 'paid'" class="border-2 border-white bg-black/90 p-5 sm:p-7 md:p-8" aria-labelledby="experience-title">
@@ -306,14 +315,13 @@ const content = {
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',
     intro: 'Client work, gameplay systems, and things I have built over the years in Roblox Studio.',
-    caseStudiesEyebrow: 'Core capabilities',
-    caseStudiesTitle: 'Roblox Game Development Experience',
+    caseStudiesEyebrow: 'Case studies',
+    caseStudiesTitle: 'Game Development Case Studies',
     caseStudyLabel: 'Experience',
     testimonialsTitle: 'Client feedback',
-    caseStudiesSummary: 'Seven kinds of systems I have built in Roblox Studio, from FPS combat and NPC AI to vehicles and dialogue.',
+    caseStudiesSummary: 'Seven kinds of gameplay systems I have built, from FPS combat and NPC AI to vehicles and dialogue.',
     more: 'See more',
     shots: 'shots',
-    systems: 'systems',
     close: 'Close',
     previousEvidence: 'Previous screenshot',
     nextEvidence: 'Next screenshot',
@@ -503,14 +511,13 @@ const content = {
     eyebrow: 'Roblox / Game Development',
     title: 'Roblox / Game Development',
     intro: 'Trabajo con clientes, sistemas de gameplay y cosas que he construido durante años en Roblox Studio.',
-    caseStudiesEyebrow: 'Capacidades principales',
-    caseStudiesTitle: 'Experiencia en desarrollo en Roblox',
+    caseStudiesEyebrow: 'Casos de estudio',
+    caseStudiesTitle: 'Casos de estudio de game dev',
     caseStudyLabel: 'Experiencia',
     testimonialsTitle: 'Opiniones de clientes',
-    caseStudiesSummary: 'Siete tipos de sistemas que he construido en Roblox Studio, desde combate FPS e IA de NPCs hasta vehículos y diálogos.',
+    caseStudiesSummary: 'Siete tipos de sistemas de gameplay que he construido, desde combate FPS e IA de NPCs hasta vehículos y diálogos.',
     more: 'Ver más',
     shots: 'capturas',
-    systems: 'sistemas',
     close: 'Cerrar',
     previousEvidence: 'Captura anterior',
     nextEvidence: 'Captura siguiente',

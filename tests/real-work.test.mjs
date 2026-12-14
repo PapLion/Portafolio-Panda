@@ -43,8 +43,10 @@ test('dedicated Roblox/Game Dev page presents systems as experience areas withou
   assert.match(source, /Narrative & Dialogue Systems/);
   assert.match(source, /Simulator Systems/);
   assert.match(source, /Fighting Game Combat/);
-  assert.match(source, /Game Development Experience/);
-  assert.match(source, /Experiencia en desarrollo/);
+  // Framed as game dev case studies in general, with the seven systems listed on the card.
+  assert.match(source, /Game Development Case Studies/);
+  assert.match(source, /Casos de estudio de game dev/);
+  assert.match(source, /<template #media>[\s\S]*v-for="study in caseStudies"/);
   assert.match(source, /caseStudies/);
   assert.match(source, /activeStudy\.media\?\.length/);
   assert.doesNotMatch(source, /github\.com/i);
