@@ -46,6 +46,19 @@ export const gameDevEngineSections = [
       es: 'Sistemas en GDScript tipado, mecánicas de armas en primera persona, balística y pipelines con Blender.',
     },
   },
+  {
+    id: 'unreal',
+    label: 'Unreal',
+    badge: 'Unreal Engine 5.8 · C++ · Lumen',
+    title: {
+      en: 'Unreal Gameplay Engineering',
+      es: 'Ingeniería de Gameplay en Unreal',
+    },
+    subtitle: {
+      en: 'C++ gameplay systems, AI Perception, stealth mechanics, and Unreal Automation Tests.',
+      es: 'Sistemas de gameplay en C++, AI Perception, mecánicas de sigilo y Unreal Automation Tests.',
+    },
+  },
 ];
 
 export const gameDevProjects = [
@@ -471,6 +484,367 @@ export const gameDevProjects = [
         caption: {
           en: 'Material-specific sparks, dust, wood splinters, glass shards, and muzzle flash.',
           es: 'Chispas metálicas, polvo, astillas, vidrio y fogonazo dependientes del material.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'shadow-step-stealth-prototype',
+    engineFamily: 'godot',
+    engine: 'Godot 4.7.2',
+    language: 'Typed GDScript',
+    tooling: 'Forward+ · NavigationAgent3D · Shaders',
+    status: {
+      en: 'Client Work · Paid',
+      es: 'Trabajo para Cliente · Pagado',
+    },
+    category: {
+      en: 'Stealth Prototype',
+      es: 'Prototipo de Sigilo',
+    },
+    title: {
+      en: 'Shadow Step — 3D Stealth Prototype (Godot 4)',
+      es: 'Shadow Step — Prototipo de Sigilo 3D (Godot 4)',
+    },
+    subtitle: {
+      en: 'Paid Rapid Prototype: Patrol AI, Vision Cones, Bush Hiding & Full Game Loop',
+      es: 'Prototipo Rápido Pagado: IA de Patrulla, Conos de Visión, Escondites y Loop Completo',
+    },
+    description: {
+      en: 'A playable third-person stealth prototype commissioned by a client as a rapid build. Sentries patrol on navigation meshes, spot the player with vision cones and line-of-sight raycasts, and escalate from patrolling to suspicious, alerted, and chasing before searching the last known position. The player can jump into bushes to hide, get caught and restart, or reach the extraction gate to finish the level, with two maps, two playable characters, and a main menu.',
+      es: 'Un prototipo jugable de sigilo en tercera persona encargado por un cliente como trabajo rápido. Los guardias patrullan sobre navmesh, detectan al jugador con conos de visión y raycasts de línea de vista, y pasan de patrulla a sospecha, alerta y persecución antes de buscar en la última posición conocida. El jugador puede saltar dentro de arbustos para esconderse, ser atrapado y reiniciar, o llegar a la salida para completar el nivel, con dos mapas, dos personajes jugables y menú principal.',
+    },
+    scopeNote: {
+      en: 'Scope: Paid client work. I built the initial blockout and all of the gameplay code; models, sounds, and other assets are AI-generated placeholder mockups, not part of my delivery.',
+      es: 'Alcance: Trabajo pagado para un cliente. Hice la maqueta inicial y todo el código de gameplay; los modelos, sonidos y demás assets son mockups generados con IA como placeholder, no forman parte de mi entrega.',
+    },
+    repoUrl:
+      'https://github.com/PapLion/Godot-Scripting-Work/tree/main/Godot-Systems-Lab/02-Stealth-Prototype',
+    docsUrl:
+      'https://github.com/PapLion/Godot-Scripting-Work/blob/main/Godot-Systems-Lab/02-Stealth-Prototype/README.md',
+    stack: [
+      'Godot 4.7.2',
+      'Typed GDScript',
+      'NavigationAgent3D',
+      'Godot Shaders',
+      'Headless QA Tests',
+    ],
+    verification: {
+      en: [
+        'Headless QA suite: 70 passed, 0 failed',
+        'Full loop playable: menu, two maps, caught & restart, extraction',
+        'Showcase clips recorded from the running project',
+      ],
+      es: [
+        'Suite QA headless: 70 aprobadas, 0 fallidas',
+        'Loop completo jugable: menú, dos mapas, captura y reinicio, extracción',
+        'Clips del showcase grabados desde el proyecto en ejecución',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/godot-stealth/05_client_highlights.mp4',
+      poster: '/images/game-dev/godot-stealth/05_client_highlights-poster.webp',
+      duration: '0:48',
+      format: '720p30',
+      title: {
+        en: 'Client Highlights Montage',
+        es: 'Resumen de Highlights para el Cliente',
+      },
+      caption: {
+        en: 'Highlight montage of the running Godot 4.7.2 prototype: movement, guard AI states, bush hiding, getting caught, and extraction.',
+        es: 'Montaje de highlights del prototipo en Godot 4.7.2 en ejecución: movimiento, estados de la IA del guardia, escondite en arbustos, captura y extracción.',
+      },
+    },
+    systems: [
+      {
+        title: {
+          en: 'Player Controller & Third-Person Camera',
+          es: 'Controlador del Jugador y Cámara en Tercera Persona',
+        },
+        detail: {
+          en: 'CharacterBody3D controller with camera-relative movement, sprint, jump, and an orbiting third-person camera with pitch limits, shared by both playable characters.',
+          es: 'Controlador CharacterBody3D con movimiento relativo a la cámara, sprint, salto y cámara orbital en tercera persona con límites de inclinación, compartido por los dos personajes.',
+        },
+      },
+      {
+        title: {
+          en: '4-State Patrol AI & Vision Cones',
+          es: 'IA de Patrulla de 4 Estados y Conos de Visión',
+        },
+        detail: {
+          en: 'PATROLLING → SUSPICIOUS → ALERTED → CHASING using NavigationAgent3D on runtime-baked navmeshes, raycast line of sight blocked by walls, last-known-position search, and a wall-clipped vision cone shader.',
+          es: 'PATROLLING → SUSPICIOUS → ALERTED → CHASING con NavigationAgent3D sobre navmeshes horneados en ejecución, línea de vista por raycast bloqueada por muros, búsqueda en la última posición y shader de cono de visión recortado por paredes.',
+        },
+      },
+      {
+        title: {
+          en: 'Bush Hiding',
+          es: 'Escondite en Arbustos',
+        },
+        detail: {
+          en: 'The player has to jump into a bush Area3D to hide; walking next to or through one never auto-hides, and hidden players are ignored by searching guards.',
+          es: 'El jugador tiene que saltar dentro del Area3D de un arbusto para esconderse; caminar al lado o a través nunca lo esconde, y los guardias que buscan no lo ven mientras está oculto.',
+        },
+      },
+      {
+        title: {
+          en: 'Game Loop, Menu & HUD',
+          es: 'Loop de Juego, Menú y HUD',
+        },
+        detail: {
+          en: 'Main menu with character and map selection, caught screen with auto-restart that keeps the selection, extraction gate with Level Complete, stealth HUD, and an F3 diagnostics overlay.',
+          es: 'Menú principal con selección de personaje y mapa, pantalla de captura con reinicio automático que conserva la selección, salida con Level Complete, HUD de sigilo y overlay de diagnóstico con F3.',
+        },
+      },
+    ],
+    clipGroups: [
+      { id: 'all', label: { en: 'All Clips', es: 'Todos' } },
+      { id: 'player', label: { en: 'Movement & Hiding', es: 'Movimiento y Escondite' } },
+      { id: 'ai-loop', label: { en: 'Guard AI & Game Loop', es: 'IA y Loop de Juego' } },
+    ],
+    clips: [
+      {
+        id: 'shadow-step-player-movement',
+        group: 'player',
+        src: '/videos/game-dev/godot-stealth/01_player_movement.mp4',
+        poster: '/images/game-dev/godot-stealth/01_player_movement-poster.webp',
+        title: {
+          en: 'Player Movement & Camera',
+          es: 'Movimiento del Jugador y Cámara',
+        },
+        caption: {
+          en: 'Walking, sprinting, jumping, and orbiting the camera around the courtyard map.',
+          es: 'Caminar, correr, saltar y orbitar la cámara por el mapa del patio.',
+        },
+      },
+      {
+        id: 'shadow-step-npc-ai',
+        group: 'ai-loop',
+        src: '/videos/game-dev/godot-stealth/02_npc_ai_states.mp4',
+        poster: '/images/game-dev/godot-stealth/02_npc_ai_states-poster.webp',
+        title: {
+          en: 'Guard AI States',
+          es: 'Estados de la IA del Guardia',
+        },
+        caption: {
+          en: 'A sentry patrols, becomes suspicious, alerts, chases, searches the last known position behind cover, and returns to patrol.',
+          es: 'Un guardia patrulla, sospecha, se alerta, persigue, busca en la última posición conocida detrás de cobertura y vuelve a patrullar.',
+        },
+      },
+      {
+        id: 'shadow-step-bush-hiding',
+        group: 'player',
+        src: '/videos/game-dev/godot-stealth/03_stealth_bush_hiding.mp4',
+        poster: '/images/game-dev/godot-stealth/03_stealth_bush_hiding-poster.webp',
+        title: {
+          en: 'Jump-In Bush Hiding',
+          es: 'Escondite Saltando al Arbusto',
+        },
+        caption: {
+          en: 'Standing next to a bush without auto-hiding, jumping in, letting a searching sentry pass by, and leaping back out.',
+          es: 'Quedarse junto a un arbusto sin esconderse solo, saltar dentro, dejar pasar a un guardia que busca y salir de un salto.',
+        },
+      },
+      {
+        id: 'shadow-step-full-loop',
+        group: 'ai-loop',
+        src: '/videos/game-dev/godot-stealth/04_complete_gameplay_and_caught.mp4',
+        poster: '/images/game-dev/godot-stealth/04_complete_gameplay_and_caught-poster.webp',
+        title: {
+          en: 'Full Loop: Caught, Hide & Extract',
+          es: 'Loop Completo: Captura, Escondite y Salida',
+        },
+        caption: {
+          en: 'Menu selection, getting caught and restarting, hiding in a garden bush, and escaping through the extraction gate to Level Complete.',
+          es: 'Selección en el menú, ser atrapado y reiniciar, esconderse en un arbusto del jardín y escapar por la salida hasta Level Complete.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'tactical-stealth-ai',
+    engineFamily: 'unreal',
+    engine: 'Unreal Engine 5.8.4',
+    language: 'C++',
+    tooling: 'AI Perception · Lumen · Automation Tests',
+    status: {
+      en: 'Completed · Open Source',
+      es: 'Completado · Código Abierto',
+    },
+    category: {
+      en: 'Stealth & AI Systems',
+      es: 'Sistemas de Sigilo e IA',
+    },
+    title: {
+      en: 'Tactical Stealth & Systemic AI — Unreal Engine 5',
+      es: 'Sigilo Táctico e IA Sistémica — Unreal Engine 5',
+    },
+    subtitle: {
+      en: 'C++ Light Exposure, Noise Propagation & Guard Suspicion Systems',
+      es: 'Sistemas en C++ de Exposición a la Luz, Ruido y Sospecha del Guardia',
+    },
+    description: {
+      en: 'A compact stealth systems demo built in Unreal Engine 5.8.4 and C++. The player\'s visibility is computed in real time from the lights that actually reach them, footsteps emit noise scaled by stance, and a patrolling guard uses AI Perception (sight + hearing) to raise a graduated suspicion meter, investigate sounds, and reset the player on full detection. A wall switch turns the overhead lights off and changes visibility live.',
+      es: 'Una demo compacta de sistemas de sigilo construida en Unreal Engine 5.8.4 y C++. La visibilidad del jugador se calcula en tiempo real según las luces que realmente lo alcanzan, los pasos generan ruido según la postura, y un guardia en patrulla usa AI Perception (vista + oído) para subir un medidor de sospecha graduado, investigar ruidos y reiniciar al jugador cuando lo detecta. Un interruptor de pared apaga las luces cenitales y cambia la visibilidad en vivo.',
+    },
+    scopeNote: {
+      en: 'Scope: Systems-focused technical demo in a blockout room (no character art, animation, or audio pass). The always-on HUD and colored vision cone are debug overlays to make the logic visible.',
+      es: 'Alcance: Demo técnica centrada en sistemas, en una sala de blockout (sin arte de personajes, animaciones ni pase de audio). El HUD y el cono de visión coloreado son overlays de depuración para que la lógica se vea.',
+    },
+    repoUrl:
+      'https://github.com/PapLion/Unreal-Scripting-Work/tree/main/01-Tactical-Stealth',
+    docsUrl:
+      'https://github.com/PapLion/Unreal-Scripting-Work/blob/main/README.md',
+    stack: [
+      'Unreal Engine 5.8.4',
+      'C++',
+      'AI Perception',
+      'Lumen',
+      'Unreal Automation Tests',
+      'Python Editor Scripting',
+    ],
+    verification: {
+      en: [
+        '2 / 2 Unreal Automation Tests passing (visibility & suspicion thresholds)',
+        'C++ editor build compiles with 0 errors',
+        'Showcase map generated by a Python editor script; clips recorded by a scripted demo mode',
+      ],
+      es: [
+        '2 / 2 Unreal Automation Tests aprobados (visibilidad y umbrales de sospecha)',
+        'Build C++ del editor compila con 0 errores',
+        'Mapa del showcase generado con un script Python del editor; clips grabados con un modo demo programado',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/unreal/TacticalStealth_MainShowcase.mp4',
+      poster: '/images/game-dev/unreal/TacticalStealth_MainShowcase-poster.webp',
+      duration: '0:25',
+      format: '720p30',
+      title: {
+        en: 'Full Stealth Systems Showcase',
+        es: 'Demostración Completa de Sistemas de Sigilo',
+      },
+      caption: {
+        en: 'Standalone Unreal Engine 5.8 capture: shadow-to-light exposure, light switch toggle, sprint vs. crouch noise rings, guard investigation, and detection reset.',
+        es: 'Captura standalone en Unreal Engine 5.8: exposición de sombra a luz, interruptor de luces, anillos de ruido al correr vs. agacharse, investigación del guardia y reinicio al ser detectado.',
+      },
+    },
+    systems: [
+      {
+        title: {
+          en: 'Light & Shadow Visibility',
+          es: 'Visibilidad por Luz y Sombra',
+        },
+        detail: {
+          en: 'UStealthVisibilitySubsystem computes a 0–1 exposure score from active Spot, Point, and Directional lights using occlusion traces, distance and cone attenuation, and a crouch multiplier.',
+          es: 'UStealthVisibilitySubsystem calcula una exposición de 0 a 1 a partir de luces Spot, Point y Directional activas, con trazas de oclusión, atenuación por distancia y cono, y multiplicador por agachado.',
+        },
+      },
+      {
+        title: {
+          en: 'Stance-Scaled Noise Propagation',
+          es: 'Ruido de Pasos según Postura',
+        },
+        detail: {
+          en: 'Footsteps report UAISense_Hearing events whose loudness, radius, and step interval change with crouch, walk, and sprint, drawn as expanding noise rings.',
+          es: 'Los pasos generan eventos de UAISense_Hearing cuyo volumen, radio e intervalo cambian al agacharse, caminar o correr, y se dibujan como anillos de ruido que se expanden.',
+        },
+      },
+      {
+        title: {
+          en: 'Guard AI & Graduated Suspicion',
+          es: 'IA del Guardia y Sospecha Graduada',
+        },
+        detail: {
+          en: 'AStealthAIController uses AI Perception (sight + hearing) to drive Unaware → Suspicious → Investigating → Alerted, with waypoint patrol, last-known-position investigation, a hearing cap so noise alone never alerts, and a checkpoint reset.',
+          es: 'AStealthAIController usa AI Perception (vista + oído) para pasar de Unaware → Suspicious → Investigating → Alerted, con patrulla por waypoints, investigación de la última posición, un tope para que el ruido solo nunca alerte y reinicio al checkpoint.',
+        },
+      },
+      {
+        title: {
+          en: 'Interactive Lighting, Debug HUD & Scripted Capture',
+          es: 'Luces Interactivas, HUD de Depuración y Captura Programada',
+        },
+        detail: {
+          en: 'AStealthLightSwitch toggles the linked overhead lights; the HUD shows exposure, stance, and guard state; UStealthDemoComponent replays deterministic inputs for automated standalone recordings.',
+          es: 'AStealthLightSwitch apaga y enciende las luces vinculadas; el HUD muestra exposición, postura y estado del guardia; UStealthDemoComponent reproduce entradas deterministas para grabaciones standalone automáticas.',
+        },
+      },
+    ],
+    clipGroups: [
+      { id: 'all', label: { en: 'All Clips', es: 'Todos' } },
+      { id: 'player', label: { en: 'Light & Noise', es: 'Luz y Ruido' } },
+      { id: 'guard', label: { en: 'Guard AI', es: 'IA del Guardia' } },
+    ],
+    clips: [
+      {
+        id: 'unreal-light-exposure',
+        group: 'player',
+        src: '/videos/game-dev/unreal/Clip01_LightExposure.mp4',
+        poster: '/images/game-dev/unreal/Clip01_LightExposure-poster.webp',
+        title: {
+          en: 'Shadow-to-Light Exposure',
+          es: 'Exposición de Sombra a Luz',
+        },
+        caption: {
+          en: 'Moving from the dark entry alcove toward the lit corridor with the real-time light exposure HUD and noise rings.',
+          es: 'Desplazamiento desde el nicho oscuro hacia el pasillo iluminado con HUD de exposición lumínica y anillos de ruido en tiempo real.',
+        },
+      },
+      {
+        id: 'unreal-light-switch',
+        group: 'player',
+        src: '/videos/game-dev/unreal/Clip02_LightSwitch.mp4',
+        poster: '/images/game-dev/unreal/Clip02_LightSwitch-poster.webp',
+        title: {
+          en: 'Light Switch Toggle (E)',
+          es: 'Interruptor de Luces (E)',
+        },
+        caption: {
+          en: 'Approaching the wall switch and turning off the overhead spotlights.',
+          es: 'Acercamiento al interruptor de pared y apagado de las luces cenitales.',
+        },
+      },
+      {
+        id: 'unreal-noise-stance',
+        group: 'player',
+        src: '/videos/game-dev/unreal/Clip03_NoiseStance.mp4',
+        poster: '/images/game-dev/unreal/Clip03_NoiseStance-poster.webp',
+        title: {
+          en: 'Sprint vs. Crouch Noise',
+          es: 'Ruido al Correr vs. Agacharse',
+        },
+        caption: {
+          en: 'Sprinting vs. crouching along the corridor, triggering noise rings and raising guard suspicion.',
+          es: 'Correr frente a agacharse en el pasillo, generando anillos de ruido que elevan la sospecha del guardia.',
+        },
+      },
+      {
+        id: 'unreal-guard-investigation',
+        group: 'guard',
+        src: '/videos/game-dev/unreal/Clip04_GuardInvestigation.mp4',
+        poster: '/images/game-dev/unreal/Clip04_GuardInvestigation-poster.webp',
+        title: {
+          en: 'Guard Hears & Investigates',
+          es: 'El Guardia Escucha e Investiga',
+        },
+        caption: {
+          en: 'The guard hears sprint footsteps, shifts to Suspicious / Investigating, and moves toward the last known noise position.',
+          es: 'El guardia escucha pasos corriendo, pasa a Suspicious / Investigating y se desplaza hacia la última posición conocida del ruido.',
+        },
+      },
+      {
+        id: 'unreal-caught-reset',
+        group: 'guard',
+        src: '/videos/game-dev/unreal/Clip05_CaughtAndReset.mp4',
+        poster: '/images/game-dev/unreal/Clip05_CaughtAndReset-poster.webp',
+        title: {
+          en: 'Sight Cone, Detection & Reset',
+          es: 'Cono de Visión, Detección y Reinicio',
+        },
+        caption: {
+          en: 'Stepping into the guard\'s sight cone to show suspicion building up and the checkpoint reset.',
+          es: 'Entrada en el cono de visión del guardia para mostrar cómo sube la sospecha y el reinicio al checkpoint.',
         },
       },
     ],

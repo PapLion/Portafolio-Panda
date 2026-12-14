@@ -37,11 +37,13 @@ test('all featured game dev projects have valid bilingual copy, repos, and local
   assert.ok(gameDevProjects.length >= 2);
   assert.ok(gameDevEngineSections.some((s) => s.id === 'unity'), 'missing dedicated Unity section');
   assert.ok(gameDevEngineSections.some((s) => s.id === 'godot'), 'missing dedicated Godot section');
+  assert.ok(gameDevEngineSections.some((s) => s.id === 'unreal'), 'missing dedicated Unreal section');
   assert.ok(gameDevProjects.some((p) => p.engineFamily === 'unity'), 'missing Unity project');
   assert.ok(gameDevProjects.some((p) => p.engineFamily === 'godot'), 'missing Godot project');
+  assert.ok(gameDevProjects.some((p) => p.engineFamily === 'unreal'), 'missing Unreal project');
   for (const project of gameDevProjects) {
     assert.ok(project.id && project.engine && project.engineFamily && project.language);
-    assert.match(project.repoUrl, /^https:\/\/github\.com\/PapLion\/(Godot|Unity)-Scripting-Work/);
+    assert.match(project.repoUrl, /^https:\/\/github\.com\/PapLion\/(Godot|Unity|Unreal)-Scripting-Work/);
     for (const lang of ['en', 'es']) {
       assert.ok(project.title[lang] && project.description[lang] && project.scopeNote[lang]);
       assert.ok(project.verification[lang].length >= 1);
