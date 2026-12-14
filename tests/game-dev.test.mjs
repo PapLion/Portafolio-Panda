@@ -20,7 +20,20 @@ test('/game-dev is its own route, served by Vercel, and linked from navigation',
   assert.match(app, /<GameDev\b[^>]*\/>/);
   assert.ok(vercel.rewrites.some((r) => r.source === '/game-dev' && r.destination === '/index.html'));
   assert.match(navbar, /href:\s*"\/game-dev"/);
-  assert.match(roblox, /href="\/game-dev"/);
+});
+
+test('Roblox lives inside /game-dev as its own engine section, and the old route redirects there', () => {
+  assert.ok(gameDevEngineSections.some((s) => s.id === 'roblox'), 'missing dedicated Roblox section');
+  assert.match(page, /import RobloxGameDev from '\.\/RobloxGameDev\.vue'/);
+  assert.match(page, /<RobloxGameDev v-if="section\.id === 'roblox'"/);
+  assert.match(page, /window\.location\.hash/);
+  assert.match(page, /hashchange/);
+  assert.doesNotMatch(page, /href="\/roblox-gamedev"/);
+  assert.doesNotMatch(roblox, /<h1\b/);
+  assert.doesNotMatch(app, /import RobloxGameDev/);
+  assert.match(app, /currentPath === '\/roblox-gamedev'/);
+  assert.match(app, /replaceState\(null, '', '\/game-dev#roblox'\)/);
+  assert.doesNotMatch(navbar, /\/roblox-gamedev/);
 });
 
 test('/game-dev positioning is engine-agnostic and preserves bilingual metadata', () => {
@@ -30,7 +43,7 @@ test('/game-dev positioning is engine-agnostic and preserves bilingual metadata'
     assert.doesNotMatch(gameDevMeta[lang].title, /Godot/i);
   }
   assert.match(page, /FeaturedGameProject/);
-  assert.match(page, /href="\/roblox-gamedev"/);
+  assert.match(page, /href="#roblox"/);
 });
 
 test('all featured game dev projects have valid bilingual copy, repos, and local media files', () => {

@@ -59,6 +59,19 @@ export const gameDevEngineSections = [
       es: 'Sistemas de gameplay en C++, AI Perception, mecánicas de sigilo y Unreal Automation Tests.',
     },
   },
+  {
+    id: 'roblox',
+    label: 'Roblox',
+    badge: 'Roblox Studio · Luau · Client / Server',
+    title: {
+      en: 'Roblox Gameplay Engineering',
+      es: 'Ingeniería de Gameplay en Roblox',
+    },
+    subtitle: {
+      en: 'Client work, gameplay systems, and things I have built over the years in Roblox Studio.',
+      es: 'Trabajo con clientes, sistemas de gameplay y cosas que he construido durante años en Roblox Studio.',
+    },
+  },
 ];
 
 export const gameDevProjects = [

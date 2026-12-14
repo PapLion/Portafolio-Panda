@@ -1,32 +1,5 @@
 <template>
-  <section class="min-h-screen py-8 sm:py-10 md:py-12 bg-black/80" aria-labelledby="roblox-gamedev-title">
-    <div class="container mx-auto px-4 max-w-6xl">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7 sm:mb-8">
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors w-fit"
-        >
-          <span aria-hidden="true">←</span>
-          <span>{{ copy.back }}</span>
-        </a>
-
-        <div class="flex items-center gap-4 sm:gap-5">
-          <span class="hidden md:inline text-xs uppercase tracking-[0.3em] text-white/40">Dani.Dev / Roblox & Game Dev</span>
-          <a href="/game-dev" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">Game Dev →</a>
-          <a href="/assets" class="text-xs sm:text-sm text-white/60 hover:text-white transition-colors">{{ copy.modelingLink }} →</a>
-        </div>
-      </div>
-
-      <header class="max-w-3xl mb-7 sm:mb-8">
-        <h1 id="roblox-gamedev-title" class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold manga-text">
-          {{ copy.title }}
-        </h1>
-        <p class="mt-3 text-sm sm:text-base text-white/60 leading-relaxed max-w-xl">
-          {{ copy.intro }}
-        </p>
-      </header>
-
-
+  <div>
       <section class="flagship-editorial mb-10 sm:mb-12 border-t border-white/20 pt-5 sm:pt-6" aria-labelledby="roblox-flagship-title">
         <div class="grid grid-cols-1 lg:grid-cols-[0.72fr_1.28fr] gap-6 lg:gap-10 items-start">
           <div class="lg:pt-2">
@@ -34,12 +7,12 @@
               {{ flagship.status }} · {{ flagship.role }}
             </p>
 
-            <h2
+            <h3
               id="roblox-flagship-title"
               class="mt-3 text-3xl sm:text-4xl md:text-[2.6rem] font-bold manga-text leading-[1.05]"
             >
               {{ flagship.title }}
-            </h2>
+            </h3>
 
             <p class="mt-5 text-sm sm:text-base text-white/72 leading-relaxed">
               {{ flagship.description }}
@@ -113,7 +86,7 @@
       <section aria-labelledby="experience-title">
         <div class="mb-4">
           <p class="text-xs uppercase tracking-[0.3em] text-white/40">{{ copy.caseStudiesEyebrow }}</p>
-          <h2 id="experience-title" class="mt-2 text-2xl sm:text-3xl font-bold">{{ copy.caseStudiesTitle }}</h2>
+          <h3 id="experience-title" class="mt-2 text-2xl sm:text-3xl font-bold">{{ copy.caseStudiesTitle }}</h3>
         </div>
 
         <div
@@ -131,7 +104,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-8">
             <div>
-              <h3 class="text-2xl sm:text-3xl font-bold">{{ activeStudy.title }}</h3>
+              <h4 class="text-2xl sm:text-3xl font-bold">{{ activeStudy.title }}</h4>
               <p class="mt-3 text-sm sm:text-base text-white/65 leading-relaxed">
                 {{ activeStudy.description }}
               </p>
@@ -259,7 +232,7 @@
       </Teleport>
 
       <section v-if="testimonials.length" class="mt-10 sm:mt-12" :aria-label="copy.testimonialsTitle">
-        <h2 class="text-xl sm:text-2xl font-bold mb-5">{{ copy.testimonialsTitle }}</h2>
+        <h3 class="text-xl sm:text-2xl font-bold mb-5">{{ copy.testimonialsTitle }}</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <blockquote
             v-for="testimonial in testimonials"
@@ -271,8 +244,7 @@
           </blockquote>
         </div>
       </section>
-    </div>
-  </section>
+  </div>
 </template>
 
 <script setup>

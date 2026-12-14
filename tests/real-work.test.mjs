@@ -15,20 +15,20 @@ test('portfolio keeps the existing Projects and RealWork sections on the home ro
   assert.match(app, /<RealWork\s*\/>/);
 });
 
-test('home real-work section keeps BloxTop but moves Roblox details to a dedicated route', () => {
+test('home real-work section keeps BloxTop but moves Roblox details to the Roblox section of /game-dev', () => {
   const source = readFileSync(componentPath, 'utf8');
   assert.match(source, /BloxTop/);
-  assert.match(source, /href="\/roblox-gamedev"/);
+  assert.match(source, /href="\/game-dev#roblox"/);
   assert.doesNotMatch(source, /Roblox Gameplay & NPC Systems/);
   assert.doesNotMatch(source, /Sistemas de Gameplay y NPCs en Roblox/);
 });
 
-test('app renders a dedicated RobloxGameDev page for /roblox-gamedev', () => {
+test('app sends the old /roblox-gamedev route to /game-dev#roblox', () => {
   const app = readFileSync(appPath, 'utf8');
-  assert.match(app, /import RobloxGameDev from '\.\/pages\/RobloxGameDev\.vue'/);
-  assert.match(app, /isRobloxGameDevRoute/);
+  assert.match(app, /isLegacyRobloxRoute/);
   assert.match(app, /\/roblox-gamedev/);
-  assert.match(app, /<RobloxGameDev\b[^>]*\/>/);
+  assert.match(app, /\/game-dev#roblox/);
+  assert.doesNotMatch(app, /<RobloxGameDev\b/);
   assert.ok(existsSync(robloxPagePath), 'RobloxGameDev.vue should exist');
 });
 
@@ -75,8 +75,8 @@ test('home positions BloxTop as concise flagship work and keeps Roblox subtle', 
   assert.doesNotMatch(source, /actively maintain/i);
   assert.doesNotMatch(source, /Ongoing engineering and maintenance/i);
 
-  assert.match(navbar, /href:\s*['"]\/roblox-gamedev['"]/);
-  assert.match(navbar, /Roblox \/ Game Dev/);
+  assert.doesNotMatch(navbar, /href:\s*['"]\/roblox-gamedev['"]/);
+  assert.match(navbar, /href:\s*['"]\/game-dev['"]/);
 
   assert.match(source, /Looking for Roblox \/ Game Dev\?/);
   assert.match(source, /¿Buscas Roblox \/ Game Dev\?/);

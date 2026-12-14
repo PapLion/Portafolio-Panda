@@ -66,7 +66,7 @@
 
       <div class="mt-5 text-center sm:text-right">
         <a
-          href="/roblox-gamedev"
+          href="/game-dev#roblox"
           class="text-xs sm:text-sm text-white/45 hover:text-white transition-colors"
         >
           {{ copy.robloxRoutePrompt }}

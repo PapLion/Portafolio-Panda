@@ -28,8 +28,7 @@
     </div>
 
     <div :class="`relative z-10 transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`">
-      <RobloxGameDev v-if="isRobloxGameDevRoute" />
-      <GameDev v-else-if="isGameDevRoute" />
+      <GameDev v-if="isGameDevRoute" />
       <AssetCatalog v-else-if="isAssetsRoute" />
       <Neo v-else-if="isNeoRoute" />
 
@@ -59,7 +58,6 @@ import RealWork from './components/RealWork.vue';
 import Contact from './components/Contact.vue';
 import Footer from './components/Footer.vue';
 import SpaceBackground from './components/SpaceBackground.vue';
-import RobloxGameDev from './pages/RobloxGameDev.vue';
 import GameDev from './pages/GameDev.vue';
 import AssetCatalog from './pages/AssetCatalog.vue';
 import ModelingTeaser from './components/ModelingTeaser.vue';
@@ -81,8 +79,10 @@ const mainRef = ref(null);
 const currentPath = typeof window !== 'undefined'
   ? (window.location.pathname.replace(/\/+$/, '') || '/')
   : '/';
-const isRobloxGameDevRoute = currentPath === '/roblox-gamedev';
-const isGameDevRoute = currentPath === '/game-dev';
+// /roblox-gamedev is the old route; Roblox now lives in the Roblox section of /game-dev.
+const isLegacyRobloxRoute = currentPath === '/roblox-gamedev';
+if (isLegacyRobloxRoute) window.history.replaceState(null, '', '/game-dev#roblox');
+const isGameDevRoute = currentPath === '/game-dev' || isLegacyRobloxRoute;
 // /3d-modeling and /ui are the old routes; they open the same catalog.
 const isAssetsRoute = ['/assets', '/3d-modeling', '/ui'].includes(currentPath);
 const isNeoRoute = currentPath === '/neo';

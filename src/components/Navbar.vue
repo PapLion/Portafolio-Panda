@@ -136,7 +136,6 @@ const menuItems = computed(() => [
   { name: t('nav.skills'), href: "#skills" },
   { name: t('nav.projects'), href: "#projects" },
   { name: t('nav.gamedev'), href: "/game-dev" },
-  { name: 'Roblox / Game Dev', href: "/roblox-gamedev" },
   { name: t('nav.modeling'), href: "/assets" },
   { name: 'Neo', href: "/neo" },
   { name: t('nav.contact'), href: "#contact" },
