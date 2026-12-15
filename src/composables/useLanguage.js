@@ -25,9 +25,9 @@ const translations = {
     // About
     "about.title": "Sobre Mi",
     "about.intro":
-      "Soy Danilo López, desarrollador de 19 años en Ecuador y llevo unos cinco años programando. Trabajo como freelance para varios estudios de juegos de Roblox, sobre todo BloxTop, donde mi rol es programación y scripting.",
+      "Soy Danilo López, desarrollador en Ecuador. Llevo unos cinco años programando y hoy construyo sistemas que corren en producción para clientes. Trabajo como freelance para varios estudios de juegos de Roblox, sobre todo BloxTop, donde mi rol es programación y scripting.",
     "about.approach":
-      "En los proyectos de clientes trabajo full-stack: arquitectura, implementación y comunicación con el cliente. Eso abarca juegos de Roblox, apps de escritorio con Electron, la tienda Shopify Hydrogen de BloxTop, una plataforma de clipping y una wallet cripto móvil. Desde diciembre de 2026 también soy desarrollador en prácticas en un estudio de Roblox.",
+      "En los proyectos de clientes trabajo full-stack: arquitectura, implementación y comunicación con el cliente. Eso abarca juegos de Roblox, apps de escritorio con Electron, la tienda Shopify Hydrogen de BloxTop, una plataforma de clipping y una wallet cripto móvil.",
     "about.philosophy.title": "Cómo trabajo",
     "about.philosophy.text":
       "Entrego por partes que el cliente puede probar y ajusto con lo que me dice después de cada prueba. Prefiero entender qué quiere construir antes de escribir código.",
@@ -93,8 +93,6 @@ const translations = {
     "language.en": "English",
     "language.es": "Espanol",
 
-    // Loading Screen
-    "loading.message": "Iniciando viaje espacial...",
   },
   en: {
     // Navbar
@@ -120,9 +118,9 @@ const translations = {
     // About
     "about.title": "About Me",
     "about.intro":
-      "I'm Danilo López, a 19-year-old developer based in Ecuador, and I've been programming for about five years. I work freelance for several Roblox game studios, mainly BloxTop, where my role is programming and scripting.",
+      "I'm Danilo López, a developer based in Ecuador. I've been programming for about five years and today I build systems that run in production for clients. I work freelance for several Roblox game studios, mainly BloxTop, where my role is programming and scripting.",
     "about.approach":
-      "On client projects I work full-stack: architecture, implementation and communication with the client. That covers Roblox games, Electron desktop apps, BloxTop's Shopify Hydrogen store, a clipping platform and a mobile crypto wallet. Since December 2026 I'm also a practice developer at a Roblox studio.",
+      "On client projects I work full-stack: architecture, implementation and communication with the client. That covers Roblox games, Electron desktop apps, BloxTop's Shopify Hydrogen store, a clipping platform and a mobile crypto wallet.",
     "about.philosophy.title": "How I work",
     "about.philosophy.text":
       "I deliver in pieces the client can test and adjust from their feedback after each test. I'd rather understand what they want to build before I write code.",
@@ -188,8 +186,6 @@ const translations = {
     "language.en": "English",
     "language.es": "Espanol",
 
-    // Loading Screen
-    "loading.message": "Starting space journey...",
   },
 };
 

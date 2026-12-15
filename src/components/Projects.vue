@@ -154,22 +154,8 @@ const props = defineProps({
 
 // ─── Case Studies Data ────────────────────────────────────────────────────────
 
+// Neo is my own research, so it closes the list instead of opening it.
 const homeCaseStudies = [
-  {
-    id: 1,
-    category: 'AI / Machine Learning',
-    title: 'Neo Project — Base LLM',
-    role: 'Sole Architect & Researcher · Private / NDA',
-    description:
-      'Designed and trained a Large Language Model entirely from scratch in PyTorch, making deliberate architectural decisions at every layer — from a custom byte-pair tokenizer (NEtokenizer) to a multi-head attention Transformer (NeoTransformer). Trained on Google Cloud infrastructure. This functions as a private base model from which three to five specialized sub-models will be derived. Currently concluding pre-training; Supervised Fine-Tuning (SFT) is the next milestone.',
-    highlights: [
-      'Custom tokenizer engineered for vocabulary efficiency and domain coverage',
-      'Full Transformer architecture implemented in PyTorch without reliance on Hugging Face training loops',
-      'Cloud-scale training pipeline orchestrated on Google Cloud Console',
-      'Modular design allows forking into domain-specific sub-models (e.g., AssistenAI)',
-    ],
-    stack: ['Python', 'PyTorch', 'Google Cloud', 'CUDA', 'NLP'],
-  },
   {
     id: 2,
     category: 'Data Engineering / AI',
@@ -289,6 +275,21 @@ const homeCaseStudies = [
       'Architecture consultations resulting in documented ADRs and migration plans',
     ],
     stack: ['Vue.js', 'React', 'Node.js', 'Python', 'Various Client Stacks'],
+  },
+  {
+    id: 1,
+    category: 'AI / Machine Learning',
+    title: 'Neo Project — Base LLM',
+    role: 'Sole Architect & Researcher · Private / NDA',
+    description:
+      'Designed and trained a Large Language Model entirely from scratch in PyTorch, making deliberate architectural decisions at every layer — from a custom byte-pair tokenizer (NEtokenizer) to a multi-head attention Transformer (NeoTransformer). Trained on Google Cloud infrastructure. This functions as a private base model from which three to five specialized sub-models will be derived. Currently concluding pre-training; Supervised Fine-Tuning (SFT) is the next milestone.',
+    highlights: [
+      'Custom tokenizer engineered for vocabulary efficiency and domain coverage',
+      'Full Transformer architecture implemented in PyTorch without reliance on Hugging Face training loops',
+      'Cloud-scale training pipeline orchestrated on Google Cloud Console',
+      'Modular design allows forking into domain-specific sub-models (e.g., AssistenAI)',
+    ],
+    stack: ['Python', 'PyTorch', 'Google Cloud', 'CUDA', 'NLP'],
   },
 ];
 

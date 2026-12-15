@@ -10,6 +10,8 @@
         :eyebrow="flagship.status"
         :tags="flagship.scope.split(' · ')"
         :media-badge="`${flagshipEvidence.length} ${copy.shots}`"
+        :quote="flagship.quote"
+        :quote-author="flagship.quoteAuthor"
         :more-label="copy.more"
         @open="openPanel = 'paid'"
       />
