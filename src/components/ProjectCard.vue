@@ -52,6 +52,12 @@
       <h3 :class="['font-bold manga-text leading-tight', large ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl']">{{ title }}</h3>
       <p :class="['mt-2 text-white/65 leading-relaxed', large ? 'text-base sm:text-lg' : 'text-sm']">{{ summary }}</p>
 
+      <!-- A client's own words, shown on the card so nobody has to open the details to find them. -->
+      <blockquote v-if="quote" class="mt-4 border-l-2 border-white/60 pl-3">
+        <p :class="['text-white/80 leading-relaxed', large ? 'text-base' : 'text-sm']">“{{ quote }}”</p>
+        <footer v-if="quoteAuthor" class="mt-1 text-[10px] sm:text-[11px] text-white/45">— {{ quoteAuthor }}</footer>
+      </blockquote>
+
       <div v-if="tags.length" class="mt-4 flex flex-wrap gap-1.5">
         <span
           v-for="tag in tags.slice(0, 4)"
@@ -85,6 +91,8 @@ const props = defineProps({
   eyebrow: { type: String, default: '' },
   tags: { type: Array, default: () => [] },
   mediaBadge: { type: String, default: '' },
+  quote: { type: String, default: '' },
+  quoteAuthor: { type: String, default: '' },
   moreLabel: { type: String, default: 'See more' },
   large: { type: Boolean, default: false }, // bigger type and padding, for the home page's flagship work
 });

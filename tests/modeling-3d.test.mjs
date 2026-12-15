@@ -18,7 +18,9 @@ test('app renders the asset catalog for /assets and the old /3d-modeling and /ui
   assert.doesNotMatch(catalog, /href="#ui"/);
   // existing routes and sections stay
   assert.match(app, /<GameDev v-if="isGameDevRoute"\s*\/>/);
-  assert.match(app, /<RealWork\s*\/>\s*<ModelingTeaser\s*\/>\s*<Skills\s*\/>/);
+  // The home page is about programming work: the 3D models live only in /assets.
+  assert.match(app, /<RealWork\s*\/>\s*<Skills\s*\/>/);
+  assert.doesNotMatch(app, /ModelingTeaser/);
 });
 
 test('Vercel rewrites direct /assets and /3d-modeling visits to the SPA entry point', () => {
