@@ -207,6 +207,27 @@ test('BloxTop shows real screenshots through the shared gallery, with optimized 
 });
 
 
+test('BloxAds is listed as client work with its public screenshots in both sizes', async () => {
+  const { existsSync } = await import('node:fs');
+  const source = readFileSync(componentPath, 'utf8');
+
+  assert.match(source, /title: 'BloxAds'/);
+  assert.match(source, /galleryPath: '\/images\/bloxads'/);
+  assert.match(source, /href: 'https:\/\/bloxads\.gg'/);
+
+  const block = source.slice(source.indexOf('const bloxadsShots'), source.indexOf('const bloxtopShots'));
+  const shots = [...block.matchAll(/\{ id: '([a-z0-9-]+)', caption: '[^']+', \.\.\.wide \}/g)];
+  assert.equal(shots.length, 6, 'BloxAds should list three screenshots in each language');
+  for (const [, id] of shots) {
+    for (const width of [480, 1200]) {
+      assert.ok(
+        existsSync(new URL(`../public/images/bloxads/${id}-${width}.webp`, import.meta.url)),
+        `missing ${id}-${width}.webp`,
+      );
+    }
+  }
+});
+
 test('home features Chimero with factual copy and every gallery image in both sizes', async () => {
   const { existsSync } = await import('node:fs');
   const source = readFileSync(componentPath, 'utf8');

@@ -158,6 +158,22 @@ const content = {
       links: [{ label: 'Visit BloxTop', href: 'https://bloxtop.com' }],
       media: [],
     },
+    bloxads: {
+      category: 'Web platform / Creator payouts',
+      badge: 'Client project',
+      title: 'BloxAds',
+      role: 'Fullstack Developer · Paid client project for the BloxTop team',
+      summary: 'Clipping platform where creators post short videos for campaigns and get paid in Robux per views.',
+      description: 'Built for the team behind BloxTop as separate paid work. Creators join campaigns, post clips on TikTok, YouTube Shorts or Instagram Reels, submit them for review and withdraw their earnings in Robux through a Game Pass. Admins run campaigns, review clips and process withdrawals from their own panel.',
+      highlights: [
+        'Campaigns with their own payout rules (Robux for every set number of views) and content types, all configured from the admin panel.',
+        'Clip submission with manual review, a hold period before earnings unlock, and Robux withdrawals through Game Pass.',
+        'Sign-in with Discord or Google, owner and admin roles, and the whole site in English and Spanish.',
+      ],
+      stack: ['React Router', 'React', 'TypeScript', 'Supabase', 'Postgres', 'Tailwind CSS', 'VPS'],
+      links: [{ label: 'Visit BloxAds', href: 'https://bloxads.gg' }],
+      media: [],
+    },
     pucket: {
       category: "Mobile / Web3",
       badge: "Client project",
@@ -251,6 +267,22 @@ const content = {
       links: [{ label: 'Visitar BloxTop', href: 'https://bloxtop.com' }],
       media: [],
     },
+    bloxads: {
+      category: 'Plataforma web / Pagos a creadores',
+      badge: 'Proyecto cliente',
+      title: 'BloxAds',
+      role: 'Desarrollador Fullstack · Proyecto pagado para el equipo de BloxTop',
+      summary: 'Plataforma de clipping donde los creadores publican videos cortos para campañas y cobran en Robux por vistas.',
+      description: 'Hecha para el equipo de BloxTop como trabajo pagado aparte. Los creadores se unen a campañas, publican clips en TikTok, YouTube Shorts o Instagram Reels, los envían a revisión y retiran lo ganado en Robux mediante un Game Pass. Los administradores gestionan campañas, revisan clips y procesan retiros desde su propio panel.',
+      highlights: [
+        'Campañas con sus propias reglas de pago (Robux por cada cierta cantidad de vistas) y tipos de contenido, todo configurable desde el panel de administración.',
+        'Envío de clips con revisión manual, un periodo de espera antes de liberar lo ganado y retiros en Robux mediante Game Pass.',
+        'Inicio de sesión con Discord o Google, roles de dueño y administrador, y todo el sitio en español e inglés.',
+      ],
+      stack: ['React Router', 'React', 'TypeScript', 'Supabase', 'Postgres', 'Tailwind CSS', 'VPS'],
+      links: [{ label: 'Visitar BloxAds', href: 'https://bloxads.gg' }],
+      media: [],
+    },
     pucket: {
       category: "Móvil / Web3",
       badge: "Proyecto para cliente",
@@ -322,6 +354,18 @@ const openTitle = ref(null);
 const copy = computed(() => content[currentLanguage.value] ?? content.en);
 const wide = { thumbW: 480, thumbH: 300, largeW: 1200, largeH: 750, wide: true };
 const tall = { thumbW: 240, thumbH: 519, largeW: 390, largeH: 844 };
+const bloxadsShots = {
+  en: [
+    { id: 'home-hero', caption: 'BloxAds home page: post videos, earn Robux', ...wide },
+    { id: 'how-it-works', caption: 'How it works: join a campaign, post the clip, withdraw Robux', ...wide },
+    { id: 'earnings-simulator', caption: 'Earnings simulator: what a clip could earn by views', ...wide },
+  ],
+  es: [
+    { id: 'home-hero', caption: 'Inicio de BloxAds: publica videos y gana Robux', ...wide },
+    { id: 'how-it-works', caption: 'Cómo funciona: únete a una campaña, publica el clip y retira Robux', ...wide },
+    { id: 'earnings-simulator', caption: 'Simulador de ganancias: cuánto podría ganar un clip según sus vistas', ...wide },
+  ],
+};
 const bloxtopShots = {
   en: [
     { id: 'home-hero-desktop', caption: 'BloxTop home page: hero, store entry point and live sales ticker', ...wide },
@@ -346,6 +390,7 @@ const projects = computed(() => {
   const lang = currentLanguage.value in bloxtopShots ? currentLanguage.value : 'en';
   return [
     { ...copy.value.project, gallery: bloxtopShots[lang], galleryPath: '/images/bloxtop', featuredShot: true, cover: '/images/bloxtop/home-hero-desktop-480.webp' },
+    { ...copy.value.bloxads, gallery: bloxadsShots[lang], galleryPath: '/images/bloxads', featuredShot: true, cover: '/images/bloxads/home-hero-480.webp' },
     { ...copy.value.chimero, galleryPath: '/images/chimero', featuredShot: true, cover: '/images/chimero/today-dashboard-480.webp' },
     // Phone screens sit side by side on the card instead of one cropped screen.
     { ...copy.value.pucket, galleryPath: '/images/pucket', cover: ['05-home', '07-market', '10-asset-chart-1y'].map((id) => `/images/pucket/${id}-360.webp`) },
