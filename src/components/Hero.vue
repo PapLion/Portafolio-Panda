@@ -44,15 +44,15 @@
         </p>
         <div
           ref="buttonContainerRef"
-          class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 md:gap-6 mt-2 relative z-10 w-full px-4"
+          class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 mt-2 relative z-10 w-full px-4"
         >
           <!-- Fixed: Using button with onclick instead of nested a>button -->
           <button 
-            @click="navigateTo('#projects')"
+            @click="navigateTo('#real-work')"
             class="hero-btn group relative overflow-hidden border-2 border-white bg-transparent px-3 py-2 sm:px-4 sm:py-3 transition-all duration-300 hover:bg-white hover:text-black w-full sm:w-auto"
           >
             <span class="relative z-10 flex items-center justify-center text-sm sm:text-base md:text-lg font-medium">
-              {{ t('hero.projects') }}
+              {{ t('hero.door.apps') }}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="ml-2 h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 transform transition-transform duration-300 group-hover:translate-x-1"
@@ -69,6 +69,30 @@
             </span>
             <span class="absolute bottom-0 left-0 right-0 top-0 -z-10 transform translate-y-full bg-white transition-transform duration-300 group-hover:translate-y-0"></span>
           </button>
+
+          <!-- Second door: Roblox and game dev live on /game-dev -->
+          <a 
+            href="/game-dev"
+            class="hero-btn group relative overflow-hidden border-2 border-white bg-transparent px-3 py-2 sm:px-4 sm:py-3 transition-all duration-300 hover:bg-white hover:text-black w-full sm:w-auto inline-flex justify-center"
+          >
+            <span class="relative z-10 flex items-center justify-center text-sm sm:text-base md:text-lg font-medium">
+              {{ t('hero.door.games') }}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="ml-2 h-3 w-3 sm:h-4 sm:w-4 md:h-5 md:w-5 transform transition-transform duration-300 group-hover:translate-x-1"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+            <span class="absolute bottom-0 left-0 right-0 top-0 -z-10 transform translate-y-full bg-white transition-transform duration-300 group-hover:translate-y-0"></span>
+          </a>
 
           <button 
             @click="navigateTo('#contact')"
