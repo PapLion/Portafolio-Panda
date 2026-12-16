@@ -4,12 +4,12 @@
         v-if="part !== 'case-study' && part !== 'assets'"
         :title="flagship.title"
         :summary="flagship.summary"
-        :image="flagshipPrimaryEvidence?.src"
-        :image-alt="flagshipPrimaryEvidence?.alt"
+        image="/images/roblox/flagship/poster_patrol_cone.webp"
+        :image-alt="flagshipCurrentEvidence[0]?.alt ?? flagshipPrimaryEvidence?.alt"
         badge="Roblox"
         :eyebrow="flagship.status"
         :tags="flagship.scope.split(' · ')"
-        :media-badge="`${flagshipEvidence.length} ${copy.shots}`"
+        :media-badge="`▶ 1:22 · ${flagshipEvidence.length} ${copy.shots}`"
         :quote="flagship.quote"
         :quote-author="flagship.quoteAuthor"
         :more-label="copy.more"
@@ -50,41 +50,84 @@
           </div>
 
           <div class="min-w-0">
-            <button
-              v-if="flagshipPrimaryEvidence"
-              type="button"
-              class="project-shot block w-full text-left cursor-zoom-in"
-              :aria-label="flagshipPrimaryEvidence.label"
-              @click="openEvidence(0)"
-            >
-              <img
-                :src="flagshipPrimaryEvidence.src"
-                :alt="flagshipPrimaryEvidence.alt"
-                class="w-full aspect-video object-cover bg-black"
-                loading="eager"
+            <!-- Primary Video Showcase + Clip Switcher -->
+            <div class="border border-white/35 bg-black overflow-hidden">
+              <video
+                :key="activeFlagshipVideo.src"
+                :src="activeFlagshipVideo.src"
+                poster="/images/roblox/flagship/poster_patrol_cone.webp"
+                controls
+                playsinline
+                muted
+                preload="metadata"
+                class="w-full aspect-video block bg-black"
+                :aria-label="activeFlagshipVideo.label"
               />
-            </button>
+            </div>
 
-            <div
-              v-if="flagshipSecondaryEvidence.length"
-              class="flagship-contact-sheet mt-3"
-              aria-label="Project screenshots"
-            >
+            <div class="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Showcase video clips">
               <button
-                v-for="(item, index) in flagshipSecondaryEvidence"
-                :key="item.src"
+                v-for="(clip, idx) in flagshipVideos"
+                :key="clip.src"
                 type="button"
-                class="contact-shot cursor-zoom-in"
-                :aria-label="item.label"
-                @click="openEvidence(index + 1)"
+                @click="activeVideoIndex = idx"
+                :class="[
+                  'px-2.5 py-1 text-[10px] sm:text-xs uppercase tracking-[0.14em] border transition-colors cursor-pointer',
+                  activeVideoIndex === idx
+                    ? 'bg-white text-black border-white font-bold'
+                    : 'border-white/25 text-white/70 hover:border-white hover:text-white',
+                ]"
               >
-                <img
-                  :src="item.src"
-                  :alt="item.alt"
-                  class="w-full h-full object-cover bg-black"
-                  loading="lazy"
-                />
+                ▶ {{ clip.label }}
               </button>
+            </div>
+
+            <!-- Polished / Current Version Screenshots -->
+            <div v-if="flagshipCurrentEvidence.length" class="mt-5">
+              <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/50 mb-2.5">
+                {{ currentLanguage === 'es' ? 'Versión pulida · IA y Debug Visuals' : 'Polished Version · AI & Debug Visuals' }}
+              </p>
+              <div class="flagship-contact-sheet" aria-label="Polished version screenshots">
+                <button
+                  v-for="item in flagshipCurrentEvidence"
+                  :key="item.src"
+                  type="button"
+                  class="contact-shot cursor-zoom-in"
+                  :aria-label="item.label"
+                  @click="openEvidence(item._index)"
+                >
+                  <img
+                    :src="item.src"
+                    :alt="item.alt"
+                    class="w-full h-full object-cover bg-black"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <!-- Divider + Early 2026 Previous Version Screenshots -->
+            <div v-if="flagshipLegacyEvidence.length" class="mt-6 pt-5 border-t border-white/20">
+              <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-white/40 mb-2.5">
+                {{ currentLanguage === 'es' ? 'Inicios de 2026 · Versión anterior' : 'Early 2026 · Previous Version' }}
+              </p>
+              <div class="flagship-contact-sheet" aria-label="Early 2026 screenshots">
+                <button
+                  v-for="item in flagshipLegacyEvidence"
+                  :key="item.src"
+                  type="button"
+                  class="contact-shot cursor-zoom-in"
+                  :aria-label="item.label"
+                  @click="openEvidence(item._index)"
+                >
+                  <img
+                    :src="item.src"
+                    :alt="item.alt"
+                    class="w-full h-full object-cover bg-black"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -596,9 +639,51 @@ const content = {
 };
 
 const testimonials = ref([]);
+const activeVideoIndex = ref(0);
 const copy = computed(() => content[currentLanguage.value] ?? content.en);
 const flagship = computed(() => copy.value.flagship);
-const flagshipEvidence = computed(() => flagship.value.evidence);
+const flagshipVideos = computed(() => {
+  const es = currentLanguage.value === 'es';
+  return [
+    {
+      src: '/videos/game-dev/roblox-ai/dev_guard_pilot_main_demo.mp4',
+      label: es ? 'Demo Completa' : 'Main Showcase',
+    },
+    {
+      src: '/videos/game-dev/roblox-ai/clip_01_patrol_vision_combat.mp4',
+      label: es ? 'Patrulla / LOS / Búsqueda' : 'Patrol / LOS / Search',
+    },
+    {
+      src: '/videos/game-dev/roblox-ai/clip_02_melee_engagement.mp4',
+      label: es ? 'Combate Melee' : 'Melee Range',
+    },
+    {
+      src: '/videos/game-dev/roblox-ai/clip_03_flee_surrender_arrest.mp4',
+      label: es ? 'Huida / Rendición / Arresto' : 'Flee / Surrender / Arrest',
+    },
+  ];
+});
+const activeFlagshipVideo = computed(
+  () => flagshipVideos.value[activeVideoIndex.value] ?? flagshipVideos.value[0]
+);
+const flagshipEvidence = computed(() => {
+  const list = flagship.value.evidence;
+  const isCurrent = (item) =>
+    item.src.includes('/npc-') && !item.src.includes('npc-production-map');
+  const current = list.filter(isCurrent);
+  const legacy = list.filter((item) => !isCurrent(item));
+  return [...current, ...legacy].map((item, idx) => ({ ...item, _index: idx }));
+});
+const flagshipCurrentEvidence = computed(() =>
+  flagshipEvidence.value.filter(
+    (item) => item.src.includes('/npc-') && !item.src.includes('npc-production-map')
+  )
+);
+const flagshipLegacyEvidence = computed(() =>
+  flagshipEvidence.value.filter(
+    (item) => !(item.src.includes('/npc-') && !item.src.includes('npc-production-map'))
+  )
+);
 const flagshipPrimaryEvidence = computed(() => flagshipEvidence.value[0] ?? null);
 const flagshipSecondaryEvidence = computed(() => flagshipEvidence.value.slice(1));
 const activeEvidence = computed(() => {
