@@ -111,7 +111,11 @@
           <div
             :class="[
               'grid grid-cols-1 gap-6',
-              tier.id === 'lab' || tier.count >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2',
+              tier.id === 'paid'
+                ? 'md:grid-cols-2 lg:gap-8'
+                : tier.id === 'lab' || tier.count >= 3
+                  ? 'md:grid-cols-2 lg:grid-cols-3'
+                  : 'md:grid-cols-2',
             ]"
           >
             <RobloxGameDev v-if="tier.roblox && tier.id === 'paid'" part="paid" />
