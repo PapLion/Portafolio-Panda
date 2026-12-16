@@ -16,9 +16,11 @@ const translations = {
 
     // Hero
     "hero.title": "Danilo Lopez",
-    "hero.subtitle": "Desarrollador Roblox | Full-Stack | Apps web, de escritorio y móviles",
-    "hero.description": "Programo sistemas de juego en Roblox y construyo apps web, de escritorio y móviles para clientes.",
+    "hero.subtitle": "Full-Stack | Apps web, de escritorio y móviles | Sistemas de juego en Roblox",
+    "hero.description": "Construyo apps web, de escritorio y móviles para clientes y programo sistemas de juego en Roblox para estudios.",
     "hero.projects": "Ver Proyectos",
+    "hero.door.apps": "Apps web, escritorio y móvil",
+    "hero.door.games": "Roblox y game dev",
     "hero.contact": "Contactarme",
     "hero.cv": "Descargar CV",
 
@@ -38,7 +40,7 @@ const translations = {
     // Skills — domain pillars
     "skills.title": "Mis Conocimientos",
     "skills.pillar.game.title": "Desarrollo de juegos",
-    "skills.pillar.game.desc": "Mi trabajo principal: sistemas de gameplay en Roblox para estudios y prototipos propios en otros motores.",
+    "skills.pillar.game.desc": "Sistemas de gameplay en Roblox para estudios y prototipos propios en otros motores.",
     "skills.pillar.fullstack.title": "Web, escritorio y móvil",
     "skills.pillar.fullstack.desc": "Apps completas para clientes: tiendas web, apps de escritorio y apps móviles.",
     "skills.pillar.data.title": "Backend y datos",
@@ -109,9 +111,11 @@ const translations = {
 
     // Hero
     "hero.title": "Danilo Lopez",
-    "hero.subtitle": "Roblox Developer | Full-Stack | Web, Desktop & Mobile Apps",
-    "hero.description": "I program game systems in Roblox and build web, desktop and mobile apps for clients.",
+    "hero.subtitle": "Full-Stack | Web, Desktop & Mobile Apps | Roblox Game Systems",
+    "hero.description": "I build web, desktop and mobile apps for clients and program game systems in Roblox for studios.",
     "hero.projects": "View Projects",
+    "hero.door.apps": "Web, desktop & mobile apps",
+    "hero.door.games": "Roblox & game dev",
     "hero.contact": "Contact Me",
     "hero.cv": "Download Resume",
 
@@ -131,7 +135,7 @@ const translations = {
     // Skills — domain pillars
     "skills.title": "My Knowledge",
     "skills.pillar.game.title": "Game Development",
-    "skills.pillar.game.desc": "My main work: gameplay systems in Roblox for studios, plus my own prototypes in other engines.",
+    "skills.pillar.game.desc": "Gameplay systems in Roblox for studios, plus my own prototypes in other engines.",
     "skills.pillar.fullstack.title": "Web, Desktop & Mobile",
     "skills.pillar.fullstack.desc": "Complete apps for clients: web stores, desktop apps and mobile apps.",
     "skills.pillar.data.title": "Backend & Data",
