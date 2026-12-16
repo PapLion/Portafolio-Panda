@@ -108,6 +108,142 @@ export const gameDevTiers = [
 
 export const gameDevProjects = [
   {
+    id: 'roblox-relic-parry-system',
+    tier: 'paid',
+    engineFamily: 'roblox',
+    engine: 'Roblox Studio',
+    language: 'Luau',
+    tooling: 'Server-Authoritative Guard · Motor6D · First-Person Viewmodel',
+    status: {
+      en: 'Client Project · Completed',
+      es: 'Proyecto de Cliente · Completado',
+    },
+    category: {
+      en: 'Parry & Melee Defense',
+      es: 'Sistema de Parry y Defensa Melee',
+    },
+    title: {
+      en: 'Shield Parry & Guard Combat System — Roblox Studio',
+      es: 'Sistema de Parry con Escudo y Defensa Melee — Roblox Studio',
+    },
+    subtitle: {
+      en: 'Server-Authoritative 0.2s Parry Window, Directional Shield Arc, Stagger & First-Person Reaction Polish',
+      es: 'Ventana de Parry de 0.2s en Servidor, Arco Frontal de Escudo, Stagger y Pulido en Primera Persona',
+    },
+    description: {
+      en: 'Implemented the shield blocking and timed parry system for a Roblox first-person melee combat client project, along with combat feel polish around guard transitions and reactions. The server validates shield facing (~72° frontal arc), enforces anti-spam parry cooldowns (0.7s) and swing-commit rules so players cannot cancel mid-attack into an instant parry, mitigates 70% damage on held blocks, and rewards timed parries (0.2s window) with zero damage and a 0.85s attacker stagger replicated to third-person R15 poses and first-person camera kicks.',
+      es: 'Implementación del sistema de bloqueo con escudo y parry por ventana de tiempo para un proyecto de cliente de combate melee en primera persona en Roblox, junto con pulido de transiciones de guardia y feedback de combate. El servidor valida la orientación del escudo (~72° frontales), aplica cooldown anti-spam de parry (0.7s) y bloqueo de cancelación durante el golpe, mitiga 70% del daño en bloqueo sostenido y recompensa el parry preciso (ventana de 0.2s) con 0 daño y 0.85s de stagger al atacante replicado a poses R15 y camera kicks en primera persona.',
+    },
+    scopeNote: {
+      en: 'Scope: Primary focus on the shield guard, timed parry resolver, anti-spam cooldowns, stagger state, and general combat adjustments; animations and 3D weapon/shield assets were provided by the client.',
+      es: 'Alcance: Enfoque principal en el sistema de parry y bloqueo con escudo, cooldowns anti-spam, estado de stagger y ajustes en el sistema general de combate; las animaciones y assets 3D pertenecen al cliente.',
+    },
+    repoUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
+    docsUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
+    stack: [
+      'Roblox Studio',
+      'Luau',
+      'Server-Authoritative PvP',
+      'First-Person Viewmodel',
+      'R15 Procedural Poses',
+      'Attribute Replication',
+    ],
+    verification: {
+      en: [
+        'E2E verified against sparring dummy using the same PvP strikePlayer() resolver',
+        'Validated held Block (30% chip dmg) vs. 0.2s Perfect Parry (0 dmg + 0.85s stagger)',
+        'Anti-spam 0.7s parry cooldown and frontal 72° facing cone enforced on server',
+      ],
+      es: [
+        'Verificado E2E contra el sparring dummy usando el mismo resolver PvP strikePlayer()',
+        'Validado Bloqueo sostenido (30% daño residual) vs. Parry perfecto de 0.2s (0 daño + 0.85s stagger)',
+        'Cooldown anti-spam de 0.7s y cono frontal de 72° validados en servidor',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/relic-parry/relic_parry_e2e.mp4',
+      poster: '/images/roblox/relic-parry/first-person-guard-hud.webp',
+      duration: '0:11',
+      format: '720p30',
+      title: {
+        en: 'End-to-End Block, Counter-Slash & Perfect Parry Showcase',
+        es: 'Demostración E2E de Bloqueo, Contraataque y Parry Perfecto',
+      },
+      caption: {
+        en: 'Live Roblox Studio playtest against the sparring dummy showing held shield blocking, sword counter-combos, and timed 0.2s Perfect Parries triggering attacker stagger, clash sparks, and camera reaction kicks.',
+        es: 'Playtest real en Roblox Studio contra el sparring dummy mostrando bloqueo sostenido con escudo, contraataques con espada y Parries Perfectos de 0.2s que activan stagger en el atacante, chispas de choque y camera kicks.',
+      },
+    },
+    screenshots: [
+      {
+        src: '/images/roblox/relic-parry/first-person-guard-hud.webp',
+        alt: {
+          en: 'First-person Relic Sword and Shield guard stance facing the sparring dummy with custom HUD',
+          es: 'Postura de guardia en primera persona con espada y escudo frente al sparring dummy con HUD personalizado',
+        },
+        caption: {
+          en: 'First-person viewmodel with raised wooden Relic Shield, Knight\'s Relic Sword, and vitals/hotbar HUD.',
+          es: 'Viewmodel en primera persona con escudo elevado, espada Relic y HUD de vida, estamina y hotbar.',
+        },
+      },
+      {
+        src: '/images/roblox/relic-parry/parry-blade-clash.webp',
+        alt: {
+          en: 'Active sword-on-shield blade clash during live melee sparring in Roblox Studio',
+          es: 'Choque de espada contra escudo durante combate melee en vivo en Roblox Studio',
+        },
+        caption: {
+          en: 'Live sword-on-shield clash showing the server-validated frontal guard arc and third-person swing poses.',
+          es: 'Choque en vivo de espada contra escudo mostrando el arco frontal validado en servidor y poses de ataque.',
+        },
+      },
+    ],
+    systems: [
+      {
+        title: {
+          en: 'Server-Authoritative Parry Window & Anti-Spam Rules',
+          es: 'Ventana de Parry en Servidor y Reglas Anti-Spam',
+        },
+        detail: {
+          en: 'RelicMeleeCombat tracks per-character guard timestamps (parryFrom, parryOpen, lastRaise, busyUntil), allowing a 0.2s parry window only after the 0.7s cooldown and preventing swing-cancel parrying.',
+          es: 'RelicMeleeCombat rastrea timestamps de guardia por personaje (parryFrom, parryOpen, lastRaise, busyUntil), habilitando la ventana de 0.2s solo tras el cooldown de 0.7s e impidiendo cancelar ataques para hacer parry.',
+        },
+      },
+      {
+        title: {
+          en: 'Directional Shield Arc & Stagger Resolution',
+          es: 'Arco Direccional del Escudo y Resolución de Stagger',
+        },
+        detail: {
+          en: 'shieldFaces() enforces a ~72° frontal dot-product cone. Held blocks pass 30% chip damage with attacker rebound; timed parries negate 100% damage, drop the attacker\'s guard, and apply a 0.85s stun lock.',
+          es: 'shieldFaces() valida un cono frontal de ~72° por producto punto. El bloqueo sostenido deja pasar 30% de daño con rebote; el parry preciso anula 100% del daño, baja la guardia del atacante y aplica 0.85s de stun.',
+        },
+      },
+      {
+        title: {
+          en: 'First-Person Viewmodel & Reaction Camera Kicks',
+          es: 'Viewmodel en Primera Persona y Camera Kicks de Reacción',
+        },
+        detail: {
+          en: 'RelicCombat drives 60fps keyframed shield raises, blade trails, and distinct camera kick envelopes for Parry, Block, Parried, and Blocked states driven by server-replicated attributes.',
+          es: 'RelicCombat controla animaciones a 60fps de escudo, trails de hoja y curvas diferenciadas de camera kick para los estados Parry, Block, Parried y Blocked disparados por atributos replicados.',
+        },
+      },
+      {
+        title: {
+          en: 'Third-Person Procedural Poses & Sparring Parity',
+          es: 'Poses Procedurales en Tercera Persona y Paridad de Pruebas',
+        },
+        detail: {
+          en: 'RelicCombatAnimations blends R15 Motor6D/AnimationConstraint poses for swings, shield guard, block rebound, and parry stagger—shared identically between PvP players and the Tester sparring dummy.',
+          es: 'RelicCombatAnimations mezcla poses R15 por Motor6D/AnimationConstraint para cortes, guardia, rebote y stagger por parry, compartidas de forma idéntica entre jugadores PvP y el sparring dummy Tester.',
+        },
+      },
+    ],
+    clipGroups: [],
+    clips: [],
+  },
+  {
     id: 'roblox-drift-van-system',
     tier: 'paid',
     engineFamily: 'roblox',
