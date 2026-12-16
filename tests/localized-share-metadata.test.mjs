@@ -1,19 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const htmlPages = { en: read('en/index.html'), es: read('es/index.html') };
 
 for (const [locale, html] of Object.entries(htmlPages)) {
-  test(`share metadata for /${locale} is crawlable, correctly localized and text-only`, () => {
+  test(`share metadata for /${locale} is crawlable, correctly localized and has its preview image`, () => {
     assert.match(html, new RegExp(`<html lang="${locale}">`));
     assert.match(html, new RegExp(`<link rel="canonical" href="https://danipp\\.tech/${locale}">`));
     assert.match(html, new RegExp(`<meta property="og:url" content="https://danipp\\.tech/${locale}">`));
     assert.match(html, new RegExp(`<meta name="twitter:url" content="https://danipp\\.tech/${locale}">`));
-    assert.match(html, /<meta name="twitter:card" content="summary">/);
-    assert.doesNotMatch(html, /(?:og:image|twitter:image|og-image\.jpg|danidev\.vercel\.app)/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(html, new RegExp(`<meta property="og:image" content="https://danipp\\.tech/og-image-${locale}\\.png">`));
+    assert.match(html, new RegExp(`<meta name="twitter:image" content="https://danipp\\.tech/og-image-${locale}\\.png">`));
+    assert.ok(existsSync(new URL(`public/og-image-${locale}.png`, root)));
+    assert.match(html, /<link rel="icon" href="\/favicon\.ico"/);
+    assert.doesNotMatch(html, /danidev\.vercel\.app/);
     assert.match(html, /href="https:\/\/danipp\.tech\/en"/);
     assert.match(html, /href="https:\/\/danipp\.tech\/es"/);
   });
