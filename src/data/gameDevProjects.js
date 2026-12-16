@@ -135,8 +135,8 @@ export const gameDevProjects = [
       es: 'Implementación del sistema de bloqueo con escudo y parry por ventana de tiempo para un proyecto de cliente de combate melee en primera persona en Roblox, junto con pulido de transiciones de guardia y feedback de combate. El servidor valida la orientación del escudo (~72° frontales), aplica cooldown anti-spam de parry (0.7s) y bloqueo de cancelación durante el golpe, mitiga 70% del daño en bloqueo sostenido y recompensa el parry preciso (ventana de 0.2s) con 0 daño y 0.85s de stagger al atacante replicado a poses R15 y camera kicks en primera persona.',
     },
     scopeNote: {
-      en: 'Scope: Primary focus on the shield guard, timed parry resolver, anti-spam cooldowns, stagger state, and general combat adjustments; animations and 3D weapon/shield assets were provided by the client.',
-      es: 'Alcance: Enfoque principal en el sistema de parry y bloqueo con escudo, cooldowns anti-spam, estado de stagger y ajustes en el sistema general de combate; las animaciones y assets 3D pertenecen al cliente.',
+      en: 'Scope: Primary focus on the shield guard, timed parry resolver, anti-spam cooldowns, stagger state, and general combat adjustments; animations and 3D weapon/shield assets belong to @v6pors (Roblox).',
+      es: 'Alcance: Enfoque principal en el sistema de parry y bloqueo con escudo, cooldowns anti-spam, estado de stagger y ajustes en el sistema general de combate; las animaciones y assets 3D pertenecen a @v6pors (Roblox).',
     },
     repoUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
     docsUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
