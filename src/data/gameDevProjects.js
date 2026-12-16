@@ -108,6 +108,142 @@ export const gameDevTiers = [
 
 export const gameDevProjects = [
   {
+    id: 'roblox-drift-van-system',
+    tier: 'paid',
+    engineFamily: 'roblox',
+    engine: 'Roblox Studio',
+    language: 'Luau (--!strict)',
+    tooling: 'Raycast Suspension · Motor6D · Client/Server',
+    status: {
+      en: 'Client Project · Completed',
+      es: 'Proyecto de Cliente · Completado',
+    },
+    category: {
+      en: 'Vehicle & Drift Physics',
+      es: 'Física de Vehículos y Drift',
+    },
+    title: {
+      en: 'Raycast Drift Vehicle System — Roblox Studio',
+      es: 'Sistema de Vehículo y Drift por Raycast — Roblox Studio',
+    },
+    subtitle: {
+      en: 'Custom Spring-Damper Suspension, 3-Tier Mini-Turbo Drift, Dynamic Camera & Telemetry HUD',
+      es: 'Suspensión Spring-Damper por Raycast, Drift con Mini-Turbo de 3 Niveles, Cámara Dinámica y HUD',
+    },
+    description: {
+      en: 'A custom arcade-drift vehicle system built from scratch in Roblox Studio and strict Luau for a client project, refactored into a clean, data-driven architecture. Replaces legacy Roblox seat physics with per-wheel raycast spring-damper suspension, dynamic lateral grip switching for controllable drifts, 3-tier mini-turbo boost charging, Motor6D wheel animation, replicated VFX/audio, and a custom telemetry HUD.',
+      es: 'Sistema de conducción y derrape arcade construido desde cero en Roblox Studio y Luau estricto para un proyecto de cliente, refactorizado con arquitectura modular basada en datos. Reemplaza las físicas legacy de Roblox con suspensión spring-damper por raycast en cada rueda, control dinámico de agarre lateral para derrapes fluidos, carga de mini-turbo en 3 niveles, animación de ruedas por Motor6D, VFX/audio replicados y HUD de telemetría.',
+    },
+    scopeNote: {
+      en: 'Scope: Modular vehicle controller, server network ownership & VFX replication, data-driven VehicleConfig for multi-vehicle support, and a dedicated test arena for physics verification.',
+      es: 'Alcance: Controlador modular de vehículos, gestión de Network Ownership y replicación de VFX en servidor, VehicleConfig data-driven para múltiples vehículos y arena de pruebas dedicada.',
+    },
+    repoUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
+    docsUrl: 'https://github.com/PapLion/Roblox-Scripting-Work',
+    stack: [
+      'Roblox Studio',
+      'Luau (--!strict)',
+      'Raycast Suspension',
+      'VectorForce',
+      'Motor6D',
+      'Client / Server Replication',
+    ],
+    verification: {
+      en: [
+        'Verified in live Studio playtest with 0 Luau errors',
+        'Per-wheel spring-damper suspension + Motor6D wheel animation',
+        'Server-authoritative Network Ownership & throttled VFX sync',
+      ],
+      es: [
+        'Verificado en playtest real de Studio con 0 errores de Luau',
+        'Suspensión spring-damper por rueda + animación de ruedas Motor6D',
+        'Network Ownership en servidor y sincronización optimizada de VFX',
+      ],
+    },
+    mainDemo: {
+      src: '/videos/game-dev/drift-van/drift_van_showcase.mp4',
+      poster: '/images/roblox/drift-van/live-gameplay-hud.webp',
+      duration: '0:15',
+      format: '720p30',
+      title: {
+        en: 'Drift Physics, Mini-Turbo Boost & Telemetry HUD Showcase',
+        es: 'Demostración de Física de Drift, Mini-Turbo y HUD de Telemetría',
+      },
+      caption: {
+        en: 'Live Roblox Studio capture on the dedicated test track showing weighty van acceleration, handbrake drift initiation, tire smoke/sparks/skid trails, mini-turbo boost release, and dynamic chase camera.',
+        es: 'Captura real en Roblox Studio en la pista de pruebas mostrando aceleración con peso natural, inicio de derrape con freno de mano, humo/chispas/marcas de llanta, liberación de mini-turbo y cámara dinámica.',
+      },
+    },
+    screenshots: [
+      {
+        src: '/images/roblox/drift-van/drift-arena-overview.webp',
+        alt: {
+          en: 'Dedicated Roblox drift test arena overview with skidpad, suspension bumps, and jump ramp',
+          es: 'Vista aérea de la arena de pruebas en Roblox con skidpad, topes de suspensión y rampa',
+        },
+        caption: {
+          en: 'Dedicated test arena built for physics tuning: drift circuit, donut skidpad, suspension bump strip, and jump ramp.',
+          es: 'Arena de pruebas dedicada para calibración física: circuito de drift, skidpad de donuts, franja de topes de suspensión y rampa.',
+        },
+      },
+      {
+        src: '/images/roblox/drift-van/live-gameplay-hud.webp',
+        alt: {
+          en: 'Live gameplay view of the Drift Van with custom speedometer, gear, RPM, and drift charge HUD',
+          es: 'Vista de gameplay en vivo de la Drift Van con velocímetro, marcha, RPM y barra de carga de drift',
+        },
+        caption: {
+          en: 'Live gameplay view featuring the custom telemetry HUD (KM/H, gear, RPM bar, and 3-tier drift charge indicator).',
+          es: 'Vista de gameplay en vivo con el HUD de telemetría personalizado (KM/H, marcha, barra de RPM e indicador de carga de drift).',
+        },
+      },
+    ],
+    systems: [
+      {
+        title: {
+          en: 'Per-Wheel Raycast Spring-Damper Suspension',
+          es: 'Suspensión Spring-Damper por Raycast en cada Rueda',
+        },
+        detail: {
+          en: 'Four independent downward raycasts drive per-wheel VectorForces with mass-normalized stiffness and damping, producing natural body roll, squat, and dive while syncing Motor6D wheel compression, steering, and spin.',
+          es: 'Cuatro raycasts independientes alimentan un VectorForce por rueda con rigidez y amortiguación normalizadas por masa, logrando inclinación natural de carrocería y sincronizando compresión, giro y rotación en Motor6D.',
+        },
+      },
+      {
+        title: {
+          en: 'Arcade Drift & 3-Tier Mini-Turbo Boost',
+          es: 'Drift Arcade y Mini-Turbo de 3 Niveles',
+        },
+        detail: {
+          en: 'Holding handbrake at speed dynamically lowers lateral tire grip and engages controlled yaw assist, charging through Mini-Turbo (cyan), Super-Turbo (orange), and Ultra-Drift (purple) tiers that release into a forward boost surge.',
+          es: 'Mantener el freno de mano en velocidad reduce dinámicamente el agarre lateral y activa asistencia de yaw controlada, cargando niveles Mini-Turbo (cian), Super-Turbo (naranja) y Ultra-Drift (morado) con impulso al soltar.',
+        },
+      },
+      {
+        title: {
+          en: 'Data-Driven Config & Client/Server Architecture',
+          es: 'Configuración Data-Driven y Arquitectura Cliente/Servidor',
+        },
+        detail: {
+          en: 'VehicleConfig centralizes suspension, speed, grip, and camera specs per VehicleId so additional vehicles plug in without code duplication; VehicleServer manages DriveSeat Network Ownership and relays VFX state.',
+          es: 'VehicleConfig centraliza suspensión, velocidad, agarre y cámara por VehicleId para enchufar más vehículos sin duplicar código; VehicleServer gestiona el Network Ownership del asiento y replica el estado de VFX.',
+        },
+      },
+      {
+        title: {
+          en: 'Dynamic Chase Camera, VFX, Audio & HUD',
+          es: 'Cámara Dinámica, VFX, Audio y HUD de Telemetría',
+        },
+        detail: {
+          en: 'Scriptable chase camera with drift lateral swing and speed/boost FOV, paired with tire smoke, tier-colored sparks, skid trails, exhaust boost flames, pitch-modulated audio, and a dark-glass telemetry HUD.',
+          es: 'Cámara chase programada con desplazamiento lateral en derrape y FOV dinámico, combinada con humo, chispas por tier, marcas de derrape, llamas de escape, audio modulado por RPM y HUD oscuro de telemetría.',
+        },
+      },
+    ],
+    clipGroups: [],
+    clips: [],
+  },
+  {
     id: 'action-rpg-combat-framework',
     tier: 'lab',
     engineFamily: 'unity',

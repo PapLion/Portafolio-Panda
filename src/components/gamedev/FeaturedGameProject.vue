@@ -145,6 +145,30 @@
       </div>
     </div>
 
+    <!-- Screenshots Gallery (when provided) -->
+    <div v-if="project.screenshots?.length" class="mt-8 pt-6 border-t border-white/15">
+      <p class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-white/45 mb-4">
+        {{ lang === 'es' ? 'Capturas' : 'Screenshots' }}
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <figure
+          v-for="shot in project.screenshots"
+          :key="shot.src"
+          class="border border-white/25 bg-black overflow-hidden"
+        >
+          <img
+            :src="shot.src"
+            :alt="shot.alt[lang]"
+            class="w-full aspect-video object-cover block bg-black"
+            loading="lazy"
+          />
+          <figcaption v-if="shot.caption" class="p-3 text-xs text-white/65 leading-relaxed border-t border-white/15">
+            {{ shot.caption[lang] }}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
     <!-- Feature Clips Gallery / Theater -->
     <div v-if="project.clips?.length" class="mt-8 pt-6 border-t border-white/15">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-5">
