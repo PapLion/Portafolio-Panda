@@ -160,6 +160,22 @@
             </ul>
           </div>
         </div>
+        <!-- Subtle project compute support -->
+        <div class="mt-8 border border-white/25 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="max-w-xl">
+            <p class="text-[10px] uppercase tracking-[0.26em] text-white/45">{{ copy.supportEyebrow }}</p>
+            <h3 class="mt-1.5 text-base sm:text-lg font-bold text-white">{{ copy.supportTitle }}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-white/65 leading-relaxed">{{ copy.supportText }}</p>
+          </div>
+          <a
+            href="https://ko-fi.com/danipp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center shrink-0 border border-white px-4 py-2.5 text-xs uppercase tracking-[0.18em] text-white hover:bg-white hover:text-black transition-colors"
+          >
+            {{ copy.supportCta }}
+          </a>
+        </div>
         <p class="mt-8 text-xs text-white/35 max-w-3xl">{{ copy.footnote }}</p>
       </section>
     </div>
@@ -270,6 +286,10 @@ const content = {
       { title: 'En marcha', items: ['Cierre y empaquetado de la primera versión funcional de Neo v1', 'Corpus v5 bilingüe, técnico y de ingeniería (~46,8B tokens)', 'Integración de Kori con Neo v1 en la mini PC N100'] },
       { title: 'Rumbo 2027', items: ['Entrenamiento de Neo v2 Mini-MoE (2,23B, ~600-717M activos)', 'Protocolo MCP dinámico, Skills y Computer Use (Windows y Linux)', 'Sumar a Akemi y Sayomi al mismo ecosistema local'] },
     ],
+    supportEyebrow: 'Cómputo del proyecto',
+    supportTitle: 'Apoya el entrenamiento de Neo v2',
+    supportText: 'Neo es un proyecto independiente financiado con presupuesto propio. Si quieres ayudar a cubrir horas de GPU en la nube para entrenar Neo v2 (2.23B Mini-MoE), puedes apoyar el proyecto en Ko-fi.',
+    supportCta: 'Apoyar el proyecto en Ko-fi ->',
     footnote: 'Neo es un proyecto independiente construido y auditado de forma abierta. Todas las métricas salen de ejecuciones reales propias con lm-eval y pruebas locales.',
   },
   en: {
@@ -319,6 +339,10 @@ const content = {
       { title: 'In progress', items: ['Wrapping up and packaging the first working Neo v1 release for Kori', 'Bilingual and technical Corpus v5 (~46.8B audited tokens)', 'Bringing Kori and Neo v1 together on the N100 mini PC'] },
       { title: 'Heading into 2027', items: ['Training Neo v2 Mini-MoE (2.23B total, ~600-717M active)', 'Dynamic MCP, Skills and structured Computer Use (Windows and Linux)', 'Adding Akemi and Sayomi into the same local ecosystem'] },
     ],
+    supportEyebrow: 'Project compute',
+    supportTitle: 'Support Neo v2 training',
+    supportText: 'Neo is an independent self-funded project. If you want to help cover cloud GPU hours for training Neo v2 (2.23B Mini-MoE), you can back the project on Ko-fi.',
+    supportCta: 'Support the project on Ko-fi ->',
     footnote: 'Neo is an independent project built and audited in the open. All metrics come from real in-house lm-eval runs and local hardware benchmarks.',
   },
 };
