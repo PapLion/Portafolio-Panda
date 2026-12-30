@@ -61,18 +61,18 @@
             </div>
           </div>
 
-          <!-- reasoning -->
+          <!-- system stack -->
           <div v-else-if="cap.kind === 'steps'" class="font-mono text-sm space-y-2">
-            <div v-for="(s, i) in cap.demo" :key="s" class="flex gap-3" :class="i === cap.demo.length - 1 ? 'text-white font-bold' : 'text-white/60'">
+            <div v-for="(s, i) in cap.demo" :key="s" class="flex gap-3" :class="i === cap.demo.length - 1 ? 'text-white font-bold' : 'text-white/65'">
               <span class="text-white/30">{{ i + 1 }}</span><span>{{ s }}</span>
             </div>
             <div class="pt-2 text-[11px] text-white/35">{{ copy.exampleNote }}</div>
           </div>
 
-          <!-- code -->
+          <!-- post-training & quantization -->
           <div v-else class="flex items-center gap-6">
-            <div class="text-5xl sm:text-6xl font-bold">100%</div>
-            <div class="text-sm text-white/60">{{ cap.demo }}</div>
+            <div class="text-5xl sm:text-6xl font-bold">98%</div>
+            <div class="text-sm text-white/65">{{ cap.demo }}</div>
           </div>
         </div>
       </section>
@@ -156,7 +156,7 @@
           <div v-for="(col, i) in copy.status" :key="col.title" class="border p-5" :class="i === 1 ? 'border-white manga-panel' : 'border-white/25'">
             <div class="text-[10px] uppercase tracking-[0.24em]" :class="i === 1 ? 'text-white' : 'text-white/45'">{{ col.title }}</div>
             <ul class="mt-3 space-y-2 text-sm text-white/75">
-              <li v-for="item in col.items" :key="item" class="flex gap-2"><span class="text-white/35">—</span><span>{{ item }}</span></li>
+              <li v-for="item in col.items" :key="item" class="flex gap-2"><span class="text-white/35">/</span><span>{{ item }}</span></li>
             </ul>
           </div>
         </div>
@@ -197,117 +197,129 @@ const tokens = [
   ['itemCount', 9, 3],
 ];
 
-// Phase 5A evaluation at 100M: [task, with the steps given, from scratch].
+// Real 0-shot lm-eval benchmarks on Neo v1 304M: [task, 16B checkpoint, 9.4B checkpoint].
 const bench = [
-  [{ es: 'Álgebra lineal', en: 'Linear algebra' }, 1, 0.01],
-  [{ es: 'Aritmética', en: 'Arithmetic' }, 0.905, 0.07],
-  [{ es: 'Seguir el estado', en: 'State tracking' }, 0.895, 0],
-  [{ es: 'Problemas verbales', en: 'Word problems' }, 0.895, 0.06],
-  [{ es: 'Trazas de Python', en: 'Python traces' }, 0.84, 0],
-  [{ es: 'Buscar clave-valor', en: 'Key-value recall' }, 0.815, 0.04],
-  [{ es: 'Código con pruebas', en: 'Code with tests' }, 0.12, 0.01],
+  [{ es: 'PIQA (sentido común)', en: 'PIQA (commonsense)' }, 0.6224, 0.6012],
+  [{ es: 'ARC-Easy (ciencia)', en: 'ARC-Easy (science)' }, 0.4684, 0.4752],
+  [{ es: 'XNLI Español', en: 'XNLI Spanish' }, 0.341, 0.3602],
+  [{ es: 'OpenBookQA', en: 'OpenBookQA' }, 0.294, 0.304],
+  [{ es: 'ARC-Challenge', en: 'ARC-Challenge' }, 0.2543, 0.2645],
+  [{ es: 'ARC Español', en: 'ARC Spanish' }, 0.2402, 0.265],
+  [{ es: 'Paridad GGUF Q8_0', en: 'GGUF Q8_0 top-1 parity' }, 0.9796, 0.9796],
 ];
 
 const compare = [
-  { name: 'Neo V1', params: 100e6, data: 0.64e9, neo: true, p: '≈100M', d: { es: '0,64 mil M', en: '0.64B' } },
-  { name: 'GPT-2 small', params: 124e6, data: null, p: '124M' },
-  { name: 'SmolLM2-135M', params: 135e6, data: 2e12, p: '135M', d: { es: '2 billones', en: '2T' } },
-  { name: 'Pythia-160M', params: 160e6, data: 300e9, p: '≈160M', d: { es: '300 mil M', en: '300B' } },
+  { name: 'Neo v1 (304M)', params: 304e6, data: 20e9, neo: true, p: '304M', d: { es: '~20 mil M', en: '~20B' } },
+  { name: 'GPT-2 Medium', params: 355e6, data: 40e9, p: '355M', d: { es: '~40 mil M', en: '~40B' } },
+  { name: 'SmolLM2-360M', params: 360e6, data: 4e12, p: '360M', d: { es: '4 billones', en: '4T' } },
+  { name: 'Pythia-410M', params: 410e6, data: 300e9, p: '410M', d: { es: '300 mil M', en: '300B' } },
 ];
 const compareRows = computed(() => {
   if (cmpMode.value === 0) {
-    return compare.map((m) => ({ name: m.name, neo: m.neo, w: (m.params / 160e6) * 80, label: m.p }));
+    return compare.map((m) => ({ name: m.name, neo: m.neo, w: (m.params / 430e6) * 80, label: m.p }));
   }
-  const lg = (v) => ((Math.log10(v) - 8) / (Math.log10(2e12) - 8)) * 80;
+  const lg = (v) => ((Math.log10(v) - 9.5) / (Math.log10(4e12) - 9.5)) * 78;
   return compare.filter((m) => m.data).map((m) => ({ name: m.name, neo: m.neo, w: lg(m.data), label: m.d[lang.value] }));
 });
 
 const content = {
   es: {
     back: 'Volver al portafolio',
-    eyebrow: 'Modelo de lenguaje · V1 · Diciembre 2026',
-    tagline: 'Un modelo de lenguaje bilingüe, entrenado desde cero por una sola persona, con su propio tokenizador y sus propios datos.',
+    eyebrow: 'Ecosistema de IA local · 2026 -> 2027',
+    tagline: 'Un año entero construyendo mi propia IA bilingüe desde cero. Empecé intentando crear mi propia arquitectura desde las bases, comprobé con datos que no superaba a un Transformer convencional y reconstruí el sistema completo hasta correr un asistente local con voz, memoria y avatar 3D en una mini PC sin GPU.',
     stats: [
-      { value: '≈100M', label: 'Parámetros' },
-      { value: '32K', label: 'Vocabulario propio' },
-      { value: 'ES · EN', label: 'Idiomas' },
-      { value: '0,64 mil M', label: 'Tokens por entrenamiento' },
+      { value: '304M', label: 'Neo v1 denso' },
+      { value: '32K / 49K', label: 'Tokenizadores propios' },
+      { value: '7.5 GB', label: 'Corre en N100 sin GPU' },
+      { value: '2.23B MoE', label: 'Siguiente paso 2027' },
     ],
-    doesEyebrow: 'Capacidades',
-    doesTitle: 'Qué hace Neo',
+    doesEyebrow: 'Sistema',
+    doesTitle: 'Qué hay debajo de Neo',
     caps: [
-      { name: 'Bilingüe', kind: 'lang', title: 'Español e inglés desde el inicio', text: 'Entrenado con los dos idiomas en el mismo corpus y el mismo vocabulario, no traducido después.', demo: [['ES', 'reorganizaríamos', 4], ['EN', 'reorganization', 3]] },
-      { name: 'Tokenizador', kind: 'tok', title: 'NeoToken: su propio vocabulario', text: 'BPE de 32K hecho para español e inglés. Decodifica exacto, byte a byte. Toca una palabra.' },
-      { name: 'Razonamiento', kind: 'steps', title: 'Sigue cadenas de pasos', text: 'Con los pasos guía, llega a la respuesta correcta en casi todas las tareas de lógica y aritmética.', demo: ['x + 3 = 11', 'x = 11 − 3', 'x = 8'] },
-      { name: 'Código', kind: 'code', title: 'Escribe Python válido', text: 'En la evaluación, todo el Python que generó se pudo analizar sin errores de sintaxis.', demo: 'del Python generado sin errores de sintaxis' },
+      { name: 'Bilingüe', kind: 'lang', title: 'Español, inglés y código desde el inicio', text: 'Entrenado desde cero con español, inglés y código en el mismo corpus y vocabulario propio, pensado para correr offline en hardware modesto.', demo: [['ES', 'reorganizaríamos', 4], ['EN', 'reorganization', 3]] },
+      { name: 'Tokenizador', kind: 'tok', title: 'NeoToken V1 y V2: vocabulario propio', text: 'BPE exacto byte a byte para español, inglés y código. V1 (32K) alimenta a Neo v1 y V2 (49K) ya está listo para Neo v2. Toca una palabra.' },
+      { name: 'Ecosistema Kori', kind: 'steps', title: 'Mucho más que un modelo en terminal', text: 'Neo es el cerebro de un sistema modular diseñado para vivir en escritorio local (Kori primero, con Akemi y Sayomi después) sin depender de GPU dedicada.', demo: ['Neo 304M en GGUF Q8_0 (310 MB)', 'Granite 97M ONNX (memoria + red afectiva PANet)', '5 herramientas deterministas (Python, web, cálculo, notas, acciones)', 'Avatar 3D VRM en Tauri v2 + voz ONNX local'] },
+      { name: 'Cuantización', kind: 'code', title: 'Post-training completo y export GGUF limpio', text: 'Incluye SFT híbrido, Short-CoT, Negative RAG, RFT verificado en sandbox de Python, GRPO, destilación on-policy y exportador GGUF propio con casi 98% de paridad top-1 frente a PyTorch.', demo: 'de paridad top-1 del export GGUF Q8_0 (310 MB) frente a PyTorch FP32 en CPU' },
     ],
-    exampleNote: 'Ejemplo del tipo de tarea',
-    benchTitle: 'Rendimiento por tarea',
-    benchModes: ['Con pasos', 'Desde cero'],
-    benchNote: ['Evaluación propia a 100M: Neo recibe los pasos y da la respuesta final.', 'Sin los pasos, Neo todavía no resuelve estas tareas. Es el próximo objetivo.'],
-    familyEyebrow: 'Familia',
+    exampleNote: 'Stack real corriendo en mini PC Intel N100 (7.5 GB RAM, sin GPU)',
+    benchTitle: 'Evaluación 0-shot real (lm-eval)',
+    benchModes: ['Checkpoint 16B', 'Checkpoint 9.4B'],
+    benchNote: [
+      'Evaluación 0-shot estándar antes del enfriamiento final: WikiText bajó de 32,55 a 25,53 (-21,6% en perplejidad) y PIQA subió de 60,1% a 62,2%. A 304M ya se nota el techo de capacidad en razonamiento general, justo lo que motiva el salto a MoE.',
+      'Referencia anterior a 9,4 mil millones de tokens (WikiText 32,55, PIQA 60,12%). Mostrar ambos puntos deja ver con transparencia dónde mejora y dónde choca un 304M.',
+    ],
+    familyEyebrow: 'Evolución 2026',
     familyTitle: 'Cómo llegó hasta aquí',
     family: [
-      { when: '2026', name: 'Cryo', size: '≈206M', text: 'La primera arquitectura propia: dos flujos, memoria interna de 64 ranuras y cómputo adaptativo. De ahí salieron las ideas que siguen vivas.' },
-      { when: 'Sep 2026', name: 'NeoToken V1', size: '32K tokens', text: 'Tokenizador estable y exacto para los dos idiomas, probado en más de 5.000 combinaciones.' },
-      { when: 'Dic 2026', name: 'Neo V1', size: '≈100M', text: 'El modelo actual: transformer estándar, contexto largo y datos verificables generados por un motor propio.' },
-      { when: 'Próximo', name: 'Neo V1 · 300M', size: '≈300M', text: 'El mismo diseño a mayor escala, cuando el currículo de datos esté calibrado.' },
+      { when: 'Inicio 2026', name: 'Cryo', size: '≈206M', text: 'Intenté inventar mi propia arquitectura desde cero con dos flujos, memoria interna de 64 ranuras y cómputo adaptativo. Al auditarla con rigor frente a un Transformer convencional, no demostró ser mejor. Me quedé con la lección y reconstruí sin ego.' },
+      { when: 'Mediados 2026', name: 'NeoToken V1 y V2', size: '32K -> 49K', text: 'Vocabularios BPE exactos byte a byte creados para español, inglés y código, acompañados de auditorías de curación y descontaminación de datos.' },
+      { when: 'Fin 2026', name: 'Neo v1 + Kori', size: '304M · ~20B', text: 'Transformer denso entrenado desde cero con presupuesto indie (~$135 en créditos), post-training SOTA con herramientas y stack de escritorio local completo en una mini PC N100.' },
+      { when: '2027', name: 'Neo v2 Mini-MoE', size: '2.23B total', text: 'Tras una ablación de 4 arquitecturas (Dense, Looped, Mini-MoE y MoE+Looped), Mini-MoE ganó en razonamiento STEM OOD con balanceo aux-loss-free. Pesa ~1,24 GB en Q4, compatible con llama.cpp, y suma MCP dinámico y Computer Use.' },
     ],
     compareEyebrow: 'Contexto',
-    compareTitle: 'Frente a modelos de su tamaño',
-    compareModes: ['Parámetros', 'Datos'],
-    compareNote: ['Tamaño parecido a los modelos pequeños más conocidos.', 'Entrenado con unas 3.000 veces menos datos que SmolLM2 (escala logarítmica). Cifras públicas de sus autores.'],
-    statusEyebrow: 'Estado',
-    statusTitle: 'En qué punto está',
-    status: [
-      { title: 'Listo', items: ['Tokenizador NeoToken V1', 'Base de 100M', 'Motor de datos verificable'] },
-      { title: 'Ahora', items: ['Currículo de datos por materias', 'Mediciones más estables'] },
-      { title: 'Siguiente', items: ['Resolver desde cero', 'Escala a 300M'] },
+    compareTitle: 'Eficiencia frente a modelos conocidos',
+    compareModes: ['Parámetros', 'Tokens de entrenamiento'],
+    compareNote: [
+      'Tamaño de la misma liga que GPT-2 Medium, SmolLM2-360M y Pythia-410M.',
+      'Escala logarítmica: Neo v1 entrena con unas 15 veces menos tokens que Pythia-410M y 200 veces menos que SmolLM2-360M (cifras públicas de sus autores).',
     ],
-    footnote: 'Neo es un proyecto independiente en desarrollo y aún no está disponible al público. Las cifras salen de evaluaciones propias.',
+    statusEyebrow: 'Estado del proyecto',
+    statusTitle: 'Qué tenemos entre manos',
+    status: [
+      { title: 'Construido en 2026', items: ['NeoToken V1 (32K) y V2 (49K)', 'Pipeline completo de Neo v1 (304M)', 'Desktop shell de Kori (3D VRM + voz ONNX + memoria)', 'Ablación de 4 arquitecturas validando Mini-MoE'] },
+      { title: 'En marcha', items: ['Cierre y empaquetado de la primera versión funcional de Neo v1', 'Corpus v5 bilingüe, técnico y de ingeniería (~46,8B tokens)', 'Integración de Kori con Neo v1 en la mini PC N100'] },
+      { title: 'Rumbo 2027', items: ['Entrenamiento de Neo v2 Mini-MoE (2,23B, ~600-717M activos)', 'Protocolo MCP dinámico, Skills y Computer Use (Windows y Linux)', 'Sumar a Akemi y Sayomi al mismo ecosistema local'] },
+    ],
+    footnote: 'Neo es un proyecto independiente construido y auditado de forma abierta. Todas las métricas salen de ejecuciones reales propias con lm-eval y pruebas locales.',
   },
   en: {
     back: 'Back to portfolio',
-    eyebrow: 'Language model · V1 · December 2026',
-    tagline: 'A bilingual language model, trained from scratch by one person, with its own tokenizer and its own data.',
+    eyebrow: 'Local AI ecosystem · 2026 -> 2027',
+    tagline: 'A full year building my own bilingual AI stack from scratch. I started by trying to design a custom architecture from the ground up, proved honestly that it did not beat a standard Transformer, and rebuilt cleanly until a full desktop assistant with voice, memory and a 3D avatar ran on a mini PC with no GPU.',
     stats: [
-      { value: '≈100M', label: 'Parameters' },
-      { value: '32K', label: 'Own vocabulary' },
-      { value: 'ES · EN', label: 'Languages' },
-      { value: '0.64B', label: 'Tokens per run' },
+      { value: '304M', label: 'Neo v1 dense' },
+      { value: '32K / 49K', label: 'Custom tokenizers' },
+      { value: '7.5 GB', label: 'Runs on N100 CPU' },
+      { value: '2.23B MoE', label: 'Next step 2027' },
     ],
-    doesEyebrow: 'Capabilities',
-    doesTitle: 'What Neo does',
+    doesEyebrow: 'System',
+    doesTitle: 'What sits under Neo',
     caps: [
-      { name: 'Bilingual', kind: 'lang', title: 'Spanish and English from day one', text: 'Trained on both languages in the same corpus and vocabulary, not translated afterwards.', demo: [['ES', 'reorganizaríamos', 4], ['EN', 'reorganization', 3]] },
-      { name: 'Tokenizer', kind: 'tok', title: 'NeoToken: its own vocabulary', text: 'A 32K BPE built for Spanish and English. Decodes exactly, byte for byte. Tap a word.' },
-      { name: 'Reasoning', kind: 'steps', title: 'Follows chains of steps', text: 'Given the guiding steps, it reaches the right answer on almost every logic and arithmetic task.', demo: ['x + 3 = 11', 'x = 11 − 3', 'x = 8'] },
-      { name: 'Code', kind: 'code', title: 'Writes valid Python', text: 'In evaluation, all the Python it generated parsed without syntax errors.', demo: 'of generated Python with no syntax errors' },
+      { name: 'Bilingual', kind: 'lang', title: 'Spanish, English and code from day one', text: 'Trained from scratch with Spanish, English and code in the same corpus and custom vocabulary, built to run offline on modest hardware.', demo: [['ES', 'reorganizaríamos', 4], ['EN', 'reorganization', 3]] },
+      { name: 'Tokenizer', kind: 'tok', title: 'NeoToken V1 and V2: custom vocabulary', text: 'Byte-exact BPE built for Spanish, English and code. V1 (32K) powers Neo v1 and V2 (49K) is already trained for Neo v2. Tap a word.' },
+      { name: 'Kori stack', kind: 'steps', title: 'More than a terminal model', text: 'Neo is the brain of a modular desktop companion stack (Kori first, with Akemi and Sayomi next) engineered to run without a dedicated GPU.', demo: ['Neo 304M in GGUF Q8_0 (310 MB)', 'Granite 97M ONNX (memory + PANet affective net)', '5 deterministic tools (Python sandbox, web, math, notes, actions)', 'Tauri v2 3D VRM avatar + local ONNX voice'] },
+      { name: 'Quantization', kind: 'code', title: 'Full post-training and clean GGUF export', text: 'Includes hybrid SFT, Short-CoT, Negative RAG, sandbox-verified Python RFT, GRPO, on-policy distillation and a custom GGUF exporter with nearly 98% top-1 parity against PyTorch.', demo: 'top-1 parity of the GGUF Q8_0 export (310 MB) vs PyTorch FP32 on CPU' },
     ],
-    exampleNote: 'Example of the task type',
-    benchTitle: 'Performance by task',
-    benchModes: ['With steps', 'From scratch'],
-    benchNote: ['In-house evaluation at 100M: Neo gets the steps and gives the final answer.', 'Without the steps, Neo cannot solve these tasks yet. That is the next goal.'],
-    familyEyebrow: 'Family',
+    exampleNote: 'Real stack running on an Intel N100 mini PC (7.5 GB RAM, no GPU)',
+    benchTitle: 'Real 0-shot evaluation (lm-eval)',
+    benchModes: ['16B checkpoint', '9.4B checkpoint'],
+    benchNote: [
+      'Standard 0-shot evaluation before the final cooldown: WikiText dropped from 32.55 to 25.53 (-21.6% perplexity) and PIQA rose from 60.1% to 62.2%. At 304M the capacity ceiling in broader reasoning is clear, which is what drives the move to MoE.',
+      'Earlier checkpoint at 9.4B tokens (WikiText 32.55, PIQA 60.12%). Showing both points keeps the real progress and the 304M ceiling transparent.',
+    ],
+    familyEyebrow: '2026 journey',
     familyTitle: 'How it got here',
     family: [
-      { when: '2026', name: 'Cryo', size: '≈206M', text: 'The first in-house architecture: two streams, a 64-slot internal memory and adaptive compute. The ideas that are still alive came from it.' },
-      { when: 'Sep 2026', name: 'NeoToken V1', size: '32K tokens', text: 'A stable, exact tokenizer for both languages, tested on more than 5,000 combinations.' },
-      { when: 'Dec 2026', name: 'Neo V1', size: '≈100M', text: 'The current model: a standard transformer, long context and verifiable data from its own engine.' },
-      { when: 'Next', name: 'Neo V1 · 300M', size: '≈300M', text: 'The same design at a larger scale, once the data curriculum is calibrated.' },
+      { when: 'Early 2026', name: 'Cryo', size: '≈206M', text: 'I tried inventing my own architecture from scratch with dual streams, 64-slot internal memory and adaptive compute. Rigorous testing showed it did not beat a conventional Transformer, so I dropped the ego and kept only what worked.' },
+      { when: 'Mid 2026', name: 'NeoToken V1 & V2', size: '32K -> 49K', text: 'Byte-exact BPE tokenizers tailored for Spanish, English and code, backed by strict dataset curation and decontamination audits.' },
+      { when: 'Late 2026', name: 'Neo v1 + Kori', size: '304M · ~20B', text: 'Dense Transformer trained from scratch on an indie budget (~$135 in cloud credits), paired with SOTA post-training, tools and the full local Kori desktop runtime on an Intel N100.' },
+      { when: '2027', name: 'Neo v2 Mini-MoE', size: '2.23B total', text: 'After a 4-arm ablation (Dense, Looped, Mini-MoE, MoE+Looped), Mini-MoE won on unseen STEM reasoning with aux-loss-free balancing. Around 1.24 GB in Q4, native llama.cpp layout, adding dynamic MCP and Computer Use.' },
     ],
     compareEyebrow: 'Context',
-    compareTitle: 'Next to models its size',
-    compareModes: ['Parameters', 'Data'],
-    compareNote: ['Similar size to the best-known small models.', 'Trained on about 3,000 times less data than SmolLM2 (log scale). Public figures from their authors.'],
-    statusEyebrow: 'Status',
-    statusTitle: 'Where it stands',
-    status: [
-      { title: 'Done', items: ['NeoToken V1 tokenizer', '100M base', 'Verifiable data engine'] },
-      { title: 'Now', items: ['Subject-based data curriculum', 'More stable measurements'] },
-      { title: 'Next', items: ['Solve from scratch', 'Scale to 300M'] },
+    compareTitle: 'Efficiency next to known baselines',
+    compareModes: ['Parameters', 'Training tokens'],
+    compareNote: [
+      'Same parameter class as GPT-2 Medium, SmolLM2-360M and Pythia-410M.',
+      'Log scale: Neo v1 trains on roughly 15x fewer tokens than Pythia-410M and 200x fewer than SmolLM2-360M (public figures from their authors).',
     ],
-    footnote: 'Neo is an independent project in development and is not publicly available yet. Figures come from in-house evaluations.',
+    statusEyebrow: 'Project status',
+    statusTitle: 'What I am working on',
+    status: [
+      { title: 'Built in 2026', items: ['NeoToken V1 (32K) and V2 (49K)', 'End-to-end Neo v1 (304M) pipeline', 'Kori desktop shell (3D VRM + ONNX voice + memory)', '4-arm architecture ablation validating Mini-MoE'] },
+      { title: 'In progress', items: ['Wrapping up and packaging the first working Neo v1 release for Kori', 'Bilingual and technical Corpus v5 (~46.8B audited tokens)', 'Bringing Kori and Neo v1 together on the N100 mini PC'] },
+      { title: 'Heading into 2027', items: ['Training Neo v2 Mini-MoE (2.23B total, ~600-717M active)', 'Dynamic MCP, Skills and structured Computer Use (Windows and Linux)', 'Adding Akemi and Sayomi into the same local ecosystem'] },
+    ],
+    footnote: 'Neo is an independent project built and audited in the open. All metrics come from real in-house lm-eval runs and local hardware benchmarks.',
   },
 };
 
